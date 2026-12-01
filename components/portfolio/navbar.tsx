@@ -1,7 +1,10 @@
 "use client";
 
-import { Command, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, Command, Menu, X } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { EDITORIAL_EASE } from "@/components/motion/fade-in";
 import { PROFILE } from "@/data/portfolio";
 
 interface NavbarProps {
@@ -9,39 +12,105 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
+  { href: "#projects", id: "projects", label: "Projects" },
+  { href: "#skills", id: "skills", label: "Skills" },
+  { href: "#experience", id: "experience", label: "Experience" },
+  { href: "#contact", id: "contact", label: "Contact" },
 ];
 
 export function Navbar({ onOpenCommandMenu }: NavbarProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    function handleScroll() {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+
+      if (y < 140) {
+        setActiveId(null);
+        return;
+      }
+
+      const probe = y + window.innerHeight * 0.35;
+      let current: string | null = null;
+      for (const link of NAV_LINKS) {
+        const el = document.getElementById(link.id);
+        if (el) {
+          const top = el.getBoundingClientRect().top + y;
+          if (top <= probe) {
+            current = link.id;
+          }
+        }
+      }
+      setActiveId(current);
+    }
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+    <header className="sticky top-0 z-40 px-4 pt-4">
+      <div
+        className={`mx-auto flex h-13 max-w-5xl items-center justify-between rounded-full border px-4 transition-all duration-300 ${
+          scrolled
+            ? "border-zinc-800/90 bg-surface/80 shadow-[0_14px_40px_-12px_rgba(0,0,0,0.75)] backdrop-blur-xl"
+            : "border-border/70 bg-background/75 backdrop-blur-md"
+        }`}
+      >
         <a
           href="#"
-          className="flex items-center gap-2 font-mono text-sm font-semibold tracking-tight text-zinc-100 transition-colors hover:text-accent"
+          className="flex items-center gap-2 pl-1 font-mono text-xs font-semibold tracking-tight text-zinc-100 transition-colors hover:text-accent sm:text-sm"
         >
-          <span className="h-2 w-2 rounded-full bg-accent" />
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+          </span>
           <span>{PROFILE.name.toLowerCase().replace(/\s+/g, ".")}</span>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-zinc-400 transition-colors hover:text-zinc-100"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeId === link.id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`relative rounded-full px-3.5 py-1.5 text-sm transition-colors duration-200 ${
+                  isActive ? "text-emerald-300" : "text-zinc-400 hover:text-zinc-100"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="navActivePill"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { duration: 0.35, ease: EDITORIAL_EASE }
+                    }
+                    className="absolute inset-0 rounded-full border border-emerald-500/25 bg-emerald-500/10"
+                  />
+                )}
+                <span className="relative z-10">{link.label}</span>
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/resume"
+            className="group hidden items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:text-emerald-300 sm:inline-flex"
+          >
+            <span>Resume</span>
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </Link>
+
           <button
             type="button"
             onClick={() => {
@@ -49,7 +118,7 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
               onOpenCommandMenu();
             }}
             aria-label="Open command menu"
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs text-zinc-300 transition-colors hover:border-zinc-700 hover:text-zinc-100"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 px-3 py-1.5 font-mono text-xs text-zinc-300 transition-all duration-150 hover:border-zinc-700 hover:text-zinc-100 active:scale-[0.97]"
           >
             <Command className="h-3.5 w-3.5 text-accent" />
             <span className="hidden sm:inline">Command</span>
@@ -63,7 +132,7 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-zinc-300 transition-colors hover:border-zinc-700 hover:text-zinc-100 md:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background/80 text-zinc-300 transition-colors hover:border-zinc-700 hover:text-zinc-100 md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -73,7 +142,7 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-border bg-background px-6 py-4 md:hidden"
+          className="mx-auto mt-2 max-w-5xl rounded-2xl border border-border bg-surface/95 px-5 py-4 shadow-xl backdrop-blur-xl md:hidden"
         >
           <div className="flex flex-col gap-3">
             {NAV_LINKS.map((link) => (
@@ -81,11 +150,23 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-sm text-zinc-300 transition-colors hover:text-accent"
+                className={`text-sm transition-colors ${
+                  activeId === link.id
+                    ? "font-medium text-emerald-300"
+                    : "text-zinc-300 hover:text-accent"
+                }`}
               >
                 {link.label}
               </a>
             ))}
+            <Link
+              href="/resume"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center gap-1 text-sm text-zinc-300 transition-colors hover:text-accent"
+            >
+              <span>Resume</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </nav>
       )}

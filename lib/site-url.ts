@@ -6,35 +6,29 @@ const DEFAULT_SITE_URL = "https://htooaungkhant.dev";
  * metadata routes never throw ERR_INVALID_URL during builds.
  */
 export function resolveSiteUrl(rawValue?: string): string {
-  const candidates = [
-    rawValue,
-    process.env.VERCEL_PROJECT_PRODUCTION_URL,
-    process.env.VERCEL_URL,
-  ];
+  if (!rawValue) return DEFAULT_SITE_URL;
 
-  for (const candidate of candidates) {
-    if (!candidate) continue;
+  const cleaned = rawValue
+    .trim()
+    .replace(/^['"]+|['"]+$/g, "")
+    .trim()
+    .replace(/\/+$/, "");
 
-    const cleaned = candidate
-      .trim()
-      .replace(/^['"]+|['"]+$/g, "")
-      .trim()
-      .replace(/\/+$/, "");
+  if (!cleaned || /^(undefined|null)$/i.test(cleaned)) {
+    return DEFAULT_SITE_URL;
+  }
 
-    if (!cleaned || /^(undefined|null)$/i.test(cleaned)) continue;
+  const withProtocol = /^https?:\/\//i.test(cleaned)
+    ? cleaned
+    : `${/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(cleaned) ? "http" : "https"}://${cleaned}`;
 
-    const withProtocol = /^https?:\/\//i.test(cleaned)
-      ? cleaned
-      : `${/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(cleaned) ? "http" : "https"}://${cleaned}`;
-
-    try {
-      const parsed = new URL(withProtocol);
-      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-        return parsed.origin;
-      }
-    } catch {
-      // Try next candidate or fall back to DEFAULT_SITE_URL
+  try {
+    const parsed = new URL(withProtocol);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.origin;
     }
+  } catch {
+    // Fall back to DEFAULT_SITE_URL on invalid input
   }
 
   return DEFAULT_SITE_URL;

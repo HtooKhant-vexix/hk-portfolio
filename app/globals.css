@@ -11,6 +11,10 @@
 }
 
 @layer base {
+  :root {
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   html {
     scroll-behavior: smooth;
     background-color: var(--color-background);
@@ -20,6 +24,57 @@
   ::selection {
     background-color: rgba(16, 185, 129, 0.25);
     color: #6ee7b7;
+  }
+}
+
+.editorial-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s var(--ease-editorial);
+}
+
+.group:hover .editorial-underline,
+.editorial-underline:hover {
+  background-size: 100% 2px;
+}
+
+@keyframes ditherDrift {
+  0% {
+    background-position: 0 0, 12px 12px;
+  }
+  50% {
+    background-position: 12px 6px, 24px 18px;
+  }
+  100% {
+    background-position: 0 0, 12px 12px;
+  }
+}
+
+.dither-backdrop {
+  background-image:
+    radial-gradient(circle, rgba(16, 185, 129, 0.14) 1px, transparent 1px),
+    radial-gradient(circle, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  animation: ditherDrift 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .dither-backdrop {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 

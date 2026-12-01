@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { PROFILE } from "@/data/portfolio";
@@ -65,6 +66,7 @@ export default function RootLayout({
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} dark`}>
       <body className="min-h-screen bg-background font-sans text-zinc-100 antialiased">
         {children}
+        <Analytics />
       </body>
     </html>
   );

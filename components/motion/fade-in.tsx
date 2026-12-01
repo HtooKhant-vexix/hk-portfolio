@@ -3,25 +3,55 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
+export const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 interface FadeInProps {
   children: ReactNode;
   delay?: number;
   className?: string;
+  immediate?: boolean;
+  yOffset?: number;
 }
 
-export function FadeIn({ children, delay = 0, className }: FadeInProps) {
+export function FadeIn({
+  children,
+  delay = 0,
+  className,
+  immediate = false,
+  yOffset = 18,
+}: FadeInProps) {
   const prefersReducedMotion = useReducedMotion();
+
+  const hiddenState = prefersReducedMotion
+    ? { opacity: 1 }
+    : { opacity: 0, y: yOffset, filter: "blur(5px)" };
+  const visibleState = prefersReducedMotion
+    ? { opacity: 1 }
+    : { opacity: 1, y: 0, filter: "blur(0px)" };
+
+  const transition = prefersReducedMotion
+    ? { duration: 0 }
+    : { duration: 0.55, ease: EDITORIAL_EASE, delay };
+
+  if (immediate) {
+    return (
+      <motion.div
+        initial={hiddenState}
+        animate={visibleState}
+        transition={transition}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
+  }
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={hiddenState}
+      whileInView={visibleState}
       viewport={{ once: true, amount: "some" }}
-      transition={
-        prefersReducedMotion
-          ? { duration: 0 }
-          : { type: "spring", duration: 0.5, bounce: 0.1, delay }
-      }
+      transition={transition}
       className={className}
     >
       {children}
