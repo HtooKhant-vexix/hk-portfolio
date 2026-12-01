@@ -1,13 +1,12 @@
 import { ImageResponse } from "next/og";
 import { PROFILE } from "@/data/portfolio";
+import { getMetadataBase } from "@/lib/site-url";
 
 export const alt = `${PROFILE.name} — ${PROFILE.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const siteHost = new URL(
-  (process.env.NEXT_PUBLIC_SITE_URL || "https://htooaungkhant.dev").trim()
-).host;
+const siteHost = getMetadataBase().host;
 
 export default function OpenGraphImage() {
   return new ImageResponse(
