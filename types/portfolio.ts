@@ -1,0 +1,29 @@
+export type ProjectCategory = "All" | "Full-Stack" | "Systems & C" | "Web3 & Automation";
+
+export interface Project {
+  id: string;
+  title: string;
+  tagline: string;
+  category: Exclude<ProjectCategory, "All">;
+  featured?: boolean;
+  metrics: string[];
+  stack: string[];
+  repoUrl?: string;
+  liveUrl?: string;
+  overview: string;
+  architecture: string[];
+  challenges: string;
+}
+
+export interface ExperienceItem {
+  role: string;
+  organization: string;
+  location: string;
+  period: string;
+  highlights: string[];
+}
+
+export interface SkillGroup {
+  category: string;
+  items: string[];
+}
