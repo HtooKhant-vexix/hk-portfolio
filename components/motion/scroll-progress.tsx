@@ -1,9 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useScroll, useSpring } from "motion/react";
 
 export function ScrollProgress() {
-  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 280,
@@ -11,13 +10,11 @@ export function ScrollProgress() {
     restDelta: 0.001,
   });
 
-  if (prefersReducedMotion) return null;
-
   return (
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-accent/90 shadow-[0_0_10px_rgba(16,185,129,0.6)]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-accent/90 shadow-[0_0_10px_rgba(16,185,129,0.6)] motion-reduce:hidden"
     />
   );
 }

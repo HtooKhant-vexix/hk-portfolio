@@ -22,15 +22,13 @@ export function FadeIn({
 }: FadeInProps) {
   const prefersReducedMotion = useReducedMotion();
 
-  const hiddenState = prefersReducedMotion
-    ? { opacity: 1 }
-    : { opacity: 0, y: yOffset, filter: "blur(5px)" };
-  const visibleState = prefersReducedMotion
-    ? { opacity: 1 }
-    : { opacity: 1, y: 0, filter: "blur(0px)" };
+  // Keep initial/visible shapes identical across SSR and first client render
+  // to avoid hydration mismatches when prefers-reduced-motion is enabled.
+  const hiddenState = { opacity: 0, y: yOffset, filter: "blur(5px)" };
+  const visibleState = { opacity: 1, y: 0, filter: "blur(0px)" };
 
   const transition = prefersReducedMotion
-    ? { duration: 0 }
+    ? { duration: 0.01 }
     : { duration: 0.55, ease: EDITORIAL_EASE, delay };
 
   if (immediate) {

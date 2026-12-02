@@ -1,4 +1,9 @@
-export type ProjectCategory = "All" | "Full-Stack" | "Systems & C" | "Web3 & Automation";
+export type ProjectCategory =
+  | "All"
+  | "Full-Stack"
+  | "Mobile & IoT"
+  | "Systems & C"
+  | "Web3 & Automation";
 
 export interface Project {
   id: string;
@@ -26,4 +31,9 @@ export interface ExperienceItem {
 export interface SkillGroup {
   category: string;
   items: string[];
+}
+
+export interface CertificationItem {
+  title: string;
+  issuer: string;
 }

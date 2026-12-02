@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type MotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, type MotionValue, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 
 interface ScrollQuoteProps {
@@ -21,7 +21,7 @@ function Word({
 
   return (
     <span className="relative mr-[0.28em] inline-block">
-      <motion.span style={{ opacity }} className="inline-block">
+      <motion.span style={{ opacity }} className="inline-block motion-reduce:!opacity-100">
         {word}
       </motion.span>
     </span>
@@ -29,7 +29,6 @@ function Word({
 }
 
 export function ScrollQuote({ quote, attribution }: ScrollQuoteProps) {
-  const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -45,25 +44,23 @@ export function ScrollQuote({ quote, attribution }: ScrollQuoteProps) {
       aria-label="Engineering principle"
       className="py-8 md:py-12"
     >
-      <div className="mx-auto max-w-3xl border-y border-border/70 py-10 md:py-14">
-        <p className="text-2xl font-semibold leading-snug tracking-tight text-zinc-100 sm:text-3xl md:text-4xl">
-          {prefersReducedMotion
-            ? quote
-            : words.map((word, idx) => {
-                const start = idx / words.length;
-                const end = start + 1 / words.length;
-                return (
-                  <Word
-                    key={`${word}-${idx}`}
-                    word={word}
-                    progress={scrollYProgress}
-                    range={[start, end]}
-                  />
-                );
-              })}
+      <div className="mx-auto max-w-3xl border-y border-border/80 py-10 md:py-14">
+        <p className="text-2xl font-semibold leading-snug tracking-tight text-ink sm:text-3xl md:text-4xl">
+          {words.map((word, idx) => {
+            const start = idx / words.length;
+            const end = start + 1 / words.length;
+            return (
+              <Word
+                key={`${word}-${idx}`}
+                word={word}
+                progress={scrollYProgress}
+                range={[start, end]}
+              />
+            );
+          })}
         </p>
         {attribution && (
-          <p className="mt-4 font-mono text-xs uppercase tracking-wider text-zinc-500">
+          <p className="mt-4 font-mono text-xs uppercase tracking-wider text-ink-subtle">
             {attribution}
           </p>
         )}

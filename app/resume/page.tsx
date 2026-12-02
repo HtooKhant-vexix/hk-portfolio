@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { PrintButton } from "@/components/portfolio/print-button";
-import { EXPERIENCE, PROFILE, PROJECTS, SKILL_GROUPS } from "@/data/portfolio";
+import {
+  CERTIFICATIONS,
+  EXPERIENCE,
+  PROFILE,
+  PROJECTS,
+  SKILL_GROUPS,
+} from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -16,7 +22,7 @@ export default function ResumePage() {
       <div className="mx-auto mb-6 flex max-w-3xl items-center justify-between px-6 print:hidden">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-zinc-100"
+          className="inline-flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-ink"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Portfolio</span>
@@ -110,6 +116,21 @@ export default function ResumePage() {
                     <li key={highlight}>{highlight}</li>
                   ))}
                 </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Certifications */}
+        <section className="mt-5">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+            Certifications
+          </h2>
+          <div className="mt-2 grid gap-x-6 gap-y-1.5 text-xs sm:grid-cols-2">
+            {CERTIFICATIONS.map((cert) => (
+              <div key={cert.title}>
+                <span className="font-semibold text-zinc-900">{cert.title}</span>
+                <span className="text-zinc-600"> — {cert.issuer}</span>
               </div>
             ))}
           </div>

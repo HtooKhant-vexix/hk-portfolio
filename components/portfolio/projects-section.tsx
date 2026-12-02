@@ -15,7 +15,13 @@ import { ProjectDrawer } from "@/components/portfolio/project-drawer";
 import { PROJECTS } from "@/data/portfolio";
 import type { Project, ProjectCategory } from "@/types/portfolio";
 
-const CATEGORIES: ProjectCategory[] = ["All", "Full-Stack", "Systems & C", "Web3 & Automation"];
+const CATEGORIES: ProjectCategory[] = [
+  "All",
+  "Full-Stack",
+  "Mobile & IoT",
+  "Systems & C",
+  "Web3 & Automation",
+];
 
 interface ProjectsSectionProps {
   onSelectProject?: (project: Project) => void;
@@ -66,12 +72,12 @@ export function ProjectsSection({
       <FadeIn className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="font-mono text-xs uppercase tracking-wider text-accent">Selected Work</p>
-          <h2 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-100">
+          <h2 className="mt-1 text-2xl font-semibold tracking-tight text-ink">
             Featured Engineering Projects
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-1 rounded-full border border-border bg-surface p-1">
+        <div className="flex flex-wrap gap-1 rounded-full border border-border bg-surface p-1 shadow-xs">
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
             return (
@@ -84,7 +90,7 @@ export function ProjectsSection({
                   setHoveredIndex(null);
                 }}
                 className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
-                  isActive ? "text-zinc-100" : "text-zinc-400 hover:text-zinc-200"
+                  isActive ? "text-ink" : "text-ink-muted hover:text-ink"
                 }`}
               >
                 {isActive && (
@@ -95,7 +101,7 @@ export function ProjectsSection({
                         ? { duration: 0 }
                         : { duration: 0.35, ease: EDITORIAL_EASE }
                     }
-                    className="absolute inset-0 rounded-full bg-zinc-800"
+                    className="absolute inset-0 rounded-full bg-surface-hover dark:bg-zinc-800"
                   />
                 )}
                 <span className="relative z-10">{category}</span>
@@ -123,27 +129,27 @@ export function ProjectsSection({
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 font-mono text-xs">
-                      <span className="text-zinc-500">{counter}</span>
-                      <span className="text-zinc-700">·</span>
-                      <span className="text-accent">{project.category}</span>
+                      <span className="text-ink-subtle">{counter}</span>
+                      <span className="text-border">·</span>
+                      <span className="text-accent-fg">{project.category}</span>
                     </div>
-                    <span className="inline-flex items-center gap-1 text-xs text-zinc-400 transition-colors group-hover:text-zinc-100">
+                    <span className="inline-flex items-center gap-1 text-xs text-ink-muted transition-colors group-hover:text-ink">
                       Case Study
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </span>
                   </div>
 
-                  <h3 className="mt-3 text-lg font-semibold text-zinc-100">
+                  <h3 className="mt-3 text-lg font-semibold text-ink">
                     <span className="editorial-underline inline pb-0.5">{project.title}</span>
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{project.tagline}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{project.tagline}</p>
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-1.5">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded border border-border bg-background/80 px-2 py-0.5 font-mono text-[11px] text-zinc-300 transition-colors group-hover:border-zinc-700"
+                      className="rounded border border-border bg-background/80 px-2 py-0.5 font-mono text-[11px] text-ink-muted transition-colors group-hover:border-zinc-300 dark:group-hover:border-zinc-700"
                     >
                       {tech}
                     </span>
@@ -166,16 +172,16 @@ export function ProjectsSection({
             exit={{ opacity: 0, y: 20, scale: 0.94 }}
             transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
             aria-label={`Open ${activeProject.title} case study`}
-            className="fixed bottom-6 left-1/2 z-30 hidden -translate-x-1/2 overflow-hidden rounded-full border border-zinc-700/80 bg-surface/85 px-4 py-2 text-xs shadow-[0_14px_38px_-10px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-colors hover:border-emerald-500/40 sm:flex sm:items-center sm:gap-2.5"
+            className="fixed bottom-6 left-1/2 z-30 hidden -translate-x-1/2 overflow-hidden rounded-full border border-border bg-surface/85 px-4 py-2 text-xs shadow-[0_14px_38px_-10px_rgba(0,0,0,0.22)] backdrop-blur-xl transition-colors hover:border-emerald-500/40 dark:border-zinc-700/80 dark:shadow-[0_14px_38px_-10px_rgba(0,0,0,0.8)] sm:flex sm:items-center sm:gap-2.5"
           >
-            <span className="font-mono text-accent">
+            <span className="font-mono text-accent-fg">
               {String(activeIndex + 1).padStart(2, "0")}/
               {String(filteredProjects.length).padStart(2, "0")}
             </span>
-            <span className="max-w-64 truncate font-medium text-zinc-200">
+            <span className="max-w-64 truncate font-medium text-ink">
               {activeProject.title}
             </span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" />
             <motion.span
               aria-hidden="true"
               animate={{ width: `${progressPercent}%` }}

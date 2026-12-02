@@ -1,45 +1,109 @@
-import { ExperienceItem, Project, SkillGroup } from "@/types/portfolio";
+import {
+  CertificationItem,
+  ExperienceItem,
+  Project,
+  SkillGroup,
+} from "@/types/portfolio";
 
 export const PROFILE = {
   name: "Htoo Aung Khant",
   role: "Frontend & Full-Stack Software Engineer",
-  location: "Pathum Thani / Bangkok, Thailand",
+  location: "Bang Na, Bangkok, Thailand",
   availability: "Open to Frontend & Full-Stack Roles in Bangkok",
   email: "hello@htooaungkhant.dev",
-  github: "https://github.com/htooaungkhant",
+  github: "https://github.com/HtooKhant-vexix",
   linkedin: "https://linkedin.com/in/htooaungkhant",
   summary:
-    "Full-Stack Software Engineer and 42 Bangkok Common Core cadet building resilient Next.js & TypeScript web applications, offline-first operational dashboards, and low-level C systems.",
+    "Full-Stack Software Engineer and 42 Bangkok Common Core cadet building resilient Next.js & TypeScript web apps, React Native IoT/mobile systems, offline-first operational dashboards, and low-level C programs.",
 };
 
 export const PROJECTS: Project[] = [
   {
     id: "fms-central",
-    title: "Fuel Station Management System (FMS)",
-    tagline: "Multi-branch forecourt POS, tank telemetry, and centralized executive reporting.",
+    title: "Fuel Station Management System & Forecourt Apps",
+    tagline:
+      "Multi-branch MERN/PostgreSQL forecourt platform with React Native Android dispenser and tank-gauge apps.",
     category: "Full-Stack",
     featured: true,
     metrics: [
       "20+ Production Stations",
       "10-Branch Enterprise Rollout (Kyawsan)",
-      "Zero-Downtime Offline Kiosk",
+      "Serial, RFID/NFC & Thermal Printer",
     ],
-    stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Redis", "Docker"],
+    stack: [
+      "React",
+      "React Native",
+      "Next.js",
+      "Node.js",
+      "MongoDB",
+      "PostgreSQL",
+      "AWS EC2",
+    ],
     overview:
-      "End-to-end fuel retail operations platform deployed across more than 20 active fuel stations in Myanmar—including a 10-station centralized network for Kyawsan. Combines a local-network station kiosk app with a multi-branch management dashboard.",
+      "End-to-end fuel retail operations platform maintained and expanded at Digital Engineering Tech across 20+ active stations—including a 10-station centralized network for Kyawsan. Combines a Figma-designed web manager dashboard, React Native Android forecourt apps, and cloud hosting on AWS EC2.",
     architecture: [
-      "Local-First Station Kiosk: Runs on station LAN hardware with local persistence so pump sales, nozzle meter readings, and shift handovers continue uninterrupted during ISP blackouts.",
-      "Idempotent Sync Engine: Queues local shift ledgers and reconciles transactions with the central PostgreSQL cluster using deterministic event IDs once connectivity resumes.",
-      "Centralized Multi-Branch Dashboard: Aggregates live fuel volume, dispenser variance, credit customer balances, and branch P&L across 10+ locations in a single Next.js interface.",
-      "Granular RBAC & Audit Logs: Enforces strict permission boundaries between forecourt cashiers, station supervisors, and corporate auditors with immutable shift-close snapshots.",
+      "Fuel Dispenser Android App (React Native): Direct serial communication with fuel dispensers for preset fueling, permit authorization, live filling control, thermal receipt printing, and RFID/NFC operator access.",
+      "Automatic Tank Gauge (ATG) Android App (React Native): Polls ATG sensors over serial communication to visualize real-time tank levels, fuel temperature, and manual reconciliation entries.",
+      "Local-First Station Sync & Manager Dashboard: Queues shift ledgers during rural ISP dropouts and reconciles idempotently with central dashboards hosted on AWS EC2.",
     ],
     challenges:
-      "Preventing duplicate ledger entries and inventory drift when unreliable rural internet connections dropped mid-sync—solved via idempotent transaction batching and two-phase shift reconciliation.",
+      "Maintaining deterministic serial hardware communication and preventing duplicate ledger entries when unreliable rural internet connections dropped mid-shift.",
+  },
+  {
+    id: "smart-home-iot",
+    title: "Smart Home IoT & Edge Control Mobile App",
+    tagline:
+      "Cross-platform React Native & Expo application controlling hardware devices via MQTT and Modbus serial protocols.",
+    category: "Mobile & IoT",
+    featured: true,
+    metrics: [
+      "MQTT + Modbus Serial",
+      "Real-Time Device Telemetry",
+      "Zustand Global State",
+    ],
+    stack: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Zustand",
+      "MQTT",
+      "Modbus / Serial",
+    ],
+    overview:
+      "Cross-platform smart home control application built at Innovatic IoT House, enabling users to monitor sensor states and dispatch real-time commands to edge microcontrollers and industrial relays.",
+    architecture: [
+      "Hybrid Hardware Transport: Combines Mosquitto MQTT messaging with serial/Modbus protocol adapters for reliable bidirectional hardware control.",
+      "Predictable Client State: Uses Zustand stores and TypeScript contracts to batch high-frequency sensor updates without dropping UI frame rates.",
+    ],
+    challenges:
+      "Coordinating asynchronous MQTT state updates with serial/Modbus device acknowledgements so UI switches always reflect true hardware state.",
+  },
+  {
+    id: "guidemigo-mobile",
+    title: "GuideMigo — Mobile Travel Guide Application",
+    tagline:
+      "Location-aware cross-platform travel companion built with React Native, Expo, and TypeScript.",
+    category: "Mobile & IoT",
+    metrics: [
+      "Location-Based Services",
+      "Real-Time Search",
+      "React Native + Expo",
+    ],
+    stack: ["React Native", "Expo", "TypeScript", "Zustand", "REST APIs"],
+    overview:
+      "Scalable cross-platform mobile travel guide built at Innovatic IoT House with real-time destination search, geolocation discovery, and secure user authentication.",
+    architecture: [
+      "Modular Expo Architecture: Integrated native location services, secure auth flows, and responsive reusable UI primitives across iOS and Android.",
+      "Fast Search & Filtering: Debounced real-time search paired with Zustand state caching for smooth navigation across place details.",
+    ],
+    challenges:
+      "Keeping map/location queries responsive on mid-range mobile hardware while handling intermittent mobile network conditions.",
   },
   {
     id: "cms-ecommerce-medusa",
     title: "Headless Cross-Border Commerce Platform",
-    tagline: "Modular MedusaJS v2 backend paired with a server-rendered Next.js App Router storefront.",
+    tagline:
+      "Modular MedusaJS v2 backend paired with a server-rendered Next.js App Router storefront.",
     category: "Full-Stack",
     featured: true,
     metrics: [
@@ -47,7 +111,15 @@ export const PROJECTS: Project[] = [
       "Sub-Second Cached Catalog",
       "Custom Preorder State Machine",
     ],
-    stack: ["Next.js", "React 19", "TypeScript", "MedusaJS v2", "PostgreSQL", "Redis", "Tailwind CSS"],
+    stack: [
+      "Next.js",
+      "React 19",
+      "TypeScript",
+      "MedusaJS v2",
+      "PostgreSQL",
+      "Redis",
+      "Tailwind CSS",
+    ],
     overview:
       "Full-stack headless commerce engine built to handle cross-border preorder sourcing, multi-currency pricing, and staged fulfillment workflows without monolithic platform lock-in.",
     architecture: [
@@ -61,7 +133,8 @@ export const PROJECTS: Project[] = [
   {
     id: "42-core-systems",
     title: "42 Bangkok Unix & C Systems Suite",
-    tagline: "Algorithmic stack sorting and POSIX-compliant standard library implementations in strict C.",
+    tagline:
+      "Algorithmic stack sorting and POSIX-compliant standard library implementations in strict C.",
     category: "Systems & C",
     featured: true,
     metrics: [
@@ -81,27 +154,16 @@ export const PROJECTS: Project[] = [
       "Designing deterministic error-cleanup paths across nested heap allocations under strict 42 Norm constraints (25 lines per function, 5 functions per file) with zero leaks.",
   },
   {
-    id: "iot-telemetry-ui",
-    title: "Industrial IoT Monitoring & Edge Control UI",
-    tagline: "Real-time sensor visualization and MQTT device management interface.",
-    category: "Full-Stack",
-    metrics: ["Sub-Second Telemetry", "MQTT / WebSocket Bridge", "Dockerized Edge Stack"],
-    stack: ["React", "TypeScript", "Node.js", "InfluxDB", "MQTT", "Docker"],
-    overview:
-      "Frontend telemetry interfaces and local automation dashboards developed for industrial IoT deployments and edge microcontroller networks.",
-    architecture: [
-      "Real-Time Stream Ingestion: Subscribes to Mosquitto MQTT topics bridged over WebSockets to render live device states and threshold alerts without UI jank.",
-      "Time-Series Diagnostics: Queries InfluxDB downsampled buckets to display historical sensor trends across configurable 1h, 24h, and 7d windows.",
-    ],
-    challenges:
-      "Throttling high-frequency sensor bursts on the client side using batched state updates so browser frame rates remain locked at 60fps.",
-  },
-  {
     id: "arbitrage-signal-engine",
     title: "Automated Funding Rate & Signal Pipeline",
-    tagline: "Event-driven crypto market telemetry and webhook execution workflow.",
+    tagline:
+      "Event-driven crypto market telemetry and webhook execution workflow.",
     category: "Web3 & Automation",
-    metrics: ["Multi-Exchange CCXT Feeds", "Automated Alert Routing", "Pine Script v5"],
+    metrics: [
+      "Multi-Exchange CCXT Feeds",
+      "Automated Alert Routing",
+      "Pine Script v5",
+    ],
     stack: ["Node.js", "TypeScript", "CCXT", "n8n", "Pine Script v5"],
     overview:
       "Automated quantitative monitoring pipeline tracking perpetual futures funding differentials and technical market structure shifts across major exchanges.",
@@ -126,13 +188,42 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
   },
   {
-    role: "Frontend Developer (R&D Department)",
+    role: "Frontend Developer (Web & Mobile)",
+    organization: "Innovatic IoT House",
+    location: "Bangkok / Remote",
+    period: "2025",
+    highlights: [
+      "Built GuideMigo, a cross-platform travel guide app in React Native, Expo, TypeScript, and Zustand with real-time search and geolocation.",
+      "Engineered a Smart Home IoT mobile application integrating MQTT and Modbus serial communication for live device control.",
+    ],
+  },
+  {
+    role: "MERN-Stack Developer",
     organization: "Digital Engineering Tech",
     location: "Yangon / Remote",
-    period: "Previous",
+    period: "2023 — 2025",
     highlights: [
-      "Built responsive web interfaces and telemetry dashboards for Internet of Things (IoT) systems.",
-      "Collaborated with embedded and backend engineers to visualize real-time sensor streams.",
+      "Maintained and scaled the Realtime Fuel Management System (MERN stack), React manager dashboards, and AWS EC2 production deployments.",
+      "Built React Native Android apps for Fuel Dispensers and Automatic Tank Gauge (ATG) systems using serial communication, RFID/NFC, and thermal printers.",
+    ],
+  },
+  {
+    role: "Frontend Developer",
+    organization: "MMSIT (Developer Workshop)",
+    location: "Yangon",
+    period: "2022 — 2023",
+    highlights: [
+      "Partnered with backend engineers and UI/UX designers to build POS web applications, an NFT Marketplace, and analytics dashboards.",
+      "Delivered reusable, responsive component libraries using React, Material UI, and Mantine UI.",
+    ],
+  },
+  {
+    role: "Frontend Developer (Internship)",
+    organization: "Lyrion Innovation",
+    location: "Yangon",
+    period: "2022 — 2023",
+    highlights: [
+      "Collaborated with backend developers and UI/UX designers to create responsive web applications, dashboards, and reusable components.",
     ],
   },
   {
@@ -148,15 +239,58 @@ export const EXPERIENCE: ExperienceItem[] = [
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    category: "Frontend & UI",
-    items: ["Next.js (App Router)", "React 19", "TypeScript", "Tailwind CSS v4", "Motion", "shadcn/ui"],
+    category: "Frontend & Mobile",
+    items: [
+      "Next.js (App Router)",
+      "React 19",
+      "React Native / Expo",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Zustand / Redux Toolkit",
+      "Motion",
+    ],
   },
   {
     category: "Backend & Data",
-    items: ["Node.js", "PostgreSQL", "MySQL", "Redis", "MedusaJS v2", "REST APIs"],
+    items: [
+      "Node.js",
+      "Express / NestJS",
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
+      "Prisma",
+      "MedusaJS v2",
+    ],
   },
   {
-    category: "Systems & DevOps",
-    items: ["C", "Linux (Ubuntu/Debian)", "Docker", "Git / GitHub", "n8n", "Bash"],
+    category: "Systems, IoT & Cloud",
+    items: [
+      "C (42 Norm)",
+      "Linux",
+      "MQTT & Modbus / Serial",
+      "Docker",
+      "AWS EC2",
+      "Raspberry Pi / ESP",
+      "Git / GitHub",
+    ],
+  },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    title: "Information Technology Passport Examination (ITPEC)",
+    issuer: "Myanmar Computer Professionals Association",
+  },
+  {
+    title: "Special Web Design",
+    issuer: "MMS One Stop IT Solution",
+  },
+  {
+    title: "Web Development",
+    issuer: "AIMT — Advanced Institute of Mechanics and Technology",
+  },
+  {
+    title: "Web Development with HTML, CSS, JavaScript",
+    issuer: "Mimo",
   },
 ];

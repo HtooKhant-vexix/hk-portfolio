@@ -59,7 +59,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs dark:bg-black/70"
           />
 
           <motion.aside
@@ -75,16 +75,16 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
           >
             <div className="flex items-start justify-between gap-4 border-b border-border pb-6">
               <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-accent">
+                <p className="font-mono text-xs uppercase tracking-wider text-accent-fg">
                   {project.category}
                 </p>
                 <h2
                   id="project-drawer-title"
-                  className="mt-1.5 text-2xl font-bold tracking-tight text-zinc-100"
+                  className="mt-1.5 text-2xl font-bold tracking-tight text-ink"
                 >
                   {project.title}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{project.tagline}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{project.tagline}</p>
               </div>
 
               <button
@@ -92,7 +92,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close case study drawer"
-                className="rounded-lg border border-border bg-background p-2 text-zinc-400 transition-colors hover:border-zinc-700 hover:text-zinc-100"
+                className="rounded-lg border border-border bg-background p-2 text-ink-muted transition-colors hover:border-zinc-400 hover:text-ink dark:hover:border-zinc-700"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -104,7 +104,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                   {project.metrics.map((metric) => (
                     <span
                       key={metric}
-                      className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300"
+                      className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-accent-fg"
                     >
                       {metric}
                     </span>
@@ -113,14 +113,14 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               )}
 
               <section className="space-y-2">
-                <h3 className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                <h3 className="font-mono text-xs uppercase tracking-wider text-ink-subtle">
                   Overview
                 </h3>
-                <p className="text-sm leading-relaxed text-zinc-300">{project.overview}</p>
+                <p className="text-sm leading-relaxed text-ink-muted">{project.overview}</p>
               </section>
 
               <section className="space-y-3">
-                <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-400">
+                <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-subtle">
                   <Layers className="h-3.5 w-3.5 text-accent" />
                   <span>Architecture & Implementation</span>
                 </h3>
@@ -128,7 +128,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                   {project.architecture.map((item) => (
                     <li
                       key={item}
-                      className="rounded-lg border border-border bg-background/60 p-3.5 text-sm leading-relaxed text-zinc-300"
+                      className="rounded-lg border border-border bg-background/80 p-3.5 text-sm leading-relaxed text-ink-muted"
                     >
                       {item}
                     </li>
@@ -137,24 +137,24 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               </section>
 
               <section className="space-y-2">
-                <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-400">
+                <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-subtle">
                   <ShieldAlert className="h-3.5 w-3.5 text-accent" />
                   <span>Key Engineering Challenge</span>
                 </h3>
-                <p className="rounded-lg border border-border bg-background/60 p-4 text-sm leading-relaxed text-zinc-300">
+                <p className="rounded-lg border border-border bg-background/80 p-4 text-sm leading-relaxed text-ink-muted">
                   {project.challenges}
                 </p>
               </section>
 
               <section className="space-y-3">
-                <h3 className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                <h3 className="font-mono text-xs uppercase tracking-wider text-ink-subtle">
                   Technology Stack
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-border bg-background px-2.5 py-1 font-mono text-xs text-zinc-200"
+                      className="rounded-md border border-border bg-background px-2.5 py-1 font-mono text-xs text-ink"
                     >
                       {tech}
                     </span>
@@ -169,7 +169,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-zinc-950 transition-opacity hover:opacity-90"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:text-zinc-950"
                     >
                       <span>Live Deployment</span>
                       <ArrowUpRight className="h-4 w-4" />
@@ -180,7 +180,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                       href={project.repoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm text-zinc-200 transition-colors hover:border-zinc-700"
+                      className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm text-ink transition-colors hover:border-zinc-400 dark:hover:border-zinc-700"
                     >
                       <GitHubIcon className="h-4 w-4" />
                       <span>Source Repository</span>
