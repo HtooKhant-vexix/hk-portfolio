@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScro
 import { ArrowUp } from "lucide-react";
 import { useState } from "react";
 import { EDITORIAL_EASE } from "@/components/motion/fade-in";
+import { useLenisScroll } from "@/components/motion/smooth-scroll";
 
 interface BackToTopProps {
   hidden?: boolean;
@@ -11,6 +12,7 @@ interface BackToTopProps {
 
 export function BackToTop({ hidden = false }: BackToTopProps) {
   const prefersReducedMotion = useReducedMotion();
+  const { scrollTo } = useLenisScroll();
   const { scrollY } = useScroll();
   const [visible, setVisible] = useState(false);
 
@@ -22,7 +24,7 @@ export function BackToTop({ hidden = false }: BackToTopProps) {
   });
 
   function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    scrollTo(0);
   }
 
   return (

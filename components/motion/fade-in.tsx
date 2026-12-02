@@ -10,6 +10,7 @@ interface FadeInProps {
   delay?: number;
   className?: string;
   immediate?: boolean;
+  ready?: boolean;
   yOffset?: number;
 }
 
@@ -18,26 +19,25 @@ export function FadeIn({
   delay = 0,
   className,
   immediate = false,
-  yOffset = 18,
+  ready = true,
+  yOffset = 24,
 }: FadeInProps) {
   const prefersReducedMotion = useReducedMotion();
 
-  // Keep initial/visible shapes identical across SSR and first client render
-  // to avoid hydration mismatches when prefers-reduced-motion is enabled.
-  const hiddenState = { opacity: 0, y: yOffset, filter: "blur(5px)" };
-  const visibleState = { opacity: 1, y: 0, filter: "blur(0px)" };
+  const hiddenState = { opacity: 0, y: yOffset, scale: 0.98 };
+  const visibleState = { opacity: 1, y: 0, scale: 1 };
 
   const transition = prefersReducedMotion
     ? { duration: 0.01 }
-    : { duration: 0.55, ease: EDITORIAL_EASE, delay };
+    : { duration: 0.6, ease: EDITORIAL_EASE, delay };
 
   if (immediate) {
     return (
       <motion.div
         initial={hiddenState}
-        animate={visibleState}
+        animate={ready ? visibleState : hiddenState}
         transition={transition}
-        className={className}
+        className={`will-change-transform ${className ?? ""}`}
       >
         {children}
       </motion.div>
@@ -48,9 +48,9 @@ export function FadeIn({
     <motion.div
       initial={hiddenState}
       whileInView={visibleState}
-      viewport={{ once: true, amount: "some" }}
+      viewport={{ once: true, amount: "some", margin: "0px 0px -72px 0px" }}
       transition={transition}
-      className={className}
+      className={`will-change-transform ${className ?? ""}`}
     >
       {children}
     </motion.div>

@@ -10,9 +10,9 @@ export const PROFILE = {
   role: "Frontend & Full-Stack Software Engineer",
   location: "Bang Na, Bangkok, Thailand",
   availability: "Open to Frontend & Full-Stack Roles in Bangkok",
-  email: "hello@htooaungkhant.dev",
+  email: "htooaungkhant2003@gmail.com",
   github: "https://github.com/HtooKhant-vexix",
-  linkedin: "https://linkedin.com/in/htooaungkhant",
+  linkedin: "https://www.linkedin.com/in/htooaungkhant/",
   summary:
     "Full-Stack Software Engineer and 42 Bangkok Common Core cadet building resilient Next.js & TypeScript web apps, React Native IoT/mobile systems, offline-first operational dashboards, and low-level C programs.",
 };

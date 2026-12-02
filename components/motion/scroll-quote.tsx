@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type MotionValue, useScroll, useTransform } from "motion/react";
+import { motion, type MotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef } from "react";
 
 interface ScrollQuoteProps {
@@ -36,6 +36,12 @@ export function ScrollQuote({ quote, attribution }: ScrollQuoteProps) {
     offset: ["start 0.85", "end 0.45"],
   });
 
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 28,
+    mass: 0.25,
+  });
+
   const words = quote.split(/\s+/);
 
   return (
@@ -53,7 +59,7 @@ export function ScrollQuote({ quote, attribution }: ScrollQuoteProps) {
               <Word
                 key={`${word}-${idx}`}
                 word={word}
-                progress={scrollYProgress}
+                progress={smoothProgress}
                 range={[start, end]}
               />
             );

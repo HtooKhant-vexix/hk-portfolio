@@ -18,6 +18,7 @@ interface SpotlightCardProps {
   onClick?: () => void;
   onHoverChange?: (hovered: boolean) => void;
   cursorLabel?: string;
+  enableLayout?: boolean;
 }
 
 export function SpotlightCard({
@@ -26,6 +27,7 @@ export function SpotlightCard({
   onClick,
   onHoverChange,
   cursorLabel,
+  enableLayout = false,
 }: SpotlightCardProps) {
   const prefersReducedMotion = useReducedMotion();
   const [hovered, setHovered] = useState(false);
@@ -33,8 +35,8 @@ export function SpotlightCard({
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const pillX = useSpring(mouseX, { stiffness: 360, damping: 30, mass: 0.5 });
-  const pillY = useSpring(mouseY, { stiffness: 360, damping: 30, mass: 0.5 });
+  const pillX = useSpring(mouseX, { stiffness: 420, damping: 32, mass: 0.35 });
+  const pillY = useSpring(mouseY, { stiffness: 420, damping: 32, mass: 0.35 });
 
   function handleMouseMove({ currentTarget, clientX, clientY }: MouseEvent<HTMLDivElement>) {
     const { left, top } = currentTarget.getBoundingClientRect();
@@ -63,21 +65,23 @@ export function SpotlightCard({
 
   return (
     <motion.div
-      layout={!prefersReducedMotion}
-      initial={{ opacity: 0, scale: 0.97 }}
-      animate={{ opacity: 1, scale: 1 }}
+      layout={enableLayout && !prefersReducedMotion}
+      initial={{ opacity: 0, y: 18, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: "some", margin: "0px 0px -40px 0px" }}
       exit={{ opacity: 0, scale: 0.97 }}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
+      data-cursor={cursorLabel ? "card" : undefined}
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
       onKeyDown={handleKeyDown}
-      whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+      whileHover={prefersReducedMotion ? undefined : { y: -4 }}
       whileTap={onClick && !prefersReducedMotion ? { scale: 0.99 } : undefined}
-      transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-      className={`group relative h-full overflow-hidden rounded-xl border border-border bg-surface/90 p-6 shadow-xs backdrop-blur-xs transition-colors duration-200 hover:border-zinc-300 hover:shadow-[0_14px_40px_-14px_rgba(0,0,0,0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:hover:border-zinc-700 dark:hover:shadow-[0_14px_40px_-14px_rgba(0,0,0,0.65)] ${className}`}
+      transition={{ duration: prefersReducedMotion ? 0.01 : 0.45, ease: EDITORIAL_EASE }}
+      className={`group relative h-full overflow-hidden rounded-xl border border-border bg-surface/95 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.08)] transition-[border-color,box-shadow] duration-200 hover:border-zinc-300 hover:shadow-[0_16px_42px_-14px_rgba(0,0,0,0.14)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05),0_16px_40px_-16px_rgba(0,0,0,0.5)] dark:hover:border-zinc-700 dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_20px_48px_-14px_rgba(0,0,0,0.72)] ${className}`}
     >
       <motion.div
         className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -97,12 +101,12 @@ export function SpotlightCard({
           {hovered && (
             <motion.div
               aria-hidden="true"
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.8 }}
-              transition={{ duration: 0.18, ease: EDITORIAL_EASE }}
+              exit={{ opacity: 0, scale: 0.85 }}
+              transition={{ duration: 0.16, ease: EDITORIAL_EASE }}
               style={{ x: pillX, y: pillY }}
-              className="pointer-events-none absolute left-0 top-0 z-30 hidden -translate-x-1/2 -translate-y-[135%] items-center gap-1 rounded-full border border-emerald-400/30 bg-accent px-2.5 py-1 font-mono text-[11px] font-semibold text-white shadow-lg dark:text-zinc-950 md:inline-flex"
+              className="pointer-events-none absolute left-0 top-0 z-30 hidden translate-x-3 translate-y-3 items-center gap-1 rounded-full border border-emerald-400/30 bg-accent px-2.5 py-1 font-mono text-[11px] font-semibold text-white shadow-lg will-change-transform dark:text-zinc-950 md:inline-flex"
             >
               <span>{cursorLabel}</span>
               <ArrowUpRight className="h-3 w-3" />

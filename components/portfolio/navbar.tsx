@@ -125,7 +125,7 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
           >
             <Command className="h-3.5 w-3.5 text-accent" />
             <span className="hidden sm:inline">Command</span>
-            <kbd className="rounded bg-surface-hover px-1.5 py-0.5 text-[10px] text-ink-subtle">
+            <kbd className="hidden rounded bg-surface-hover px-1.5 py-0.5 text-[10px] text-ink-subtle sm:inline">
               ⌘K
             </kbd>
           </button>

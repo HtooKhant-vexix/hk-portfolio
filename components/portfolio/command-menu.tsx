@@ -77,7 +77,7 @@ export function CommandMenu({
                 />
               </div>
 
-              <Command.List className="max-h-80 overflow-y-auto p-2">
+              <Command.List data-lenis-prevent className="max-h-80 overflow-y-auto p-2">
                 <Command.Empty className="py-8 text-center text-sm text-ink-subtle">
                   No matching commands.
                 </Command.Empty>

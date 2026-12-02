@@ -6,9 +6,10 @@ import {
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
+  useTransform,
 } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { useRef, useState } from "react";
+import { type CSSProperties, useMemo, useRef, useState } from "react";
 import { EDITORIAL_EASE, FadeIn } from "@/components/motion/fade-in";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { ProjectDrawer } from "@/components/portfolio/project-drawer";
@@ -42,6 +43,20 @@ export function ProjectsSection({
 
   const handleSelectProject = onSelectProject ?? setLocalSelectedProject;
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<ProjectCategory, number> = {
+      All: PROJECTS.length,
+      "Full-Stack": 0,
+      "Mobile & IoT": 0,
+      "Systems & C": 0,
+      "Web3 & Automation": 0,
+    };
+    for (const p of PROJECTS) {
+      counts[p.category] += 1;
+    }
+    return counts;
+  }, []);
+
   const filteredProjects =
     activeCategory === "All"
       ? PROJECTS
@@ -51,6 +66,10 @@ export function ProjectsSection({
     target: sectionRef,
     offset: ["start 0.75", "end 0.45"],
   });
+
+  // Alternating desktop column parallax for subtle depth between left/right cards
+  const leftColumnParallax = useTransform(scrollYProgress, [0, 1], [24, -24]);
+  const rightColumnParallax = useTransform(scrollYProgress, [0, 1], [-24, 24]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     setScrollProgress(latest);
@@ -77,7 +96,7 @@ export function ProjectsSection({
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-1 rounded-full border border-border bg-surface p-1 shadow-xs">
+        <div className="flex flex-wrap gap-1 rounded-2xl border border-border bg-surface p-1 shadow-xs sm:rounded-full">
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
             return (
@@ -89,7 +108,7 @@ export function ProjectsSection({
                   setActiveCategory(category);
                   setHoveredIndex(null);
                 }}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
+                className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
                   isActive ? "text-ink" : "text-ink-muted hover:text-ink"
                 }`}
               >
@@ -105,6 +124,13 @@ export function ProjectsSection({
                   />
                 )}
                 <span className="relative z-10">{category}</span>
+                <span
+                  className={`relative z-10 font-mono text-[10px] ${
+                    isActive ? "text-accent-fg" : "text-ink-subtle"
+                  }`}
+                >
+                  {categoryCounts[category]}
+                </span>
               </button>
             );
           })}
@@ -117,45 +143,56 @@ export function ProjectsSection({
             const counter = `${String(idx + 1).padStart(2, "0")}/${String(
               filteredProjects.length
             ).padStart(2, "0")}`;
+            const parallaxOffset = idx % 2 === 0 ? leftColumnParallax : rightColumnParallax;
 
             return (
-              <SpotlightCard
+              <motion.div
                 key={project.id}
-                onClick={() => handleSelectProject(project)}
-                onHoverChange={(hovered) => setHoveredIndex(hovered ? idx : null)}
-                cursorLabel="View case study"
-                className="cursor-pointer"
+                style={
+                  prefersReducedMotion
+                    ? undefined
+                    : ({ "--parallax-y": parallaxOffset } as unknown as CSSProperties)
+                }
+                className="h-full will-change-transform md:[transform:translateY(var(--parallax-y))]"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 font-mono text-xs">
-                      <span className="text-ink-subtle">{counter}</span>
-                      <span className="text-border">·</span>
-                      <span className="text-accent-fg">{project.category}</span>
+                <SpotlightCard
+                  enableLayout
+                  onClick={() => handleSelectProject(project)}
+                  onHoverChange={(hovered) => setHoveredIndex(hovered ? idx : null)}
+                  cursorLabel="View case study"
+                  className="cursor-pointer"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 font-mono text-xs">
+                        <span className="text-ink-subtle">{counter}</span>
+                        <span className="text-border">·</span>
+                        <span className="text-accent-fg">{project.category}</span>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-xs text-ink-muted transition-colors group-hover:text-ink">
+                        Case Study
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </span>
                     </div>
-                    <span className="inline-flex items-center gap-1 text-xs text-ink-muted transition-colors group-hover:text-ink">
-                      Case Study
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
+
+                    <h3 className="mt-3 text-lg font-semibold text-ink">
+                      <span className="editorial-underline inline pb-0.5">{project.title}</span>
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">{project.tagline}</p>
                   </div>
 
-                  <h3 className="mt-3 text-lg font-semibold text-ink">
-                    <span className="editorial-underline inline pb-0.5">{project.title}</span>
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{project.tagline}</p>
-                </div>
-
-                <div className="mt-6 flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded border border-border bg-background/80 px-2 py-0.5 font-mono text-[11px] text-ink-muted transition-colors group-hover:border-zinc-300 dark:group-hover:border-zinc-700"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </SpotlightCard>
+                  <div className="mt-6 flex flex-wrap gap-1.5">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded border border-border bg-background/80 px-2 py-0.5 font-mono text-[11px] text-ink-muted transition-colors group-hover:border-zinc-300 dark:group-hover:border-zinc-700"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </SpotlightCard>
+              </motion.div>
             );
           })}
         </AnimatePresence>
@@ -195,6 +232,8 @@ export function ProjectsSection({
       {!onSelectProject && (
         <ProjectDrawer
           project={localSelectedProject}
+          projects={PROJECTS}
+          onSelectProject={setLocalSelectedProject}
           onClose={() => setLocalSelectedProject(null)}
         />
       )}

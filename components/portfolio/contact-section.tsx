@@ -46,7 +46,7 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="scroll-mt-24">
-      <FadeIn className="relative overflow-hidden rounded-2xl border border-border bg-surface/90 p-8 shadow-xs backdrop-blur-xs">
+      <FadeIn className="relative overflow-hidden rounded-2xl border border-border bg-surface/95 p-5 shadow-xs sm:p-8">
         {/* Ambient Dithered Halftone Backdrop */}
         <div
           aria-hidden="true"
@@ -55,9 +55,9 @@ export function ContactSection() {
 
         <div className="relative z-10 grid gap-8 md:grid-cols-5">
           {/* Left Column: Direct Links & Resume */}
-          <div className="flex flex-col justify-between space-y-6 md:col-span-2">
-            <div>
-              <div className="inline-flex h-6 items-center gap-2 overflow-hidden rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 font-mono text-[11px] text-accent-fg">
+          <div className="flex min-w-0 flex-col justify-between space-y-6 md:col-span-2">
+            <div className="min-w-0">
+              <div className="inline-flex max-w-full items-center gap-2 overflow-hidden rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] text-accent-fg sm:h-6 sm:px-3 sm:text-[11px]">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
@@ -69,7 +69,7 @@ export function ContactSection() {
                       duration: prefersReducedMotion ? 0 : 0.3,
                       ease: EDITORIAL_EASE,
                     }}
-                    className="whitespace-nowrap"
+                    className="truncate"
                   >
                     {AVAILABILITY_BADGES[badgeIndex]}
                   </motion.span>
@@ -85,30 +85,30 @@ export function ContactSection() {
               </p>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="min-w-0 space-y-2.5">
               <Link
                 href="/resume"
                 className="group flex w-full items-center justify-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-medium text-accent-fg transition-all duration-150 hover:bg-emerald-500/20 active:scale-[0.98]"
               >
-                <FileText className="h-4 w-4" />
-                <span>View &amp; Download PDF Resume</span>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <FileText className="h-4 w-4 shrink-0" />
+                <span className="truncate">View &amp; Download PDF Resume</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
 
-              <div className="flex gap-2">
+              <div className="flex min-w-0 flex-wrap gap-2 sm:flex-nowrap">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="flex flex-1 items-center justify-center gap-2 truncate rounded-lg border border-border bg-background/90 px-3 py-2.5 text-sm text-ink transition-all duration-150 hover:border-zinc-400 active:scale-[0.98] dark:hover:border-zinc-700"
+                  className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-lg border border-border bg-background/90 px-3 py-2.5 text-sm text-ink transition-all duration-150 hover:border-zinc-400 active:scale-[0.98] dark:hover:border-zinc-700"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-accent" />
-                  <span className="truncate">{PROFILE.email}</span>
+                  <span className="min-w-0 truncate">{PROFILE.email}</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label={copied ? "Email copied" : "Copy email address"}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2.5 font-mono text-xs transition-all duration-150 active:scale-[0.96] ${
+                  className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border px-3 py-2.5 font-mono text-xs transition-all duration-150 active:scale-[0.96] ${
                     copied
                       ? "border-emerald-500/40 bg-emerald-500/15 text-accent-fg"
                       : "border-border bg-background/90 text-ink-muted hover:border-zinc-400 hover:text-ink dark:hover:border-zinc-700"
@@ -136,7 +136,11 @@ export function ContactSection() {
           </div>
 
           {/* Right Column: Interactive Contact Form */}
-          <form key={state.submissionId} action={formAction} className="space-y-4 md:col-span-3">
+          <form
+            key={state.submissionId}
+            action={formAction}
+            className="min-w-0 space-y-4 md:col-span-3"
+          >
             {/* Hidden Honeypot Field */}
             <input
               type="text"

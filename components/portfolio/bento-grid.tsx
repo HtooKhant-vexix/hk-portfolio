@@ -1,10 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, useTransform } from "motion/react";
 import { ArrowUpRight, Command, MapPin } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { EDITORIAL_EASE, FadeIn } from "@/components/motion/fade-in";
+import { useLenisScroll } from "@/components/motion/smooth-scroll";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { PROFILE, SKILL_GROUPS } from "@/data/portfolio";
 
@@ -62,6 +63,8 @@ function LiveRadarClock() {
 
 export function BentoGrid({ onOpenCommandMenu }: BentoGridProps) {
   const prefersReducedMotion = useReducedMotion();
+  const { scrollVelocity } = useLenisScroll();
+  const marqueeSkew = useTransform(scrollVelocity, [-45, 0, 45], [-2.5, 0, 2.5]);
   const [skillFilter, setSkillFilter] = useState<string>("All");
 
   const visibleSkillGroups =
@@ -87,8 +90,8 @@ export function BentoGrid({ onOpenCommandMenu }: BentoGridProps) {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
         {/* Tile 1 (6 cols): Dual-Track Marquee & Interactive Stack Filter */}
-        <FadeIn delay={0.04} className="md:col-span-6">
-          <SpotlightCard className="p-6">
+        <FadeIn delay={0.04} className="min-w-0 md:col-span-6">
+          <SpotlightCard className="p-5 sm:p-6">
             <div className="flex h-full flex-col justify-between gap-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -98,7 +101,7 @@ export function BentoGrid({ onOpenCommandMenu }: BentoGridProps) {
                   </h3>
                 </div>
 
-                <div className="flex flex-wrap gap-1 rounded-full border border-border bg-background p-1">
+                <div className="flex flex-wrap gap-1 rounded-2xl border border-border bg-background p-1 sm:rounded-full">
                   {["All", ...SKILL_GROUPS.map((g) => g.category)].map((tab) => {
                     const active = skillFilter === tab;
                     return (
@@ -124,29 +127,40 @@ export function BentoGrid({ onOpenCommandMenu }: BentoGridProps) {
                 </div>
               </div>
 
-              {/* Dual-Track Smooth Infinite Marquee */}
-              <div className="relative space-y-2 overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-                <div className="flex w-max gap-2 animate-marquee-left">
-                  {[...MARQUEE_ROW_ONE, ...MARQUEE_ROW_ONE].map((item, i) => (
-                    <span
-                      key={`${item}-r1-${i}`}
-                      className="rounded-full border border-border bg-background/90 px-3 py-1 font-mono text-xs text-ink transition-colors hover:border-emerald-500/40 hover:text-accent-fg"
-                    >
-                      {item}
-                    </span>
+              {/* Dual-Track Seam-Free Infinite Marquee with Lenis Velocity Skew */}
+              <motion.div
+                style={{ skewX: prefersReducedMotion ? 0 : marqueeSkew }}
+                className="relative space-y-2 overflow-hidden py-1 will-change-transform [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+              >
+                <div className="flex w-max animate-marquee-left">
+                  {[0, 1].map((dup) => (
+                    <div key={dup} className="flex shrink-0 gap-2 pr-2">
+                      {MARQUEE_ROW_ONE.map((item) => (
+                        <span
+                          key={`${dup}-${item}`}
+                          className="rounded-full border border-border bg-background/90 px-3 py-1 font-mono text-xs text-ink transition-colors hover:border-emerald-500/40 hover:text-accent-fg"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                   ))}
                 </div>
-                <div className="flex w-max gap-2 animate-marquee-right">
-                  {[...MARQUEE_ROW_TWO, ...MARQUEE_ROW_TWO].map((item, i) => (
-                    <span
-                      key={`${item}-r2-${i}`}
-                      className="rounded-full border border-border bg-background/90 px-3 py-1 font-mono text-xs text-ink-muted transition-colors hover:border-emerald-500/40 hover:text-accent-fg"
-                    >
-                      {item}
-                    </span>
+                <div className="flex w-max animate-marquee-right">
+                  {[0, 1].map((dup) => (
+                    <div key={dup} className="flex shrink-0 gap-2 pr-2">
+                      {MARQUEE_ROW_TWO.map((item) => (
+                        <span
+                          key={`${dup}-${item}`}
+                          className="rounded-full border border-border bg-background/90 px-3 py-1 font-mono text-xs text-ink-muted transition-colors hover:border-emerald-500/40 hover:text-accent-fg"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                   ))}
                 </div>
-              </div>
+              </motion.div>
 
               {/* Categorized Stack Grid */}
               <div
@@ -180,8 +194,8 @@ export function BentoGrid({ onOpenCommandMenu }: BentoGridProps) {
         </FadeIn>
 
         {/* Tile 2 (3 cols): Bangkok Radar & Live Clock */}
-        <FadeIn delay={0.08} className="md:col-span-3">
-          <SpotlightCard className="p-6">
+        <FadeIn delay={0.08} className="min-w-0 md:col-span-3">
+          <SpotlightCard className="p-5 sm:p-6">
             <div className="flex h-full flex-col justify-between gap-5">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs text-accent-fg">
@@ -193,7 +207,7 @@ export function BentoGrid({ onOpenCommandMenu }: BentoGridProps) {
                 </span>
               </div>
 
-              <div className="flex items-center gap-6">
+              <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
                 {/* Animated Orbital Radar */}
                 <div className="relative flex h-24 w-24 shrink-0 items-center justify-center">
                   <span className="absolute inset-0 rounded-full border border-emerald-500/20" />
@@ -227,8 +241,8 @@ export function BentoGrid({ onOpenCommandMenu }: BentoGridProps) {
         </FadeIn>
 
         {/* Tile 3 (3 cols): Interactive Command Palette Launcher */}
-        <FadeIn delay={0.12} className="md:col-span-3">
-          <SpotlightCard className="p-6">
+        <FadeIn delay={0.12} className="min-w-0 md:col-span-3">
+          <SpotlightCard className="p-5 sm:p-6">
             <div className="flex h-full flex-col justify-between gap-4">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs text-accent-fg">

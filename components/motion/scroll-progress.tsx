@@ -1,12 +1,13 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "motion/react";
+import { motion, useSpring } from "motion/react";
+import { useLenisScroll } from "@/components/motion/smooth-scroll";
 
 export function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 280,
-    damping: 32,
+  const { scrollProgress } = useLenisScroll();
+  const scaleX = useSpring(scrollProgress, {
+    stiffness: 320,
+    damping: 34,
     restDelta: 0.001,
   });
 
