@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Light & dark editorial theme tokens */
+/* Light & dark editorial theme tokens + Bricolage / Jakarta / JetBrains fonts */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {

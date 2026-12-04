@@ -4,6 +4,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "*.local"],
+  images: {
+    qualities: [75, 95],
+  },
   turbopack: {
     root: path.resolve(__dirname),
     rules: {
