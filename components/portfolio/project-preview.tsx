@@ -1,6 +1,6 @@
 "use client";
 
-import { Cpu, Globe, Layers, PackageCheck, ShieldCheck, Smartphone, Wifi } from "lucide-react";
+import { Cpu, ShieldCheck, Smartphone } from "lucide-react";
 import Image from "next/image";
 import { useId } from "react";
 import type { Project } from "@/types/portfolio";
@@ -102,65 +102,6 @@ function FmsShowcaseVisual({ interactiveHover }: { interactiveHover: boolean }) 
   );
 }
 
-function CommerceShowcaseVisual({ interactiveHover }: { interactiveHover: boolean }) {
-  return (
-    <div
-      className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-[#070a09] p-4 ${
-        interactiveHover ? "transition-transform duration-500 ease-out group-hover:scale-[1.04]" : ""
-      }`}
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_68%_32%,rgba(16,185,129,0.24),transparent_58%),radial-gradient(circle_at_24%_76%,rgba(5,150,105,0.18),transparent_55%)]"
-      />
-
-      <div className="relative w-full max-w-[335px] space-y-2.5">
-        {/* Storefront App Router Browser Card */}
-        <div className="rounded-xl border border-white/12 bg-[#0d1211]/92 p-3 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.85)] backdrop-blur-md">
-          <div className="flex items-center justify-between border-b border-white/10 pb-2">
-            <div className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-zinc-500" />
-              <span className="h-1.5 w-1.5 rounded-full bg-zinc-500" />
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            </div>
-            <span className="font-mono text-[9px] text-emerald-300">MEDUSA V2 · NEXT.JS</span>
-          </div>
-
-          <div className="mt-2.5 grid grid-cols-3 gap-2">
-            <div className="col-span-2 rounded-lg border border-emerald-500/25 bg-gradient-to-br from-emerald-500/15 to-transparent p-2">
-              <div className="flex items-center gap-1.5 font-mono text-[8px] text-emerald-300">
-                <Globe className="h-2.5 w-2.5" />
-                <span>CROSS-BORDER</span>
-              </div>
-              <div className="mt-2 h-2 w-4/5 rounded-full bg-white/80" />
-              <div className="mt-1.5 h-1.5 w-3/5 rounded-full bg-zinc-500/70" />
-            </div>
-            <div className="flex flex-col justify-between rounded-lg border border-white/10 bg-white/[0.03] p-2 font-mono text-[8px]">
-              <Layers className="h-3 w-3 text-emerald-400" />
-              <span className="text-emerald-300">REDIS</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Fulfillment State Machine Strip */}
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-[#0b100f]/95 px-3 py-2 font-mono text-[8px] text-zinc-200 shadow-lg">
-          <span className="inline-flex items-center gap-1 text-emerald-300">
-            <Wifi className="h-2.5 w-2.5" />
-            PREORDER
-          </span>
-          <span className="h-px flex-1 bg-gradient-to-r from-emerald-400/70 to-emerald-400/20" />
-          <span className="text-zinc-400">CARGO</span>
-          <span className="h-px flex-1 bg-white/15" />
-          <span className="inline-flex items-center gap-1 text-emerald-300">
-            <PackageCheck className="h-2.5 w-2.5" />
-            FULFILLED
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function ProjectPreview({
   project,
   sizes,
@@ -181,9 +122,5 @@ export function ProjectPreview({
     );
   }
 
-  if (project.id === "fms-central") {
-    return <FmsShowcaseVisual interactiveHover={interactiveHover} />;
-  }
-
-  return <CommerceShowcaseVisual interactiveHover={interactiveHover} />;
+  return <FmsShowcaseVisual interactiveHover={interactiveHover} />;
 }

@@ -1,4 +1,5 @@
 import {
+  ArchiveProject,
   CertificationItem,
   EducationItem,
   ExperienceItem,
@@ -102,82 +103,112 @@ export const PROJECTS: Project[] = [
     challenges:
       "Keeping map/location queries responsive on mid-range mobile hardware while handling intermittent mobile network conditions.",
   },
+];
+
+export const ARCHIVE_PROJECTS: ArchiveProject[] = [
   {
-    id: "cms-ecommerce-medusa",
-    title: "Headless Cross-Border Commerce Platform",
-    tagline:
-      "Modular MedusaJS v2 backend paired with a server-rendered Next.js App Router storefront.",
-    category: "Full-Stack",
-    featured: true,
-    metrics: [
-      "MedusaJS v2 Architecture",
-      "Sub-Second Cached Catalog",
-      "Custom Preorder State Machine",
-    ],
-    stack: [
-      "Next.js",
-      "React 19",
-      "TypeScript",
-      "MedusaJS v2",
-      "PostgreSQL",
-      "Redis",
-      "Tailwind CSS",
-    ],
-    overview:
-      "Full-stack headless commerce engine built to handle cross-border preorder sourcing, multi-currency pricing, and staged fulfillment workflows without monolithic platform lock-in.",
-    architecture: [
-      "Decoupled App Router Storefront: Leverages React Server Components and incremental cache invalidation to serve product catalogs and variant pricing with minimal client JavaScript.",
-      "Custom MedusaJS v2 Workflows: Extends core order modules to track deposit payments, international cargo forwarding batches, and customer delivery milestones.",
-      "Redis Session & Cart Layer: Offloads high-frequency cart mutations and inventory reservations to Redis to keep checkout latency low under concurrent traffic.",
-    ],
-    challenges:
-      "Adapting standard instant-fulfillment e-commerce schemas to support split-payment preorders and multi-leg cross-border logistics tracking.",
+    id: "pos-system",
+    title: "POS System",
+    category: "App & API",
+    badges: ["Front-end", "API"],
+    context: "MMSIT Team Project · 2023",
+    summary:
+      "A POS website that streamlines sales operations by managing inventory, creating receipts, and analyzing sales data.",
+    image: "/images/projects/archive/pos-system.png",
+    liveUrl: "https://teamf-pos.netlify.app/",
+    repoUrl: "https://github.com/HeinZarNe/workshop-pos",
+    tags: ["Inventory Management", "Receipt Builder", "Sales Analytics"],
   },
   {
-    id: "42-core-systems",
-    title: "42 Bangkok Unix & C Systems Suite",
-    tagline:
-      "Algorithmic stack sorting and POSIX-compliant standard library implementations in strict C.",
-    category: "Systems & C",
-    featured: true,
-    image: "/images/projects/42-core-systems.jpg",
-    metrics: [
-      "Zero Memory Leaks (Valgrind)",
-      "42 Norm Compliant",
-      "Milestone 2 Cadet (Batch #9)",
-    ],
-    stack: ["C", "Linux (Ubuntu/Debian)", "Make", "Git", "GDB", "Valgrind"],
-    overview:
-      "Core systems engineering projects built from scratch without external libraries as part of the 42 Bangkok Common Core curriculum at KMITL, covering push_swap, get_next_line, ft_printf, and libft.",
-    architecture: [
-      "push_swap: Dual-stack integer sorting engine using cost-based greedy move calculation and LIS partitioning to sort 500 random integers well below maximum instruction thresholds.",
-      "get_next_line: Static-buffer file descriptor reader handling arbitrary BUFFER_SIZE values and concurrent multi-FD streams without data loss.",
-      "ft_printf & libft: Reimplementation of variadic C formatted I/O and 40+ libc memory, string, and linked-list primitives.",
-    ],
-    challenges:
-      "Designing deterministic error-cleanup paths across nested heap allocations under strict 42 Norm constraints (25 lines per function, 5 functions per file) with zero leaks.",
+    id: "nft-marketplace",
+    title: "NFT Marketplace",
+    category: "Web UI",
+    badges: ["Front-end"],
+    context: "Team Collaboration · 2023",
+    summary:
+      "Buy and sell digital art NFT collections with collection showcases, wallet-connect onboarding, and dApp creation flows.",
+    image: "/images/projects/archive/nft-marketplace.png",
+    liveUrl: "https://nft-market-cyan.vercel.app/",
+    repoUrl: "https://github.com/liansun96/NFT-Marketplace-Team",
+    tags: ["Digital Art Storefront", "Collection Explorer", "Responsive UI"],
   },
   {
-    id: "arbitrage-signal-engine",
-    title: "Automated Funding Rate & Signal Pipeline",
-    tagline:
-      "Event-driven crypto market telemetry and webhook execution workflow.",
-    category: "Web3 & Automation",
-    image: "/images/projects/arbitrage-signal-engine.jpg",
-    metrics: [
-      "Multi-Exchange CCXT Feeds",
-      "Automated Alert Routing",
-      "Pine Script v5",
-    ],
-    stack: ["Node.js", "TypeScript", "CCXT", "n8n", "Pine Script v5"],
-    overview:
-      "Automated quantitative monitoring pipeline tracking perpetual futures funding differentials and technical market structure shifts across major exchanges.",
-    architecture: [
-      "CCXT Polling Worker: Monitors perpetual funding rates and bid-ask spreads with exponential backoff and exchange rate-limit normalization.",
-      "Webhook Signal Orchestration: Parses TradingView Pine Script v5 alerts in n8n to validate multi-timeframe confluence before publishing structured market briefs.",
-    ],
-    challenges:
-      "Eliminating duplicate webhook triggers and handling exchange API timeouts gracefully without missing funding settlement windows.",
+    id: "nft-market-dashboard",
+    title: "NFT-Market Dashboard",
+    category: "Dashboards",
+    badges: ["Front-end"],
+    context: "Team Collaboration · 2023",
+    summary:
+      "Admin dashboard built for customizing, monitoring, and managing marketplace assets, visitors, and trending actions.",
+    image: "/images/projects/archive/nft-dashboard.png",
+    liveUrl: "https://nft-marketplace-dashboard-red.vercel.app/",
+    repoUrl: "https://github.com/liansun96/NFT-Marketplace-Dashboard",
+    tags: ["Admin Console", "Activity Metrics", "Asset Management"],
+  },
+  {
+    id: "dashly-dashboard",
+    title: "Dashly Dashboard",
+    category: "Dashboards",
+    badges: ["Front-end"],
+    context: "Team Collaboration · 2023",
+    summary:
+      "Intuitive e-commerce admin dashboard to manage products, track orders, and surface customer insights for data-driven decisions.",
+    image: "/images/projects/archive/dashly-dashboard.png",
+    liveUrl: "https://dashly-dashboad.vercel.app/",
+    repoUrl: "https://github.com/chanmyae-aung/dashly-dashboard-team-i",
+    tags: ["E-Commerce Admin", "Orders & Products", "Revenue Overview"],
+  },
+  {
+    id: "api-mini-pj",
+    title: "Api Mini Pj",
+    category: "App & API",
+    badges: ["Front-end", "API"],
+    context: "Personal Build · 2023",
+    summary:
+      "CRUD practice web application featuring live REST API integration, catalog filtering, and predictable state management with Redux Toolkit.",
+    image: "/images/projects/archive/api-mini-pj.png",
+    liveUrl: "https://rtk-pra.vercel.app/",
+    repoUrl: "https://github.com/HtooKhant-vexix/rtk-pra",
+    tags: ["Redux Toolkit", "CRUD Workflows", "REST API"],
+  },
+  {
+    id: "foodie",
+    title: "Foodie",
+    category: "Web UI",
+    badges: ["Front-end"],
+    context: "Personal Build · 2023",
+    summary:
+      "Responsive restaurant and culinary showcase website crafted with HTML, CSS, JavaScript, Bootstrap, and Wow.js scroll animations.",
+    image: "/images/projects/archive/foodie.png",
+    liveUrl: "https://lambent-halva-987309.netlify.app/",
+    repoUrl: "https://github.com/HtooKhant-vexix/Foodie.git",
+    tags: ["HTML", "CSS", "JavaScript", "Bootstrap", "Wow.js"],
+  },
+  {
+    id: "bookmark",
+    title: "Bookmark",
+    category: "Web UI",
+    badges: ["Front-end"],
+    context: "Personal Build · 2023",
+    summary:
+      "A clean and simple interface to organize favourite websites and launch bookmarked links quickly from an intuitive browser layout.",
+    image: "/images/projects/archive/bookmark.png",
+    liveUrl: "https://6504b4a425bea321149fd34e--bright-faun-75d155.netlify.app/",
+    repoUrl: "https://github.com/HtooKhant-vexix/Bookmark",
+    tags: ["Landing Page", "Tabbed Features", "Responsive UI"],
+  },
+  {
+    id: "contact-clone",
+    title: "Contact Clone",
+    category: "App & API",
+    badges: ["Front-end", "API"],
+    context: "Team Collaboration · 2023",
+    summary:
+      "Google Contacts web clone — an online address book interface supporting contact CRUD workflows, search, and backend API synchronization.",
+    image: "/images/projects/archive/contact-clone.png",
+    liveUrl: "https://contact-app-clone-b485.vercel.app/",
+    repoUrl: "https://github.com/Hk-Ko/contact-app-clone",
+    tags: ["Address Book", "Search & Labels", "API Sync"],
   },
 ];
 
@@ -203,22 +234,22 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
   },
   {
-    role: "Full-Stack & Frontend Developer",
+    role: "Frontend Developer",
     organization: "MMSIT (Developer Workshop)",
     location: "Yangon, Myanmar",
     period: "2022 — 2023",
     highlights: [
-      "Collaborated on full-stack POS web applications, API-driven analytics dashboards, and an NFT Marketplace in React and Redux Toolkit.",
-      "Built modular, accessible frontend systems backed by REST APIs using TypeScript, Material UI, and Mantine UI.",
+      "Built POS web applications, API-driven analytics dashboards, and an NFT Marketplace in React and Redux Toolkit alongside backend engineers.",
+      "Delivered modular, accessible UI component systems backed by REST APIs using TypeScript, Material UI, and Mantine UI.",
     ],
   },
   {
-    role: "Full-Stack Web Developer",
+    role: "Frontend Web Developer",
     organization: "Lyrion Innovation",
     location: "Yangon, Myanmar",
     period: "Mar 2022 — May 2022",
     highlights: [
-      "Built responsive e-commerce storefronts, admin dashboards, and PHP/MySQL backend integrations alongside product and backend teams.",
+      "Built responsive e-commerce storefronts, admin dashboards, and PHP/MySQL integrations alongside product and backend teams.",
     ],
   },
 ];
@@ -253,12 +284,12 @@ export const EDUCATION: EducationItem[] = [
     ],
   },
   {
-    program: "Web Development",
+    program: "Frontend & Web Development",
     institution: "AIMT — Advanced Institute of Mechanics & Technology",
     location: "Yangon, Myanmar",
     period: "2021 — 2022",
     highlights: [
-      "Core full-stack web engineering fundamentals across JavaScript, Node.js/Express, React.js, PHP, MySQL, and Apache.",
+      "Frontend & web engineering foundations covering JavaScript, React.js, Bootstrap, PHP, MySQL, and Apache.",
     ],
   },
 ];

@@ -168,7 +168,7 @@
 }
 
 .intro-failsafe {
-  animation: introFailSafe 2s ease forwards;
+  animation: introFailSafe 2.5s ease forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

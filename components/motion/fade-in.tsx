@@ -34,7 +34,7 @@ export function FadeIn({
   if (immediate) {
     return (
       <motion.div
-        initial={hiddenState}
+        initial={false}
         animate={ready ? visibleState : hiddenState}
         transition={transition}
         className={`will-change-transform ${className ?? ""}`}
@@ -46,10 +46,10 @@ export function FadeIn({
 
   return (
     <motion.div
-      initial={hiddenState}
-      whileInView={visibleState}
-      viewport={{ once: true, amount: "some", margin: "0px 0px -72px 0px" }}
-      transition={transition}
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some", margin: "0px 0px 80px 0px" }}
+      transition={prefersReducedMotion ? { duration: 0.01 } : { duration: 0.45, ease: EDITORIAL_EASE, delay }}
       className={`will-change-transform ${className ?? ""}`}
     >
       {children}

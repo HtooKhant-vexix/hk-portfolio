@@ -33,6 +33,13 @@ const ProjectDrawer = dynamic(
   () => import("@/components/portfolio/project-drawer").then((m) => m.ProjectDrawer),
   { ssr: false }
 );
+const ArchiveProjectsDrawer = dynamic(
+  () =>
+    import("@/components/portfolio/archive-projects-drawer").then(
+      (m) => m.ArchiveProjectsDrawer
+    ),
+  { ssr: false }
+);
 
 function BangkokClock() {
   const [time, setTime] = useState<string>("");
@@ -66,11 +73,13 @@ function PortfolioContent() {
   const [commandMounted, setCommandMounted] = useState(false);
   const [drawerProject, setDrawerProject] = useState<Project | null>(null);
   const [drawerMounted, setDrawerMounted] = useState(false);
+  const [archiveOpen, setArchiveOpen] = useState(false);
+  const [archiveMounted, setArchiveMounted] = useState(false);
   const experienceRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setScrollPaused(commandOpen || Boolean(drawerProject));
-  }, [commandOpen, drawerProject, setScrollPaused]);
+    setScrollPaused(commandOpen || Boolean(drawerProject) || archiveOpen);
+  }, [commandOpen, drawerProject, archiveOpen, setScrollPaused]);
 
   // Global Cmd/Ctrl+K shortcut triggers lazy-loaded CommandMenu chunk on demand
   useEffect(() => {
@@ -95,8 +104,14 @@ function PortfolioContent() {
     setDrawerProject(project);
   }, []);
 
+  const handleOpenArchive = useCallback(() => {
+    setArchiveMounted(true);
+    setArchiveOpen(true);
+  }, []);
+
   const handleFinishIntro = useCallback(() => setIntroActive(false), []);
   const handleCloseDrawer = useCallback(() => setDrawerProject(null), []);
+  const handleCloseArchive = useCallback(() => setArchiveOpen(false), []);
 
   // Lenis scroll-out parallax on Hero
   const heroParallaxY = useTransform(scrollY, [0, 480], [0, -48]);
@@ -132,7 +147,11 @@ function PortfolioContent() {
           open={commandOpen}
           onOpenChange={setCommandOpen}
           onSelectProject={handleSelectProject}
-          onNavigate={handleCloseDrawer}
+          onOpenArchive={handleOpenArchive}
+          onNavigate={() => {
+            handleCloseDrawer();
+            handleCloseArchive();
+          }}
         />
       )}
 
@@ -144,7 +163,11 @@ function PortfolioContent() {
           onClose={handleCloseDrawer}
         />
       )}
-      <BackToTop hidden={introActive || commandOpen || Boolean(drawerProject)} />
+
+      {archiveMounted && (
+        <ArchiveProjectsDrawer open={archiveOpen} onClose={handleCloseArchive} />
+      )}
+      <BackToTop hidden={introActive || commandOpen || Boolean(drawerProject) || archiveOpen} />
 
       <main
         id="main-content"
@@ -242,7 +265,8 @@ function PortfolioContent() {
         {/* Projects with desktop Lenis column parallax */}
         <ProjectsSection
           onSelectProject={handleSelectProject}
-          hideFloatingPill={introActive || commandOpen || Boolean(drawerProject)}
+          onOpenArchive={handleOpenArchive}
+          hideFloatingPill={introActive || commandOpen || Boolean(drawerProject) || archiveOpen}
         />
 
         {/* Work Experience with Scroll-Scrubbed Timeline Rail */}

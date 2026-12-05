@@ -10,21 +10,24 @@ interface IntroOverlayProps {
   onFinish: () => void;
 }
 
+const INTRO_DURATION_MS = 900;
+
 export function IntroOverlay({ active, onFinish }: IntroOverlayProps) {
   const prefersReducedMotion = useReducedMotion();
   const onFinishRef = useRef(onFinish);
   const [forceCleared, setForceCleared] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     onFinishRef.current = onFinish;
   }, [onFinish]);
 
   useEffect(() => {
-    // Hard safety net on mount in case exit animation stalls on mobile Safari
+    // Hard safety net on mount in case exit animation stalls on iOS Safari
     const hardClearTimer = window.setTimeout(() => {
       onFinishRef.current();
       setForceCleared(true);
-    }, 1500);
+    }, 2200);
 
     return () => window.clearTimeout(hardClearTimer);
   }, []);
@@ -32,10 +35,30 @@ export function IntroOverlay({ active, onFinish }: IntroOverlayProps) {
   useEffect(() => {
     if (!active) return;
 
-    const finishTimer = window.setTimeout(
-      () => onFinishRef.current(),
-      prefersReducedMotion ? 0 : 750
-    );
+    if (prefersReducedMotion) {
+      onFinishRef.current();
+      return;
+    }
+
+    let rafId = 0;
+    let settleTimer = 0;
+    const start = performance.now();
+
+    const step = (now: number) => {
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / INTRO_DURATION_MS);
+      // Smooth cubic-in-out ease so the bar sweeps noticeably from 0% to 100%
+      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      setProgress(Math.round(eased * 100));
+
+      if (t < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        settleTimer = window.setTimeout(() => onFinishRef.current(), 90);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
@@ -45,7 +68,8 @@ export function IntroOverlay({ active, onFinish }: IntroOverlayProps) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      window.clearTimeout(finishTimer);
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(settleTimer);
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [active, prefersReducedMotion]);
@@ -87,7 +111,7 @@ export function IntroOverlay({ active, onFinish }: IntroOverlayProps) {
             className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent"
           />
 
-          {/* Immediately visible center crest & lockup (never black/blank during load) */}
+          {/* Center crest, lockup & monotonic progress readout */}
           <div className="relative z-10 flex w-full max-w-md flex-col items-center rounded-3xl bg-background/90 px-8 py-6 text-center">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/45 bg-surface shadow-[0_0_24px_rgba(16,185,129,0.2)]">
               <span className="font-display text-base font-bold tracking-tight text-ink">
@@ -100,30 +124,32 @@ export function IntroOverlay({ active, onFinish }: IntroOverlayProps) {
               <span>BKK · 13.75°N // Portfolio</span>
             </div>
 
-            <motion.p
-              initial={{ opacity: 1, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-              className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl"
-            >
+            <p className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
               {PROFILE.name}
               <span className="text-accent">.</span>
-            </motion.p>
+            </p>
 
             <p className="mt-1 font-mono text-xs text-ink-muted sm:text-sm">
               {PROFILE.role}
             </p>
 
-            <div className="mt-5 h-[2px] w-44 overflow-hidden rounded-full bg-border">
-              <motion.div
-                initial={{ scaleX: 0.15 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
-                className="h-full w-full origin-left bg-gradient-to-r from-emerald-500 via-emerald-300 to-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.75)]"
-              />
+            {/* Synchronized progress track + live % readout */}
+            <div className="mt-6 w-52">
+              <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] tracking-wider text-ink-subtle">
+                <span>LOADING</span>
+                <span className="text-accent-fg tabular-nums">
+                  {String(progress).padStart(2, "0")}%
+                </span>
+              </div>
+              <div className="h-[3px] w-full overflow-hidden rounded-full bg-border">
+                <div
+                  style={{ transform: `scaleX(${progress / 100})` }}
+                  className="h-full w-full origin-left bg-gradient-to-r from-emerald-500 via-emerald-300 to-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.85)] will-change-transform"
+                />
+              </div>
             </div>
 
-            <span className="mt-3.5 font-mono text-[10px] tracking-widest text-ink-subtle uppercase">
+            <span className="mt-4 font-mono text-[10px] tracking-widest text-ink-subtle uppercase">
               Tap or scroll to enter
             </span>
           </div>

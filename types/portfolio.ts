@@ -21,6 +21,21 @@ export interface Project {
   challenges: string;
 }
 
+export type ArchiveCategory = "All" | "App & API" | "Dashboards" | "Web UI";
+
+export interface ArchiveProject {
+  id: string;
+  title: string;
+  category: Exclude<ArchiveCategory, "All">;
+  badges: string[];
+  context: string;
+  summary: string;
+  image: string;
+  liveUrl: string;
+  repoUrl: string;
+  tags?: string[];
+}
+
 export interface ExperienceItem {
   role: string;
   organization: string;

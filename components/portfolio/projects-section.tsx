@@ -8,16 +8,27 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FolderGit2, Layers } from "lucide-react";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import { type CSSProperties, useMemo, useRef, useState } from "react";
 import { EDITORIAL_EASE, FadeIn } from "@/components/motion/fade-in";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { ProjectDrawer } from "@/components/portfolio/project-drawer";
 import { ProjectPreview } from "@/components/portfolio/project-preview";
-import { PROJECTS } from "@/data/portfolio";
+import { GitHubIcon } from "@/components/portfolio/social-icons";
+import { ARCHIVE_PROJECTS, PROFILE, PROJECTS } from "@/data/portfolio";
 import type { Project, ProjectCategory } from "@/types/portfolio";
 
-const CATEGORIES: ProjectCategory[] = [
+const ArchiveProjectsDrawer = dynamic(
+  () =>
+    import("@/components/portfolio/archive-projects-drawer").then(
+      (m) => m.ArchiveProjectsDrawer
+    ),
+  { ssr: false }
+);
+
+const ALL_CATEGORIES: ProjectCategory[] = [
   "All",
   "Full-Stack",
   "Mobile & IoT",
@@ -27,17 +38,21 @@ const CATEGORIES: ProjectCategory[] = [
 
 interface ProjectsSectionProps {
   onSelectProject?: (project: Project) => void;
+  onOpenArchive?: () => void;
   hideFloatingPill?: boolean;
 }
 
 export function ProjectsSection({
   onSelectProject,
+  onOpenArchive,
   hideFloatingPill = false,
 }: ProjectsSectionProps) {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [localSelectedProject, setLocalSelectedProject] = useState<Project | null>(null);
+  const [localArchiveOpen, setLocalArchiveOpen] = useState(false);
+  const [archiveDrawerMounted, setArchiveDrawerMounted] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [scrollIndex, setScrollIndex] = useState(0);
   const [inProjectsZone, setInProjectsZone] = useState(false);
@@ -45,6 +60,12 @@ export function ProjectsSection({
   const inZoneRef = useRef(false);
 
   const handleSelectProject = onSelectProject ?? setLocalSelectedProject;
+  const handleOpenArchive =
+    onOpenArchive ??
+    (() => {
+      setArchiveDrawerMounted(true);
+      setLocalArchiveOpen(true);
+    });
 
   const categoryCounts = useMemo(() => {
     const counts: Record<ProjectCategory, number> = {
@@ -60,9 +81,17 @@ export function ProjectsSection({
     return counts;
   }, []);
 
+  const visibleCategories = useMemo(
+    () =>
+      ALL_CATEGORIES.filter(
+        (cat) => cat === "All" || categoryCounts[cat] > 0
+      ),
+    [categoryCounts]
+  );
+
   const filteredProjects =
     activeCategory === "All"
-      ? PROJECTS
+      ? PROJECTS.slice(0, 4)
       : PROJECTS.filter((project) => project.category === activeCategory);
 
   const { scrollYProgress } = useScroll({
@@ -109,7 +138,7 @@ export function ProjectsSection({
         </div>
 
         <div className="flex flex-wrap gap-1 rounded-xl border border-border bg-surface p-1 shadow-xs sm:rounded-full">
-          {CATEGORIES.map((category) => {
+          {visibleCategories.map((category) => {
             const isActive = activeCategory === category;
             return (
               <button
@@ -246,6 +275,121 @@ export function ProjectsSection({
             );
           })}
         </AnimatePresence>
+
+        {/* Dedicated Explore Archive Drawer Card (balances 2x2 grid with matching 16:9 collage preview) */}
+        {activeCategory === "All" && (
+          <motion.div
+            key="projects-archive-cta"
+            style={
+              prefersReducedMotion
+                ? undefined
+                : ({
+                    "--parallax-y":
+                      filteredProjects.length % 2 === 0
+                        ? leftColumnParallax
+                        : rightColumnParallax,
+                  } as unknown as CSSProperties)
+            }
+            className="h-full will-change-transform md:[transform:translateY(var(--parallax-y))]"
+          >
+            <SpotlightCard
+              orbIcon={<FolderGit2 className="h-4 w-4" />}
+              className="flex flex-col !p-0"
+            >
+              {/* Card Top Strip matching flagship cards */}
+              <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2 pr-24 sm:px-5 sm:pt-4 sm:pb-2.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-ink">
+                  <span className="text-ink-subtle">Archive</span>
+                  <span className="text-border">·</span>
+                  <span className="text-accent-fg">
+                    {String(ARCHIVE_PROJECTS.length).padStart(2, "0")} Builds
+                  </span>
+                </span>
+              </div>
+
+              {/* Matching 16:9 Collage Frame Preview -> Opens Archive Drawer */}
+              <button
+                type="button"
+                onClick={handleOpenArchive}
+                aria-label="Open project archive drawer"
+                className="group/preview relative mx-2.5 aspect-[16/9] overflow-hidden rounded-xl border border-white/10 bg-[#09090b] p-2 text-left shadow-inner focus-visible:outline-2 focus-visible:outline-accent sm:mx-4"
+              >
+                <div className="grid h-full w-full grid-cols-2 grid-rows-2 gap-1.5">
+                  {ARCHIVE_PROJECTS.slice(0, 4).map((item) => (
+                    <div
+                      key={item.id}
+                      className="relative overflow-hidden rounded-lg border border-white/10 bg-zinc-900"
+                    >
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        quality={75}
+                        sizes="(max-width: 768px) 45vw, 220px"
+                        className="object-cover object-top transition-transform duration-500 ease-out group-hover/preview:scale-[1.06]"
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/92 via-[#09090b]/20 to-transparent"
+                />
+
+                <div className="pointer-events-none absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 sm:bottom-2.5 sm:left-3 sm:right-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-[#09090b]/85 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    {ARCHIVE_PROJECTS.length} Live Demos &amp; Git Repos
+                  </span>
+                </div>
+              </button>
+
+              {/* Card Body & Drawer CTA */}
+              <div className="flex flex-1 flex-col justify-between p-4 pt-3.5 sm:p-5 sm:pt-4">
+                <div>
+                  <button
+                    type="button"
+                    onClick={handleOpenArchive}
+                    className="text-left focus-visible:outline-2 focus-visible:outline-accent"
+                  >
+                    <h3 className="font-display text-base font-semibold leading-snug tracking-tight text-ink sm:text-lg">
+                      <span className="editorial-underline inline pb-0.5">
+                        More Projects &amp; Past Builds
+                      </span>
+                    </h3>
+                  </button>
+                  <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-muted sm:mt-2">
+                    POS systems, NFT &amp; analytics dashboards, CRUD API apps, and responsive web
+                    builds in an interactive archive drawer.
+                  </p>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3 sm:mt-5 sm:pt-3.5">
+                  <button
+                    type="button"
+                    onClick={handleOpenArchive}
+                    className="group/btn inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-all duration-150 hover:opacity-90 active:scale-[0.97] dark:text-zinc-950"
+                  >
+                    <Layers className="h-3.5 w-3.5" />
+                    <span>Explore Project Archive</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+                  </button>
+
+                  <a
+                    href={`${PROFILE.github}?tab=repositories`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-emerald-500/40 hover:text-accent-fg active:scale-[0.97]"
+                  >
+                    <GitHubIcon className="h-3.5 w-3.5" />
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </SpotlightCard>
+          </motion.div>
+        )}
       </div>
 
       {/* Floating Bottom Project Progress Pill */}
@@ -285,6 +429,13 @@ export function ProjectsSection({
           projects={PROJECTS}
           onSelectProject={setLocalSelectedProject}
           onClose={() => setLocalSelectedProject(null)}
+        />
+      )}
+
+      {!onOpenArchive && archiveDrawerMounted && (
+        <ArchiveProjectsDrawer
+          open={localArchiveOpen}
+          onClose={() => setLocalArchiveOpen(false)}
         />
       )}
     </section>

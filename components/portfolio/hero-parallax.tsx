@@ -92,9 +92,9 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24, scale: 0.96 }}
-      animate={ready ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 24, scale: 0.96 }}
-      transition={{ duration: prefersReducedMotion ? 0.01 : 0.68, delay: 0.2, ease: EDITORIAL_EASE }}
+      initial={false}
+      animate={ready ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 16, scale: 0.98 }}
+      transition={{ duration: prefersReducedMotion ? 0.01 : 0.45, ease: EDITORIAL_EASE }}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       style={{ perspective: 1000 }}
@@ -245,16 +245,16 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
 
         {/* Depth Layer 4 (floating 54px above card): aligned horizontal glass nameplate + UX CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-          transition={{ duration: prefersReducedMotion ? 0.01 : 0.58, delay: 0.38, ease: EDITORIAL_EASE }}
+          initial={false}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+          transition={{ duration: prefersReducedMotion ? 0.01 : 0.4, ease: EDITORIAL_EASE }}
           style={{
             y: prefersReducedMotion ? 0 : nameplateY,
             z: prefersReducedMotion ? 0 : 54,
           }}
           className="absolute inset-x-3 bottom-3 z-30 will-change-transform"
         >
-          <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-400/30 bg-[#09090b]/82 px-3.5 py-2.5 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85)] backdrop-blur-md">
+          <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-400/30 bg-[#09090b]/90 px-3.5 py-2.5 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85)]">
             <div className="min-w-0">
               <p className="truncate font-display text-sm font-bold leading-tight tracking-tight text-white">
                 Htoo Aung Khant

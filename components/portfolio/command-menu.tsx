@@ -12,6 +12,7 @@ interface CommandMenuProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSelectProject: (project: Project) => void;
+  onOpenArchive?: () => void;
   onNavigate?: () => void;
 }
 
@@ -19,6 +20,7 @@ export function CommandMenu({
   open,
   onOpenChange,
   onSelectProject,
+  onOpenArchive,
   onNavigate,
 }: CommandMenuProps) {
   const router = useRouter();
@@ -107,6 +109,21 @@ export function CommandMenu({
                   >
                     <GraduationCap className="h-4 w-4 text-accent" />
                     <span>Education &amp; Certifications</span>
+                  </Command.Item>
+                  <Command.Item
+                    onSelect={() => {
+                      onOpenChange(false);
+                      onNavigate?.();
+                      if (onOpenArchive) {
+                        onOpenArchive();
+                      } else {
+                        router.push("/projects");
+                      }
+                    }}
+                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-ink aria-selected:bg-surface-hover dark:aria-selected:bg-zinc-800"
+                  >
+                    <FolderGit2 className="h-4 w-4 text-accent" />
+                    <span>Project Archive (8 Past Builds)</span>
                   </Command.Item>
                 </Command.Group>
 
