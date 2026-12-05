@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, MotionConfig, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Award, Briefcase, GraduationCap, MapPin, Terminal } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AmbientBackground } from "@/components/motion/ambient-background";
@@ -12,17 +13,26 @@ import { KineticStrip } from "@/components/motion/kinetic-strip";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { ScrollQuote } from "@/components/motion/scroll-quote";
 import { SmoothScrollProvider, useLenisScroll } from "@/components/motion/smooth-scroll";
+import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { BentoGrid } from "@/components/portfolio/bento-grid";
-import { CommandMenu } from "@/components/portfolio/command-menu";
 import { ContactSection } from "@/components/portfolio/contact-section";
 import { HeroParallax } from "@/components/portfolio/hero-parallax";
 import { Navbar } from "@/components/portfolio/navbar";
-import { ProjectDrawer } from "@/components/portfolio/project-drawer";
 import { ProjectsSection } from "@/components/portfolio/projects-section";
 import { SectionRail } from "@/components/portfolio/section-rail";
 import { GitHubIcon, LinkedInIcon } from "@/components/portfolio/social-icons";
-import { CERTIFICATIONS, EXPERIENCE, PROFILE, PROJECTS } from "@/data/portfolio";
+import { CERTIFICATIONS, EDUCATION, EXPERIENCE, PROFILE, PROJECTS } from "@/data/portfolio";
 import type { Project } from "@/types/portfolio";
+
+// Lazy-load heavy overlay modals & cmdk dependency on demand
+const CommandMenu = dynamic(
+  () => import("@/components/portfolio/command-menu").then((m) => m.CommandMenu),
+  { ssr: false }
+);
+const ProjectDrawer = dynamic(
+  () => import("@/components/portfolio/project-drawer").then((m) => m.ProjectDrawer),
+  { ssr: false }
+);
 
 function BangkokClock() {
   const [time, setTime] = useState<string>("");
@@ -53,12 +63,37 @@ function PortfolioContent() {
   const { scrollY, scrollTo, setScrollPaused } = useLenisScroll();
   const [introActive, setIntroActive] = useState(true);
   const [commandOpen, setCommandOpen] = useState(false);
+  const [commandMounted, setCommandMounted] = useState(false);
   const [drawerProject, setDrawerProject] = useState<Project | null>(null);
+  const [drawerMounted, setDrawerMounted] = useState(false);
   const experienceRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setScrollPaused(introActive || commandOpen || Boolean(drawerProject));
-  }, [commandOpen, drawerProject, introActive, setScrollPaused]);
+    setScrollPaused(commandOpen || Boolean(drawerProject));
+  }, [commandOpen, drawerProject, setScrollPaused]);
+
+  // Global Cmd/Ctrl+K shortcut triggers lazy-loaded CommandMenu chunk on demand
+  useEffect(() => {
+    function handleCommandShortcut(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandMounted(true);
+        setCommandOpen((prev) => !prev);
+      }
+    }
+    window.addEventListener("keydown", handleCommandShortcut);
+    return () => window.removeEventListener("keydown", handleCommandShortcut);
+  }, []);
+
+  const handleOpenCommandMenu = useCallback(() => {
+    setCommandMounted(true);
+    setCommandOpen(true);
+  }, []);
+
+  const handleSelectProject = useCallback((project: Project) => {
+    setDrawerMounted(true);
+    setDrawerProject(project);
+  }, []);
 
   const handleFinishIntro = useCallback(() => setIntroActive(false), []);
   const handleCloseDrawer = useCallback(() => setDrawerProject(null), []);
@@ -80,36 +115,49 @@ function PortfolioContent() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg dark:focus:text-zinc-950"
+      >
+        Skip to main content
+      </a>
       <IntroOverlay active={introActive} onFinish={handleFinishIntro} />
       <AmbientBackground />
       <ScrollProgress />
-      <Navbar onOpenCommandMenu={() => setCommandOpen(true)} />
+      <Navbar onOpenCommandMenu={handleOpenCommandMenu} />
       <SectionRail />
 
-      <CommandMenu
-        open={commandOpen}
-        onOpenChange={setCommandOpen}
-        onSelectProject={(project) => setDrawerProject(project)}
-        onNavigate={handleCloseDrawer}
-      />
+      {commandMounted && (
+        <CommandMenu
+          open={commandOpen}
+          onOpenChange={setCommandOpen}
+          onSelectProject={handleSelectProject}
+          onNavigate={handleCloseDrawer}
+        />
+      )}
 
-      <ProjectDrawer
-        project={drawerProject}
-        projects={PROJECTS}
-        onSelectProject={setDrawerProject}
-        onClose={handleCloseDrawer}
-      />
+      {drawerMounted && (
+        <ProjectDrawer
+          project={drawerProject}
+          projects={PROJECTS}
+          onSelectProject={handleSelectProject}
+          onClose={handleCloseDrawer}
+        />
+      )}
       <BackToTop hidden={introActive || commandOpen || Boolean(drawerProject)} />
 
-      <main className="relative z-10 mx-auto max-w-5xl space-y-20 overflow-x-clip px-4 py-12 sm:px-6 md:space-y-24 md:py-20">
+      <main
+        id="main-content"
+        className="relative z-10 mx-auto max-w-5xl space-y-20 overflow-x-clip px-4 py-12 sm:px-6 md:space-y-24 md:py-20"
+      >
         {/* Hero with multi-plane Lenis scroll parallax */}
         <section className="grid items-center gap-10 pt-2 lg:grid-cols-[1.15fr_0.85fr]">
           <motion.div
             style={{ y: prefersReducedMotion ? 0 : heroParallaxY }}
             className="space-y-6 will-change-transform"
           >
-            <FadeIn immediate ready={!introActive} delay={0.1}>
-              <div className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] text-accent-fg backdrop-blur-xs sm:rounded-full sm:px-3.5 sm:text-xs">
+            <FadeIn immediate ready delay={0.05}>
+              <div className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] text-accent-fg sm:rounded-full sm:px-3.5 sm:text-xs">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
@@ -118,7 +166,7 @@ function PortfolioContent() {
               </div>
             </FadeIn>
 
-            <FadeIn immediate ready={!introActive} delay={0.2}>
+            <FadeIn immediate ready delay={0.1}>
               <h1 className="font-display text-4xl font-bold leading-[1.04] tracking-[-0.035em] text-ink sm:text-5xl md:text-6xl">
                 {PROFILE.name}
                 <span className="text-accent">.</span>
@@ -128,13 +176,13 @@ function PortfolioContent() {
               </p>
             </FadeIn>
 
-            <FadeIn immediate ready={!introActive} delay={0.3}>
+            <FadeIn immediate ready delay={0.15}>
               <p className="max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
                 {PROFILE.summary}
               </p>
             </FadeIn>
 
-            <FadeIn immediate ready={!introActive} delay={0.4} className="flex flex-wrap items-center gap-3 pt-2">
+            <FadeIn immediate ready delay={0.2} className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="#projects"
                 onClick={(e) => {
@@ -176,14 +224,14 @@ function PortfolioContent() {
             </motion.div>
           </motion.div>
 
-          <HeroParallax ready={!introActive} />
+          <HeroParallax ready />
         </section>
 
         {/* Scroll-Scrubbed Horizontal Parallax Typography Strip */}
         <KineticStrip />
 
         {/* Animated Engineering Bento Grid */}
-        <BentoGrid onOpenCommandMenu={() => setCommandOpen(true)} />
+        <BentoGrid onOpenCommandMenu={handleOpenCommandMenu} />
 
         {/* Scroll-Scrubbed Editorial Pull Quote */}
         <ScrollQuote
@@ -193,16 +241,16 @@ function PortfolioContent() {
 
         {/* Projects with desktop Lenis column parallax */}
         <ProjectsSection
-          onSelectProject={setDrawerProject}
+          onSelectProject={handleSelectProject}
           hideFloatingPill={introActive || commandOpen || Boolean(drawerProject)}
         />
 
-        {/* Experience & Education with Scroll-Scrubbed Timeline Rail */}
+        {/* Work Experience with Scroll-Scrubbed Timeline Rail */}
         <section id="experience" className="scroll-mt-24 space-y-8">
           <FadeIn>
-            <p className="font-mono text-xs uppercase tracking-wider text-accent">Background</p>
+            <p className="font-mono text-xs uppercase tracking-wider text-accent">Career</p>
             <h2 className="mt-1 text-2xl font-semibold tracking-tight text-ink">
-              Experience &amp; Education
+              Work Experience
             </h2>
           </FadeIn>
 
@@ -210,68 +258,166 @@ function PortfolioContent() {
             {/* Base vertical timeline track */}
             <div
               aria-hidden="true"
-              className="absolute bottom-2 left-2 top-2 w-px bg-border sm:left-3"
+              className="absolute bottom-2 left-2 top-4 w-px bg-border sm:left-3"
             />
             {/* Scroll-scrubbed emerald progress line */}
             <motion.div
               aria-hidden="true"
               style={{ scaleY: prefersReducedMotion ? 1 : expRailScaleY }}
-              className="absolute bottom-2 left-2 top-2 w-[2px] -translate-x-[0.5px] origin-top bg-accent shadow-[0_0_8px_rgba(16,185,129,0.5)] sm:left-3"
+              className="absolute bottom-2 left-2 top-4 w-[2px] -translate-x-[0.5px] origin-top bg-accent shadow-[0_0_8px_rgba(16,185,129,0.5)] sm:left-3"
             />
 
-            <div className="space-y-4">
+            <div className="space-y-7 pt-3">
               {EXPERIENCE.map((item, idx) => (
                 <FadeIn
                   key={`${item.organization}-${item.role}`}
                   delay={idx * 0.05}
-                  className="group relative rounded-xl border border-border bg-surface/95 p-5 shadow-xs transition-[border-color] duration-200 hover:border-zinc-300 dark:hover:border-zinc-700 sm:p-6"
+                  className="relative"
                 >
                   {/* Timeline node */}
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[22px] top-7 flex h-3 w-3 items-center justify-center rounded-full border border-emerald-500/50 bg-background sm:-left-[26px]"
+                    className="absolute -left-[22px] top-8 z-20 flex h-3 w-3 items-center justify-center rounded-full border border-emerald-500/50 bg-background sm:-left-[26px]"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-200 group-hover:scale-125" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                   </span>
 
-                  <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
+                  <SpotlightCard
+                    orbIcon={<Briefcase className="h-4 w-4" />}
+                    sideNotches={false}
+                    className="!p-5 sm:!p-6"
+                  >
                     <div>
-                      <h3 className="text-base font-semibold text-ink">
-                        <span className="editorial-underline inline pb-0.5">{item.role}</span>
-                      </h3>
-                      <p className="mt-0.5 text-sm text-accent-fg">{item.organization}</p>
-                    </div>
-                    <span className="font-mono text-xs text-ink-subtle">
-                      {item.period} · {item.location}
-                    </span>
-                  </div>
+                      <div className="flex flex-col justify-between gap-2 pr-20 sm:flex-row sm:items-start sm:pr-24">
+                        <div>
+                          <h3 className="font-display text-base font-semibold text-ink">
+                            <span className="editorial-underline inline pb-0.5">{item.role}</span>
+                          </h3>
+                          <p className="mt-0.5 text-sm text-accent-fg">{item.organization}</p>
+                        </div>
+                        <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-border/80 bg-background/70 px-2.5 py-0.5 font-mono text-[11px] text-ink-subtle">
+                          {item.period} · {item.location}
+                        </span>
+                      </div>
 
-                  <ul className="mt-4 space-y-2 text-sm text-ink-muted">
-                    {item.highlights.map((highlight) => (
-                      <li key={highlight} className="leading-relaxed">
-                        • {highlight}
-                      </li>
-                    ))}
-                  </ul>
+                      <ul className="mt-4 space-y-2 text-sm text-ink-muted">
+                        {item.highlights.map((highlight) => (
+                          <li key={highlight} className="leading-relaxed">
+                            • {highlight}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </SpotlightCard>
                 </FadeIn>
               ))}
             </div>
           </div>
+        </section>
+
+        {/* Separated Education & Certifications */}
+        <section id="education" className="scroll-mt-24 space-y-8">
+          <FadeIn>
+            <p className="font-mono text-xs uppercase tracking-wider text-accent">
+              Academic &amp; Engineering Training
+            </p>
+            <h2 className="mt-1 text-2xl font-semibold tracking-tight text-ink">
+              Education
+            </h2>
+          </FadeIn>
+
+          <div className="grid gap-x-4 gap-y-7 pt-3 md:grid-cols-2">
+            {EDUCATION.map((item, idx) => (
+              <FadeIn
+                key={`${item.institution}-${item.program}`}
+                delay={idx * 0.05}
+                className="h-full"
+              >
+                <SpotlightCard
+                  orbIcon={
+                    item.institution.includes("42") ? (
+                      <Terminal className="h-4 w-4" />
+                    ) : (
+                      <GraduationCap className="h-4 w-4" />
+                    )
+                  }
+                  className="!p-5 sm:!p-6"
+                >
+                  <div>
+                    <div className="pr-20">
+                      <span className="inline-flex items-center rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-accent-fg">
+                        {item.period} · {item.location}
+                      </span>
+                      <h3 className="mt-3 font-display text-base font-semibold text-ink">
+                        <span className="editorial-underline inline pb-0.5">{item.program}</span>
+                      </h3>
+                      <p className="mt-0.5 text-sm text-accent-fg">{item.institution}</p>
+                    </div>
+
+                    <ul className="mt-3.5 space-y-1.5 text-sm text-ink-muted">
+                      {item.highlights.map((highlight) => (
+                        <li key={highlight} className="leading-relaxed">
+                          • {highlight}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </SpotlightCard>
+              </FadeIn>
+            ))}
+          </div>
 
           <FadeIn delay={0.12} className="pt-4">
             <h3 className="font-mono text-xs uppercase tracking-wider text-ink-subtle">
-              Certifications
+              Licenses &amp; Certifications
             </h3>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              {CERTIFICATIONS.map((cert) => (
-                <div
-                  key={cert.title}
-                  className="rounded-xl border border-border bg-surface/95 px-4 py-3.5 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
-                >
-                  <p className="text-sm font-medium text-ink">{cert.title}</p>
-                  <p className="mt-0.5 font-mono text-xs text-accent-fg">{cert.issuer}</p>
-                </div>
-              ))}
+            <div className="mt-3 grid gap-x-4 gap-y-7 pt-3 sm:grid-cols-2">
+              {CERTIFICATIONS.map((cert) => {
+                const cardBody = (
+                  <SpotlightCard
+                    orbIcon={<Award className="h-4 w-4" />}
+                    sideNotches={false}
+                    className="!p-5"
+                  >
+                    <div className="flex h-full flex-col justify-between gap-3">
+                      <p className="pr-20 font-display text-sm font-semibold leading-snug text-ink">
+                        {cert.title}
+                      </p>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2.5 font-mono text-xs">
+                        <span className="text-accent-fg">{cert.issuer}</span>
+                        <div className="flex items-center gap-2">
+                          {cert.issued && (
+                            <span className="text-[11px] text-ink-subtle">{cert.issued}</span>
+                          )}
+                          {cert.credentialUrl && (
+                            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-accent-fg transition-colors group-hover:bg-emerald-500/20">
+                              <span>Verify</span>
+                              <ArrowUpRight className="h-2.5 w-2.5 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                );
+
+                return cert.credentialUrl ? (
+                  <a
+                    key={cert.title}
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {cardBody}
+                  </a>
+                ) : (
+                  <div key={cert.title} className="h-full">
+                    {cardBody}
+                  </div>
+                );
+              })}
             </div>
           </FadeIn>
         </section>

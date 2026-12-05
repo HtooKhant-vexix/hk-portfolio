@@ -10,6 +10,7 @@ const RAIL_SECTIONS = [
   { id: "skills", target: "#skills", label: "Stack" },
   { id: "projects", target: "#projects", label: "Projects" },
   { id: "experience", target: "#experience", label: "Experience" },
+  { id: "education", target: "#education", label: "Education" },
   { id: "contact", target: "#contact", label: "Contact" },
 ] as const;
 

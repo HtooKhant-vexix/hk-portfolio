@@ -8,11 +8,11 @@
   --surface: #f7fbf9;
   --surface-hover: #dfeae4;
   --border: #cbd9d2;
-  --accent: #059669;
-  --accent-fg: #047857;
+  --accent: #047857;
+  --accent-fg: #065f46;
   --ink: #09090b;
   --ink-muted: #4b5552;
-  --ink-subtle: #68736f;
+  --ink-subtle: #4e5d58;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
@@ -26,7 +26,7 @@
   --accent-fg: #6ee7b7;
   --ink: #fafafa;
   --ink-muted: #a1a1aa;
-  --ink-subtle: #71717a;
+  --ink-subtle: #94a39e;
   color-scheme: dark;
 }
 
@@ -47,7 +47,7 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     background-color: var(--bg);
     color: var(--ink);
   }
@@ -168,7 +168,7 @@
 }
 
 .intro-failsafe {
-  animation: introFailSafe 3.5s ease forwards;
+  animation: introFailSafe 2s ease forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

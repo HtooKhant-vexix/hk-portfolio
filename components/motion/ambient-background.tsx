@@ -10,22 +10,15 @@ import {
 import { useEffect } from "react";
 import { useLenisScroll } from "@/components/motion/smooth-scroll";
 
-// Deterministic grid cells (col, row, delay, duration) aligned to 48px grid
-const ANIMATED_CELLS: ReadonlyArray<readonly [number, number, number, number]> = [
-  [2, 2, 0.2, 4.2],
-  [5, 4, 1.4, 5.0],
-  [9, 1, 0.8, 4.6],
-  [12, 5, 2.1, 4.8],
-  [16, 2, 0.5, 5.4],
-  [20, 6, 1.9, 4.4],
-  [24, 3, 1.1, 5.2],
-  [4, 8, 2.7, 4.6],
-  [8, 10, 0.4, 5.1],
-  [14, 9, 1.7, 4.3],
-  [19, 11, 2.4, 5.0],
-  [23, 8, 0.9, 4.7],
-  [27, 4, 1.5, 4.9],
-  [11, 3, 3.0, 4.5],
+// Deterministic subtle highlighted cells aligned to 48px grid (static for 60fps scroll perf)
+const HIGHLIGHT_CELLS: ReadonlyArray<readonly [number, number]> = [
+  [2, 2],
+  [9, 1],
+  [16, 2],
+  [5, 6],
+  [20, 6],
+  [14, 9],
+  [24, 3],
 ];
 
 // Beams aligned to exact 48px grid lines
@@ -55,6 +48,7 @@ export function AmbientBackground() {
 
   useEffect(() => {
     if (prefersReducedMotion) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
     function handlePointerMove(e: PointerEvent) {
       if (e.pointerType !== "mouse") return;
@@ -153,33 +147,21 @@ export function AmbientBackground() {
           </defs>
           <rect width="100%" height="100%" fill="url(#portfolio-grid)" />
 
-          {ANIMATED_CELLS.map(([col, row, delay, duration], idx) => (
-            <motion.rect
+          {HIGHLIGHT_CELLS.map(([col, row], idx) => (
+            <rect
               key={idx}
               width="47"
               height="47"
               x={col * 48 + 0.5}
               y={row * 48 + 0.5}
-              initial={{ opacity: 0 }}
-              animate={
-                prefersReducedMotion
-                  ? undefined
-                  : { opacity: [0, 0.16, 0] }
-              }
-              transition={{
-                duration,
-                delay,
-                repeat: Infinity,
-                repeatDelay: 1.5,
-                ease: "easeInOut",
-              }}
-              className="fill-emerald-600 dark:fill-emerald-400 motion-reduce:hidden"
+              opacity="0.09"
+              className="fill-emerald-600 dark:fill-emerald-400"
             />
           ))}
         </svg>
       </motion.div>
 
-      {/* Pure GPU-composited cursor spotlight (translate3d only, zero repaint) */}
+      {/* Pure GPU-composited cursor spotlight (desktop fine-pointer only) */}
       <motion.div
         style={{
           x: cursorX,
@@ -187,7 +169,7 @@ export function AmbientBackground() {
           background:
             "radial-gradient(circle at center, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0.06) 42%, transparent 72%)",
         }}
-        className="absolute left-0 top-0 h-[520px] w-[520px] will-change-transform motion-reduce:hidden"
+        className="absolute left-0 top-0 hidden h-[520px] w-[520px] will-change-transform motion-reduce:hidden md:block"
       />
 
       {/* GPU-composited light beams gliding along 48px grid tracks */}
@@ -211,7 +193,7 @@ export function AmbientBackground() {
               repeat: Infinity,
               ease: "linear",
             }}
-            className="absolute left-0 h-[1.5px] w-48 bg-gradient-to-r from-transparent via-emerald-500/80 to-transparent will-change-transform dark:via-emerald-400/80 motion-reduce:hidden"
+            className="absolute left-0 hidden h-[1.5px] w-48 bg-gradient-to-r from-transparent via-emerald-500/80 to-transparent will-change-transform dark:via-emerald-400/80 motion-reduce:hidden sm:block"
           />
         ) : (
           <motion.span
@@ -232,7 +214,7 @@ export function AmbientBackground() {
               repeat: Infinity,
               ease: "linear",
             }}
-            className="absolute top-0 h-48 w-[1.5px] bg-gradient-to-b from-transparent via-emerald-500/75 to-transparent will-change-transform dark:via-emerald-400/75 motion-reduce:hidden"
+            className="absolute top-0 hidden h-48 w-[1.5px] bg-gradient-to-b from-transparent via-emerald-500/75 to-transparent will-change-transform dark:via-emerald-400/75 motion-reduce:hidden sm:block"
           />
         )
       )}

@@ -108,21 +108,23 @@ export function ProjectDrawer({
                 ? { duration: 0 }
                 : { type: "spring", duration: 0.35, bounce: 0 }
             }
-            className="relative z-10 flex h-full w-full max-w-2xl flex-col justify-between overflow-y-auto border-l border-border bg-surface p-6 shadow-2xl sm:p-8"
+            className="relative z-10 flex h-full w-full max-w-2xl flex-col justify-between overflow-y-auto border-l border-border bg-surface p-4 shadow-2xl sm:p-8"
           >
             <div>
-              <div className="flex items-start justify-between gap-4 border-b border-border pb-6">
+              <div className="sticky top-0 z-20 -mx-4 flex items-start justify-between gap-4 border-b border-border bg-surface/95 px-4 pt-1 pb-4 sm:static sm:mx-0 sm:bg-transparent sm:px-0 sm:pt-0 sm:pb-6">
                 <div>
                   <p className="font-mono text-xs uppercase tracking-wider text-accent-fg">
                     {project.category}
                   </p>
                   <h2
                     id="project-drawer-title"
-                    className="mt-1.5 text-2xl font-bold tracking-tight text-ink"
+                    className="mt-1 text-xl font-bold tracking-tight text-ink sm:mt-1.5 sm:text-2xl"
                   >
                     {project.title}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{project.tagline}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:mt-2 sm:text-sm">
+                    {project.tagline}
+                  </p>
                 </div>
 
                 <button

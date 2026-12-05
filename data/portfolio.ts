@@ -1,5 +1,6 @@
 import {
   CertificationItem,
+  EducationItem,
   ExperienceItem,
   Project,
   SkillGroup,
@@ -7,14 +8,14 @@ import {
 
 export const PROFILE = {
   name: "Htoo Aung Khant",
-  role: "Frontend & Full-Stack Software Engineer",
+  role: "Full-Stack Software Developer",
   location: "Bang Na, Bangkok, Thailand",
-  availability: "Open to Frontend & Full-Stack Roles in Bangkok",
+  availability: "Open to Full-Stack Developer Roles · Worldwide & Remote",
   email: "htooaungkhant2003@gmail.com",
   github: "https://github.com/HtooKhant-vexix",
   linkedin: "https://www.linkedin.com/in/htooaungkhant/",
   summary:
-    "Full-Stack Software Engineer and 42 Bangkok Common Core cadet building resilient Next.js & TypeScript web apps, React Native IoT/mobile systems, offline-first operational dashboards, and low-level C programs.",
+    "Full-Stack Software Developer and 42 Bangkok Common Core cadet building end-to-end Next.js & TypeScript web platforms, scalable Node.js/PostgreSQL APIs, React Native IoT/mobile apps, and low-level C systems.",
 };
 
 export const PROJECTS: Project[] = [
@@ -182,61 +183,82 @@ export const PROJECTS: Project[] = [
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    role: "Software Engineering Cadet (Common Core)",
-    organization: "42 Bangkok — KMITL",
+    role: "Software Developer (Web, Mobile & IoT)",
+    organization: "Innovatic IoT House Co., Ltd.",
+    location: "Bang Na, Bangkok · On-site",
+    period: "Feb 2025 — Feb 2026",
+    highlights: [
+      "Engineered GuideMigo, a cross-platform mobile application with React Native, Expo, TypeScript, Zustand, REST APIs, and real-time geolocation search.",
+      "Built an end-to-end Smart Home IoT control app integrating MQTT, Modbus serial, ESP32, and Raspberry Pi edge telemetry.",
+    ],
+  },
+  {
+    role: "Full-Stack Software Developer (MERN / PostgreSQL)",
+    organization: "Digital Engineering Tech Ltd.",
+    location: "Naypyidaw, Myanmar · On-site",
+    period: "Nov 2023 — Feb 2025",
+    highlights: [
+      "Architected and scaled the Realtime Fuel Management System across 20+ stations using Node.js, MongoDB, PostgreSQL, React dashboards, WebSockets, and AWS EC2.",
+      "Built rugged React Native Android forecourt applications for Fuel Dispensers and Automatic Tank Gauges (ATG) with serial I/O, RFID/NFC, and thermal receipt printing.",
+    ],
+  },
+  {
+    role: "Full-Stack & Frontend Developer",
+    organization: "MMSIT (Developer Workshop)",
+    location: "Yangon, Myanmar",
+    period: "2022 — 2023",
+    highlights: [
+      "Collaborated on full-stack POS web applications, API-driven analytics dashboards, and an NFT Marketplace in React and Redux Toolkit.",
+      "Built modular, accessible frontend systems backed by REST APIs using TypeScript, Material UI, and Mantine UI.",
+    ],
+  },
+  {
+    role: "Full-Stack Web Developer",
+    organization: "Lyrion Innovation",
+    location: "Yangon, Myanmar",
+    period: "Mar 2022 — May 2022",
+    highlights: [
+      "Built responsive e-commerce storefronts, admin dashboards, and PHP/MySQL backend integrations alongside product and backend teams.",
+    ],
+  },
+];
+
+export const EDUCATION: EducationItem[] = [
+  {
+    program: "Software Engineering Cadet (Common Core)",
+    institution: "42 Bangkok — KMITL",
     location: "Bangkok, Thailand",
-    period: "2026 — Present",
+    period: "Jul 2026 — Present",
     highlights: [
       "Advancing through Milestone 2 (push_swap) after completing libft, ft_printf, get_next_line, and Born2beRoot.",
       "Peer-evaluated C and Unix systems engineering focused on memory safety, algorithmic complexity, and shell administration.",
     ],
   },
   {
-    role: "Frontend Developer (Web & Mobile)",
-    organization: "Innovatic IoT House",
-    location: "Bangkok / Remote",
-    period: "2025",
-    highlights: [
-      "Built GuideMigo, a cross-platform travel guide app in React Native, Expo, TypeScript, and Zustand with real-time search and geolocation.",
-      "Engineered a Smart Home IoT mobile application integrating MQTT and Modbus serial communication for live device control.",
-    ],
-  },
-  {
-    role: "MERN-Stack Developer",
-    organization: "Digital Engineering Tech",
-    location: "Yangon / Remote",
-    period: "2023 — 2025",
-    highlights: [
-      "Maintained and scaled the Realtime Fuel Management System (MERN stack), React manager dashboards, and AWS EC2 production deployments.",
-      "Built React Native Android apps for Fuel Dispensers and Automatic Tank Gauge (ATG) systems using serial communication, RFID/NFC, and thermal printers.",
-    ],
-  },
-  {
-    role: "Frontend Developer",
-    organization: "MMSIT (Developer Workshop)",
-    location: "Yangon",
-    period: "2022 — 2023",
-    highlights: [
-      "Partnered with backend engineers and UI/UX designers to build POS web applications, an NFT Marketplace, and analytics dashboards.",
-      "Delivered reusable, responsive component libraries using React, Material UI, and Mantine UI.",
-    ],
-  },
-  {
-    role: "Frontend Developer (Internship)",
-    organization: "Lyrion Innovation",
-    location: "Yangon",
-    period: "2022 — 2023",
-    highlights: [
-      "Collaborated with backend developers and UI/UX designers to create responsive web applications, dashboards, and reusable components.",
-    ],
-  },
-  {
-    role: "B.Sc. in Computer Science",
-    organization: "University of the People",
+    program: "B.Sc. in Computer Science",
+    institution: "University of the People",
     location: "Online",
-    period: "In Progress",
+    period: "Nov 2024 — Present",
     highlights: [
-      "Coursework in data structures, algorithms, databases, and software engineering fundamentals.",
+      "Undergraduate coursework in data structures, algorithms, databases, and software engineering fundamentals.",
+    ],
+  },
+  {
+    program: "Special Web Design",
+    institution: "MMS One Stop IT Solution",
+    location: "Yangon, Myanmar",
+    period: "2022 — 2023",
+    highlights: [
+      "Intensive modern frontend architecture training covering React.js, Redux Toolkit (RTK), ES6, Tailwind CSS, and DigitalOcean deployment.",
+    ],
+  },
+  {
+    program: "Web Development",
+    institution: "AIMT — Advanced Institute of Mechanics & Technology",
+    location: "Yangon, Myanmar",
+    period: "2021 — 2022",
+    highlights: [
+      "Core full-stack web engineering fundamentals across JavaScript, Node.js/Express, React.js, PHP, MySQL, and Apache.",
     ],
   },
 ];
@@ -251,7 +273,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "TypeScript",
       "Tailwind CSS v4",
       "Zustand / Redux Toolkit",
-      "Motion",
+      "Motion / Framer",
+      "Figma",
     ],
   },
   {
@@ -261,6 +284,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "Express / NestJS",
       "PostgreSQL",
       "MongoDB",
+      "GraphQL / Apollo",
+      "WebSockets / REST",
       "Redis",
       "Prisma",
       "MedusaJS v2",
@@ -270,11 +295,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
     category: "Systems, IoT & Cloud",
     items: [
       "C (42 Norm)",
-      "Linux",
+      "Python",
+      "Linux (TCP/IP)",
       "MQTT & Modbus / Serial",
+      "ESP32 / Raspberry Pi",
       "Docker",
-      "AWS EC2",
-      "Raspberry Pi / ESP",
+      "AWS EC2 / DigitalOcean",
       "Git / GitHub",
     ],
   },
@@ -282,19 +308,35 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
+    title: "IBM Full Stack Software Developer",
+    issuer: "IBM (Coursera)",
+    issued: "Jun 2026",
+    credentialUrl: "https://www.coursera.org/account/accomplishments/specialization/ZKNEJUCCHJIQ",
+  },
+  {
+    title: "Python AI Development",
+    issuer: "Mimo",
+    issued: "Dec 2024",
+    credentialUrl: "https://www.virtualbadge.io/certificate-validator?credential=927d51a2-8148-4afb-95eb-e240785418c2",
+  },
+  {
     title: "Information Technology Passport Examination (ITPEC)",
-    issuer: "Myanmar Computer Professionals Association",
+    issuer: "Myanmar Computer Federation (MCF)",
+    issued: "Dec 2023",
   },
   {
     title: "Special Web Design",
     issuer: "MMS One Stop IT Solution",
+    issued: "Dec 2022",
   },
   {
     title: "Web Development",
-    issuer: "AIMT — Advanced Institute of Mechanics and Technology",
+    issuer: "AIMT — Yangon",
+    issued: "May 2022",
   },
   {
     title: "Web Development with HTML, CSS, JavaScript",
     issuer: "Mimo",
+    issued: "Apr 2022",
   },
 ];

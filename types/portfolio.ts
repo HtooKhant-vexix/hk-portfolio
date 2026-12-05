@@ -29,6 +29,14 @@ export interface ExperienceItem {
   highlights: string[];
 }
 
+export interface EducationItem {
+  program: string;
+  institution: string;
+  location: string;
+  period: string;
+  highlights: string[];
+}
+
 export interface SkillGroup {
   category: string;
   items: string[];
@@ -37,4 +45,6 @@ export interface SkillGroup {
 export interface CertificationItem {
   title: string;
   issuer: string;
+  issued?: string;
+  credentialUrl?: string;
 }

@@ -5,7 +5,8 @@ import { ArrowUpRight, Check, CheckCircle2, Copy, FileText, Mail, Send } from "l
 import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
 import { type ContactFormState, sendContactMessage } from "@/app/actions/contact";
-import { EDITORIAL_EASE, FadeIn } from "@/components/motion/fade-in";
+import { EDITORIAL_EASE } from "@/components/motion/fade-in";
+import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { LinkedInIcon } from "@/components/portfolio/social-icons";
 import { PROFILE } from "@/data/portfolio";
 
@@ -16,8 +17,8 @@ const INITIAL_STATE: ContactFormState = {
 };
 
 const AVAILABILITY_BADGES = [
-  "Open to Frontend & Full-Stack Roles",
-  "Bangkok Hybrid or Remote Engineering",
+  "Open to Full-Stack Developer Roles",
+  "Worldwide Remote · Hybrid · Relocation",
 ];
 
 export function ContactSection() {
@@ -45,12 +46,12 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-24">
-      <FadeIn className="relative overflow-hidden rounded-2xl border border-border bg-surface/95 p-5 shadow-xs sm:p-8">
+    <section id="contact" className="scroll-mt-24 pt-4">
+      <SpotlightCard orbIcon={<Mail className="h-4 w-4" />} className="!p-5 sm:!p-8">
         {/* Ambient Dithered Halftone Backdrop */}
         <div
           aria-hidden="true"
-          className="dither-backdrop pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_top_left,black_15%,transparent_75%)]"
+          className="dither-backdrop pointer-events-none absolute inset-0 opacity-55 [mask-image:radial-gradient(ellipse_at_top_left,black_15%,transparent_75%)]"
         />
 
         <div className="relative z-10 grid gap-8 md:grid-cols-5">
@@ -62,11 +63,11 @@ export function ContactSection() {
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={AVAILABILITY_BADGES[badgeIndex]}
-                    initial={{ opacity: 0, y: 6, filter: "blur(3px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -6, filter: "blur(3px)" }}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
                     transition={{
-                      duration: prefersReducedMotion ? 0 : 0.3,
+                      duration: prefersReducedMotion ? 0 : 0.16,
                       ease: EDITORIAL_EASE,
                     }}
                     className="truncate"
@@ -80,8 +81,8 @@ export function ContactSection() {
                 Let&apos;s build reliable software.
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                Available for Frontend and Full-Stack Engineering interviews in Bangkok or remote
-                technical collaborations.
+                Available for Full-Stack Software Developer roles worldwide — open to remote teams,
+                hybrid roles, and international relocation.
               </p>
             </div>
 
@@ -98,9 +99,9 @@ export function ContactSection() {
               <div className="flex min-w-0 flex-wrap gap-2 sm:flex-nowrap">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-lg border border-border bg-background/90 px-3 py-2.5 text-sm text-ink transition-all duration-150 hover:border-zinc-400 active:scale-[0.98] dark:hover:border-zinc-700"
+                  className="flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-background/90 px-2.5 py-2.5 text-xs text-ink transition-all duration-150 hover:border-zinc-400 active:scale-[0.98] dark:hover:border-zinc-700 sm:text-[12.5px]"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-accent" />
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-accent" />
                   <span className="min-w-0 truncate">{PROFILE.email}</span>
                 </a>
 
@@ -231,7 +232,7 @@ export function ContactSection() {
             </button>
           </form>
         </div>
-      </FadeIn>
+      </SpotlightCard>
     </section>
   );
 }

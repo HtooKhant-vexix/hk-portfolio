@@ -46,7 +46,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
   useEffect(() => {
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.13,
       smoothWheel: true,
       autoRaf: true,
       anchors: true,

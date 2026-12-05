@@ -2,7 +2,7 @@
 
 import { Command } from "cmdk";
 import { AnimatePresence, motion } from "motion/react";
-import { Code2, FileText, FolderGit2, Mail, Terminal, User } from "lucide-react";
+import { Code2, FileText, FolderGit2, GraduationCap, Mail, Terminal, User } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { PROFILE, PROJECTS } from "@/data/portfolio";
@@ -23,12 +23,9 @@ export function CommandMenu({
 }: CommandMenuProps) {
   const router = useRouter();
   useEffect(() => {
+    if (!open) return;
     function handleKeyDown(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        onOpenChange(!open);
-      }
-      if (e.key === "Escape" && open) {
+      if (e.key === "Escape") {
         e.stopImmediatePropagation();
         onOpenChange(false);
       }
@@ -102,7 +99,14 @@ export function CommandMenu({
                     className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-ink aria-selected:bg-surface-hover dark:aria-selected:bg-zinc-800"
                   >
                     <User className="h-4 w-4 text-accent" />
-                    <span>Experience & 42 Bangkok</span>
+                    <span>Work Experience</span>
+                  </Command.Item>
+                  <Command.Item
+                    onSelect={() => navigateTo("#education")}
+                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-ink aria-selected:bg-surface-hover dark:aria-selected:bg-zinc-800"
+                  >
+                    <GraduationCap className="h-4 w-4 text-accent" />
+                    <span>Education &amp; Certifications</span>
                   </Command.Item>
                 </Command.Group>
 

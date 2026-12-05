@@ -3,8 +3,9 @@
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Command, Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useState } from "react";
 import { EDITORIAL_EASE } from "@/components/motion/fade-in";
+import { useLenisScroll } from "@/components/motion/smooth-scroll";
 import { ThemeToggle } from "@/components/portfolio/theme-toggle";
 import { PROFILE } from "@/data/portfolio";
 
@@ -16,14 +17,31 @@ const NAV_LINKS = [
   { href: "#skills", id: "skills", label: "Stack" },
   { href: "#projects", id: "projects", label: "Projects" },
   { href: "#experience", id: "experience", label: "Experience" },
+  { href: "#education", id: "education", label: "Education" },
   { href: "#contact", id: "contact", label: "Contact" },
 ];
 
 export function Navbar({ onOpenCommandMenu }: NavbarProps) {
   const prefersReducedMotion = useReducedMotion();
+  const { scrollTo } = useLenisScroll();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setMobileOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
+  function handleSectionNav(e: MouseEvent<HTMLAnchorElement>, target: string | number) {
+    e.preventDefault();
+    setMobileOpen(false);
+    scrollTo(target);
+  }
 
   useEffect(() => {
     function handleScroll() {
@@ -65,7 +83,8 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
       >
         <a
           href="#"
-          className="flex items-center gap-2 pl-1 font-mono text-xs font-semibold tracking-tight text-ink transition-colors hover:text-accent sm:text-sm"
+          onClick={(e) => handleSectionNav(e, 0)}
+          className="flex items-center gap-2 rounded-full pl-1 pr-2 font-mono text-xs font-semibold tracking-tight text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:text-sm"
         >
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/60" />
@@ -81,8 +100,9 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
+                onClick={(e) => handleSectionNav(e, link.href)}
                 aria-current={isActive ? "location" : undefined}
-                className={`relative rounded-full px-3.5 py-1.5 text-sm transition-colors duration-200 ${
+                className={`relative rounded-full px-3.5 py-1.5 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   isActive ? "font-medium text-accent-fg" : "text-ink-muted hover:text-ink"
                 }`}
               >
@@ -152,7 +172,8 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => handleSectionNav(e, link.href)}
+                aria-current={activeId === link.id ? "location" : undefined}
                 className={`text-sm transition-colors ${
                   activeId === link.id
                     ? "font-medium text-accent-fg"

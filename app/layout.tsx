@@ -35,8 +35,8 @@ export const metadata: Metadata = {
   description: PROFILE.summary,
   keywords: [
     "Htoo Aung Khant",
-    "Frontend Developer Bangkok",
-    "Full-Stack Software Engineer",
+    "Full-Stack Software Developer",
+    "Next.js Developer",
     "Next.js",
     "React",
     "TypeScript",

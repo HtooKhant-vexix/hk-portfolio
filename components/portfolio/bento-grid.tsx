@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useTransform } from "motion/react";
-import { ArrowUpRight, Command, MapPin } from "lucide-react";
+import { ArrowUpRight, Code2, Command, MapPin } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { EDITORIAL_EASE, FadeIn } from "@/components/motion/fade-in";
@@ -88,15 +88,15 @@ export function BentoGrid({ onOpenCommandMenu }: BentoGridProps) {
         </p>
       </FadeIn>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-7 pt-4 md:grid-cols-6">
         {/* Tile 1 (6 cols): Dual-Track Marquee & Interactive Stack Filter */}
         <FadeIn delay={0.04} className="min-w-0 md:col-span-6">
-          <SpotlightCard className="p-5 sm:p-6">
+          <SpotlightCard orbIcon={<Code2 className="h-4 w-4" />} className="!p-5 sm:!p-6">
             <div className="flex h-full flex-col justify-between gap-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 pr-20 sm:pr-24">
                 <div>
                   <span className="font-mono text-xs text-accent-fg">Technical Stack</span>
-                  <h3 className="mt-1 text-lg font-semibold text-ink">
+                  <h3 className="mt-1 font-display text-lg font-semibold text-ink">
                     Full-Stack, Mobile &amp; Systems Toolkit
                   </h3>
                 </div>
@@ -195,9 +195,9 @@ export function BentoGrid({ onOpenCommandMenu }: BentoGridProps) {
 
         {/* Tile 2 (3 cols): Bangkok Radar & Live Clock */}
         <FadeIn delay={0.08} className="min-w-0 md:col-span-3">
-          <SpotlightCard className="p-5 sm:p-6">
+          <SpotlightCard orbIcon={<MapPin className="h-4 w-4" />} sideNotches={false} className="!p-5 sm:!p-6">
             <div className="flex h-full flex-col justify-between gap-5">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between pr-20">
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs text-accent-fg">
                   <MapPin className="h-3.5 w-3.5" />
                   <span>Bangkok · ICT</span>
@@ -232,7 +232,7 @@ export function BentoGrid({ onOpenCommandMenu }: BentoGridProps) {
                   <LiveRadarClock />
                   <p className="mt-1 font-mono text-xs text-ink-subtle">{PROFILE.location}</p>
                   <p className="mt-2 text-xs text-ink-muted">
-                    Available for Bangkok onsite/hybrid and remote engineering roles.
+                    Based in Bangkok (UTC+7) — open to remote, hybrid, and on-site roles worldwide.
                   </p>
                 </div>
               </div>
@@ -242,9 +242,9 @@ export function BentoGrid({ onOpenCommandMenu }: BentoGridProps) {
 
         {/* Tile 3 (3 cols): Interactive Command Palette Launcher */}
         <FadeIn delay={0.12} className="min-w-0 md:col-span-3">
-          <SpotlightCard className="p-5 sm:p-6">
+          <SpotlightCard orbIcon={<Command className="h-4 w-4" />} sideNotches={false} className="!p-5 sm:!p-6">
             <div className="flex h-full flex-col justify-between gap-4">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between pr-20">
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs text-accent-fg">
                   <Command className="h-3.5 w-3.5" />
                   <span>Keyboard-First UX</span>

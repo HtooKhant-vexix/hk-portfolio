@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PrintButton } from "@/components/portfolio/print-button";
 import {
   CERTIFICATIONS,
+  EDUCATION,
   EXPERIENCE,
   PROFILE,
   PROJECTS,
@@ -94,10 +95,10 @@ export default function ResumePage() {
           </div>
         </section>
 
-        {/* Experience & Education */}
+        {/* Work Experience */}
         <section className="mt-5">
           <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
-            Experience & Education
+            Work Experience
           </h2>
           <div className="mt-2.5 space-y-3.5">
             {EXPERIENCE.map((item) => (
@@ -106,6 +107,33 @@ export default function ResumePage() {
                   <div>
                     <span className="text-sm font-semibold text-zinc-950">{item.role}</span>
                     <span className="text-sm text-zinc-700"> — {item.organization}</span>
+                  </div>
+                  <span className="text-xs text-zinc-500">
+                    {item.period} | {item.location}
+                  </span>
+                </div>
+                <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs text-zinc-700">
+                  {item.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Education */}
+        <section className="mt-5">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+            Education
+          </h2>
+          <div className="mt-2.5 space-y-3">
+            {EDUCATION.map((item) => (
+              <div key={`${item.institution}-${item.program}`}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div>
+                    <span className="text-sm font-semibold text-zinc-950">{item.program}</span>
+                    <span className="text-sm text-zinc-700"> — {item.institution}</span>
                   </div>
                   <span className="text-xs text-zinc-500">
                     {item.period} | {item.location}

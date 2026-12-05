@@ -143,7 +143,7 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
           >
             <Image
               src={heroPortrait}
-              alt="Htoo Aung Khant — Full-Stack Software Engineer"
+              alt="Htoo Aung Khant — Full-Stack Software Developer"
               fill
               loading="eager"
               quality={95}
@@ -184,7 +184,7 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
             </span>
           </div>
           <p className="mt-1.5 text-center font-mono text-[9px] font-medium tracking-[0.26em] text-emerald-100/85 uppercase">
-            Software Engineer
+            Full-Stack Developer
           </p>
         </div>
 

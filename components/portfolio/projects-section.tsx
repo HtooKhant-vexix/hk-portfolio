@@ -39,8 +39,10 @@ export function ProjectsSection({
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [localSelectedProject, setLocalSelectedProject] = useState<Project | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrollIndex, setScrollIndex] = useState(0);
   const [inProjectsZone, setInProjectsZone] = useState(false);
+  const scrollIndexRef = useRef(0);
+  const inZoneRef = useRef(false);
 
   const handleSelectProject = onSelectProject ?? setLocalSelectedProject;
 
@@ -69,18 +71,27 @@ export function ProjectsSection({
   });
 
   // Alternating desktop column parallax for subtle depth between left/right cards
-  const leftColumnParallax = useTransform(scrollYProgress, [0, 1], [24, -24]);
-  const rightColumnParallax = useTransform(scrollYProgress, [0, 1], [-24, 24]);
+  const leftColumnParallax = useTransform(scrollYProgress, [0, 1], [18, -18]);
+  const rightColumnParallax = useTransform(scrollYProgress, [0, 1], [-18, 18]);
 
+  // Only update React state when crossing discrete project boundaries or zone edges (never per-frame)
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    setScrollProgress(latest);
-    setInProjectsZone(latest > 0.02 && latest < 0.98);
+    const nextZone = latest > 0.02 && latest < 0.98;
+    if (nextZone !== inZoneRef.current) {
+      inZoneRef.current = nextZone;
+      setInProjectsZone(nextZone);
+    }
+
+    const nextIdx = Math.min(
+      Math.max(filteredProjects.length - 1, 0),
+      Math.max(0, Math.floor(latest * filteredProjects.length))
+    );
+    if (nextIdx !== scrollIndexRef.current) {
+      scrollIndexRef.current = nextIdx;
+      setScrollIndex(nextIdx);
+    }
   });
 
-  const scrollIndex = Math.min(
-    Math.max(filteredProjects.length - 1, 0),
-    Math.max(0, Math.floor(scrollProgress * filteredProjects.length))
-  );
   const activeIndex =
     hoveredIndex !== null && hoveredIndex < filteredProjects.length ? hoveredIndex : scrollIndex;
   const activeProject = filteredProjects[activeIndex];
@@ -97,7 +108,7 @@ export function ProjectsSection({
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-1 rounded-2xl border border-border bg-surface p-1 shadow-xs sm:rounded-full">
+        <div className="flex flex-wrap gap-1 rounded-xl border border-border bg-surface p-1 shadow-xs sm:rounded-full">
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
             return (
@@ -108,8 +119,10 @@ export function ProjectsSection({
                 onClick={() => {
                   setActiveCategory(category);
                   setHoveredIndex(null);
+                  scrollIndexRef.current = 0;
+                  setScrollIndex(0);
                 }}
-                className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] ${
+                className={`relative inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors active:scale-[0.97] sm:gap-1.5 sm:rounded-full sm:px-3 sm:py-1.5 sm:text-xs ${
                   isActive ? "text-ink" : "text-ink-muted hover:text-ink"
                 }`}
               >
@@ -119,9 +132,9 @@ export function ProjectsSection({
                     transition={
                       prefersReducedMotion
                         ? { duration: 0 }
-                        : { duration: 0.35, ease: EDITORIAL_EASE }
+                        : { duration: 0.3, ease: EDITORIAL_EASE }
                     }
-                    className="absolute inset-0 rounded-full bg-surface-hover dark:bg-zinc-800"
+                    className="absolute inset-0 rounded-lg bg-surface-hover dark:bg-zinc-800 sm:rounded-full"
                   />
                 )}
                 <span className="relative z-10">{category}</span>
@@ -138,7 +151,7 @@ export function ProjectsSection({
         </div>
       </FadeIn>
 
-      <motion.div layout={!prefersReducedMotion} className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-6 pt-3 sm:gap-y-7 sm:pt-4 md:grid-cols-2">
         <AnimatePresence mode="popLayout" initial={false}>
           {filteredProjects.map((project, idx) => {
             const counter = `${String(idx + 1).padStart(2, "0")}/${String(
@@ -157,18 +170,29 @@ export function ProjectsSection({
                 className="h-full will-change-transform md:[transform:translateY(var(--parallax-y))]"
               >
                 <SpotlightCard
-                  enableLayout
                   onClick={() => handleSelectProject(project)}
                   onHoverChange={(hovered) => setHoveredIndex(hovered ? idx : null)}
                   cursorLabel="View case study"
+                  orbIcon={
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  }
                   className="flex cursor-pointer flex-col !p-0"
                 >
-                  {/* Visual Preview Frame */}
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border/80 bg-[#09090b]">
+                  {/* Card Top Strip (cleanly clear of top-right notch orb) */}
+                  <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2 pr-24 sm:px-5 sm:pt-4 sm:pb-2.5">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-ink">
+                      <span className="text-ink-subtle">{counter}</span>
+                      <span className="text-border">·</span>
+                      <span className="text-accent-fg">{project.category}</span>
+                    </span>
+                  </div>
+
+                  {/* Inset 16:9 Visual Preview Frame */}
+                  <div className="relative mx-2.5 aspect-[16/9] overflow-hidden rounded-xl border border-white/10 bg-[#09090b] shadow-inner sm:mx-4">
                     <ProjectPreview
                       project={project}
                       interactiveHover
-                      sizes="(max-width: 768px) 100vw, 480px"
+                      sizes="(max-width: 768px) 100vw, 460px"
                     />
 
                     {/* Bottom gradient legibility scrim */}
@@ -177,23 +201,10 @@ export function ProjectsSection({
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/90 via-[#09090b]/15 to-transparent"
                     />
 
-                    {/* Top badges: index + category left, inspect arrow right */}
-                    <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#09090b]/75 px-2.5 py-1 font-mono text-[10px] text-zinc-200 backdrop-blur-md">
-                        <span className="text-zinc-400">{counter}</span>
-                        <span className="text-zinc-600">·</span>
-                        <span className="text-emerald-300">{project.category}</span>
-                      </span>
-
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-[#09090b]/75 text-zinc-200 backdrop-blur-md transition-all duration-200 group-hover:border-emerald-400/60 group-hover:bg-emerald-500 group-hover:text-zinc-950">
-                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      </span>
-                    </div>
-
                     {/* Primary metric highlight anchored inside preview */}
                     {project.metrics[0] && (
-                      <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 z-10 flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-[#09090b]/80 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300 backdrop-blur-md">
+                      <div className="pointer-events-none absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 sm:bottom-2.5 sm:left-3 sm:right-3">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-[#09090b]/80 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
                           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                           {project.metrics[0]}
                         </span>
@@ -202,28 +213,28 @@ export function ProjectsSection({
                   </div>
 
                   {/* Card Details Body */}
-                  <div className="flex flex-1 flex-col justify-between p-5">
+                  <div className="flex flex-1 flex-col justify-between p-4 pt-3.5 sm:p-5 sm:pt-4">
                     <div>
-                      <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-ink">
+                      <h3 className="font-display text-base font-semibold leading-snug tracking-tight text-ink sm:text-lg">
                         <span className="editorial-underline inline pb-0.5">{project.title}</span>
                       </h3>
-                      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-muted">
+                      <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-muted sm:mt-2">
                         {project.tagline}
                       </p>
                     </div>
 
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3.5">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3 sm:mt-5 sm:pt-3.5">
                       <div className="flex flex-wrap gap-1.5">
                         {project.stack.slice(0, 4).map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-md border border-border bg-background/85 px-2 py-0.5 font-mono text-[11px] text-ink-muted transition-colors group-hover:border-emerald-500/30 dark:group-hover:border-emerald-500/30"
+                            className="rounded-md border border-border/80 bg-background/70 px-2 py-0.5 font-mono text-[11px] text-ink-muted transition-colors group-hover:border-emerald-500/35"
                           >
                             {tech}
                           </span>
                         ))}
                         {project.stack.length > 4 && (
-                          <span className="rounded-md border border-border bg-background/60 px-2 py-0.5 font-mono text-[11px] text-ink-subtle">
+                          <span className="rounded-md border border-border/80 bg-background/50 px-2 py-0.5 font-mono text-[11px] text-ink-subtle">
                             +{project.stack.length - 4}
                           </span>
                         )}
@@ -235,7 +246,7 @@ export function ProjectsSection({
             );
           })}
         </AnimatePresence>
-      </motion.div>
+      </div>
 
       {/* Floating Bottom Project Progress Pill */}
       <AnimatePresence>
