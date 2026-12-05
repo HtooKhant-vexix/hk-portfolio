@@ -10,6 +10,7 @@ import { ThemeToggle } from "@/components/portfolio/theme-toggle";
 import { PROFILE } from "@/data/portfolio";
 
 interface NavbarProps {
+  ready?: boolean;
   onOpenCommandMenu: () => void;
 }
 
@@ -21,7 +22,7 @@ const NAV_LINKS = [
   { href: "#contact", id: "contact", label: "Contact" },
 ];
 
-export function Navbar({ onOpenCommandMenu }: NavbarProps) {
+export function Navbar({ ready = true, onOpenCommandMenu }: NavbarProps) {
   const prefersReducedMotion = useReducedMotion();
   const { scrollTo } = useLenisScroll();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -73,7 +74,16 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 px-4 pt-4">
+    <motion.header
+      initial={false}
+      animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
+      transition={
+        prefersReducedMotion
+          ? { duration: 0.01 }
+          : { duration: 0.5, ease: EDITORIAL_EASE, delay: ready ? 0.08 : 0 }
+      }
+      className="sticky top-0 z-40 px-4 pt-4 will-change-transform"
+    >
       <div
         className={`mx-auto flex h-13 max-w-5xl items-center justify-between rounded-full border px-4 transition-all duration-300 ${
           scrolled
@@ -194,6 +204,6 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
           </div>
         </nav>
       )}
-    </header>
+    </motion.header>
   );
 }

@@ -180,7 +180,7 @@ export function ProjectsSection({
         </div>
       </FadeIn>
 
-      <div className="grid gap-x-4 gap-y-6 pt-3 sm:gap-y-7 sm:pt-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-6 pt-3 sm:gap-y-7 sm:pt-4 md:grid-cols-2">
         <AnimatePresence mode="popLayout" initial={false}>
           {filteredProjects.map((project, idx) => {
             const counter = `${String(idx + 1).padStart(2, "0")}/${String(
@@ -196,7 +196,7 @@ export function ProjectsSection({
                     ? undefined
                     : ({ "--parallax-y": parallaxOffset } as unknown as CSSProperties)
                 }
-                className="h-full will-change-transform md:[transform:translateY(var(--parallax-y))]"
+                className="h-full min-w-0 will-change-transform md:[transform:translateY(var(--parallax-y))]"
               >
                 <SpotlightCard
                   onClick={() => handleSelectProject(project)}
@@ -217,28 +217,30 @@ export function ProjectsSection({
                   </div>
 
                   {/* Inset 16:9 Visual Preview Frame */}
-                  <div className="relative mx-2.5 aspect-[16/9] overflow-hidden rounded-xl border border-white/10 bg-[#09090b] shadow-inner sm:mx-4">
-                    <ProjectPreview
-                      project={project}
-                      interactiveHover
-                      sizes="(max-width: 768px) 100vw, 460px"
-                    />
+                  <div className="px-2.5 sm:px-4">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#09090b] shadow-inner">
+                      <ProjectPreview
+                        project={project}
+                        interactiveHover
+                        sizes="(max-width: 768px) 100vw, 460px"
+                      />
 
-                    {/* Bottom gradient legibility scrim */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/90 via-[#09090b]/15 to-transparent"
-                    />
+                      {/* Bottom gradient legibility scrim */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/90 via-[#09090b]/15 to-transparent"
+                      />
 
-                    {/* Primary metric highlight anchored inside preview */}
-                    {project.metrics[0] && (
-                      <div className="pointer-events-none absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 sm:bottom-2.5 sm:left-3 sm:right-3">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-[#09090b]/80 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                          {project.metrics[0]}
-                        </span>
-                      </div>
-                    )}
+                      {/* Primary metric highlight anchored inside preview */}
+                      {project.metrics[0] && (
+                        <div className="pointer-events-none absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 sm:bottom-2.5 sm:left-3 sm:right-3">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-[#09090b]/80 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                            {project.metrics[0]}
+                          </span>
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   {/* Card Details Body */}
@@ -290,7 +292,7 @@ export function ProjectsSection({
                         : rightColumnParallax,
                   } as unknown as CSSProperties)
             }
-            className="h-full will-change-transform md:[transform:translateY(var(--parallax-y))]"
+            className="h-full min-w-0 will-change-transform md:[transform:translateY(var(--parallax-y))]"
           >
             <SpotlightCard
               orbIcon={<FolderGit2 className="h-4 w-4" />}
@@ -308,42 +310,44 @@ export function ProjectsSection({
               </div>
 
               {/* Matching 16:9 Collage Frame Preview -> Opens Archive Drawer */}
-              <button
-                type="button"
-                onClick={handleOpenArchive}
-                aria-label="Open project archive drawer"
-                className="group/preview relative mx-2.5 aspect-[16/9] overflow-hidden rounded-xl border border-white/10 bg-[#09090b] p-2 text-left shadow-inner focus-visible:outline-2 focus-visible:outline-accent sm:mx-4"
-              >
-                <div className="grid h-full w-full grid-cols-2 grid-rows-2 gap-1.5">
-                  {ARCHIVE_PROJECTS.slice(0, 4).map((item) => (
-                    <div
-                      key={item.id}
-                      className="relative overflow-hidden rounded-lg border border-white/10 bg-zinc-900"
-                    >
-                      <Image
-                        src={item.image}
-                        alt={item.title}
-                        fill
-                        quality={75}
-                        sizes="(max-width: 768px) 45vw, 220px"
-                        className="object-cover object-top transition-transform duration-500 ease-out group-hover/preview:scale-[1.06]"
-                      />
-                    </div>
-                  ))}
-                </div>
+              <div className="px-2.5 sm:px-4">
+                <button
+                  type="button"
+                  onClick={handleOpenArchive}
+                  aria-label="Open project archive drawer"
+                  className="group/preview relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#09090b] p-2 text-left shadow-inner focus-visible:outline-2 focus-visible:outline-accent"
+                >
+                  <div className="grid h-full w-full grid-cols-2 grid-rows-2 gap-1.5">
+                    {ARCHIVE_PROJECTS.slice(0, 4).map((item) => (
+                      <div
+                        key={item.id}
+                        className="relative overflow-hidden rounded-lg border border-white/10 bg-zinc-900"
+                      >
+                        <Image
+                          src={item.image}
+                          alt={item.title}
+                          fill
+                          quality={75}
+                          sizes="(max-width: 768px) 45vw, 220px"
+                          className="object-cover object-top transition-transform duration-500 ease-out group-hover/preview:scale-[1.06]"
+                        />
+                      </div>
+                    ))}
+                  </div>
 
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/92 via-[#09090b]/20 to-transparent"
-                />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/92 via-[#09090b]/20 to-transparent"
+                  />
 
-                <div className="pointer-events-none absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 sm:bottom-2.5 sm:left-3 sm:right-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-[#09090b]/85 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    {ARCHIVE_PROJECTS.length} Live Demos &amp; Git Repos
-                  </span>
-                </div>
-              </button>
+                  <div className="pointer-events-none absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 sm:bottom-2.5 sm:left-3 sm:right-3">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-[#09090b]/85 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                      {ARCHIVE_PROJECTS.length} Live Demos &amp; Git Repos
+                    </span>
+                  </div>
+                </button>
+              </div>
 
               {/* Card Body & Drawer CTA */}
               <div className="flex flex-1 flex-col justify-between p-4 pt-3.5 sm:p-5 sm:pt-4">

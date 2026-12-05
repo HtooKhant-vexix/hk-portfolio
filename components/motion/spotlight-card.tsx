@@ -197,7 +197,7 @@ export function SpotlightCard({
       whileHover={prefersReducedMotion ? undefined : { y: -4 }}
       whileTap={onClick && !prefersReducedMotion ? { scale: 0.99 } : undefined}
       transition={{ duration: prefersReducedMotion ? 0.01 : 0.45, ease: EDITORIAL_EASE }}
-      className="group relative h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="group relative h-full w-full min-w-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       {/* Floating Circular Notch Orb cradling in top-right cutout */}
       {notch && (
@@ -213,7 +213,7 @@ export function SpotlightCard({
       {/* Translucent Notched Card Body (GPU-fast, zero heavy backdrop-blur stacks) */}
       <div
         style={notchedPath ? { clipPath: `url(#${clipId})` } : undefined}
-        className={`relative h-full overflow-hidden bg-surface/92 p-6 shadow-[0_14px_38px_-14px_rgba(6,44,34,0.12)] transition-shadow duration-200 group-hover:shadow-[0_20px_48px_-14px_rgba(6,78,59,0.2)] dark:bg-[#0a100e]/90 dark:shadow-[0_22px_52px_-16px_rgba(0,0,0,0.75)] ${
+        className={`relative h-full w-full overflow-hidden bg-surface/92 p-6 shadow-[0_14px_38px_-14px_rgba(6,44,34,0.12)] transition-shadow duration-200 group-hover:shadow-[0_20px_48px_-14px_rgba(6,78,59,0.2)] dark:bg-[#0a100e]/90 dark:shadow-[0_22px_52px_-16px_rgba(0,0,0,0.75)] ${
           notchedPath ? "" : "rounded-[22px] border border-border/80"
         } ${className}`}
       >
@@ -230,7 +230,7 @@ export function SpotlightCard({
           style={{ background: spotlightBg }}
         />
 
-        <div className="relative z-10 flex h-full flex-col justify-between">{children}</div>
+        <div className="relative z-10 flex h-full w-full min-w-0 flex-col justify-between">{children}</div>
       </div>
 
       {/* Combined SVG ClipPath Definition & Crisp Outline Path */}

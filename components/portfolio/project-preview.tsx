@@ -15,7 +15,7 @@ function FmsShowcaseVisual({ interactiveHover }: { interactiveHover: boolean }) 
   const waveGradId = useId();
   return (
     <div
-      className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-[#070b0a] p-4 ${
+      className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-[#070b0a] p-2.5 sm:p-4 ${
         interactiveHover ? "transition-transform duration-500 ease-out group-hover:scale-[1.04]" : ""
       }`}
     >
@@ -28,9 +28,9 @@ function FmsShowcaseVisual({ interactiveHover }: { interactiveHover: boolean }) 
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(16,185,129,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(16,185,129,0.08)_1px,transparent_1px)] bg-[size:28px_28px] opacity-40"
       />
 
-      <div className="relative flex w-full max-w-[340px] items-end justify-between gap-3">
+      <div className="relative flex w-full max-w-[340px] items-end justify-between gap-2 sm:gap-3">
         {/* Forecourt Manager Web Dashboard */}
-        <div className="flex-1 rounded-xl border border-emerald-500/30 bg-[#0c1210]/92 p-3 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.85)] backdrop-blur-md">
+        <div className="min-w-0 flex-1 rounded-xl border border-emerald-500/30 bg-[#0c1210]/92 p-2 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.85)] backdrop-blur-md sm:p-3">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-1.5 font-mono text-[9px] text-emerald-300">
               <Cpu className="h-3 w-3 text-emerald-400" />
@@ -80,7 +80,7 @@ function FmsShowcaseVisual({ interactiveHover }: { interactiveHover: boolean }) 
         </div>
 
         {/* Rugged Forecourt Android Dispenser Terminal */}
-        <div className="w-[92px] shrink-0 rounded-2xl border border-emerald-400/35 bg-[#0a0f0e]/95 p-2.5 shadow-[0_20px_42px_-12px_rgba(0,0,0,0.9)]">
+        <div className="w-[72px] shrink-0 rounded-2xl border border-emerald-400/35 bg-[#0a0f0e]/95 p-2 shadow-[0_20px_42px_-12px_rgba(0,0,0,0.9)] sm:w-[92px] sm:p-2.5">
           <div className="flex items-center justify-between text-[8px] font-mono text-zinc-400">
             <Smartphone className="h-2.5 w-2.5 text-emerald-400" />
             <span>POS</span>

@@ -10,7 +10,7 @@ interface IntroOverlayProps {
   onFinish: () => void;
 }
 
-const INTRO_DURATION_MS = 900;
+const INTRO_DURATION_MS = 820;
 
 export function IntroOverlay({ active, onFinish }: IntroOverlayProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -27,7 +27,7 @@ export function IntroOverlay({ active, onFinish }: IntroOverlayProps) {
     const hardClearTimer = window.setTimeout(() => {
       onFinishRef.current();
       setForceCleared(true);
-    }, 2200);
+    }, 1800);
 
     return () => window.clearTimeout(hardClearTimer);
   }, []);
@@ -87,14 +87,21 @@ export function IntroOverlay({ active, onFinish }: IntroOverlayProps) {
           initial={{ y: 0, opacity: 1 }}
           exit={
             prefersReducedMotion
-              ? { opacity: 0 }
+              ? { opacity: 0, transition: { duration: 0.15 } }
               : {
                   y: "-100%",
-                  transition: { duration: 0.45, ease: EDITORIAL_EASE },
+                  opacity: 0.94,
+                  transition: { duration: 0.56, ease: EDITORIAL_EASE },
                 }
           }
           className="intro-failsafe fixed inset-0 z-[100] flex h-dvh w-screen cursor-pointer flex-col items-center justify-center overflow-hidden bg-background px-6 select-none will-change-transform"
         >
+          {/* Luminous emerald scan beam along the bottom curtain edge during wipe */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_24px_rgba(16,185,129,0.85)]"
+          />
+
           {/* Centered emerald glow */}
           <div
             aria-hidden="true"

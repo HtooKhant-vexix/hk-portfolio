@@ -62,7 +62,25 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       rawVelocity.set(instance.velocity);
     });
 
+    // Ensure touch/mobile native momentum scroll (where Lenis syncTouch is off) still drives parallax smoothly
+    const syncNativeScroll = () => {
+      if (lenis.isScrolling) return;
+      const top = window.scrollY;
+      scrollY.set(top);
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      scrollProgress.set(Math.min(1, Math.max(0, top / maxScroll)));
+    };
+
+    syncNativeScroll();
+    window.addEventListener("scroll", syncNativeScroll, { passive: true });
+    window.addEventListener("resize", syncNativeScroll, { passive: true });
+
     return () => {
+      window.removeEventListener("scroll", syncNativeScroll);
+      window.removeEventListener("resize", syncNativeScroll);
       unsubscribe();
       lenis.destroy();
       lenisRef.current = null;

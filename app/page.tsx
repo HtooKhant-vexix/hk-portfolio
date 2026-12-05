@@ -81,6 +81,13 @@ function PortfolioContent() {
     setScrollPaused(commandOpen || Boolean(drawerProject) || archiveOpen);
   }, [commandOpen, drawerProject, archiveOpen, setScrollPaused]);
 
+  // Guaranteed Hero arrival reveal even if IntroOverlay rAF is throttled on background tabs
+  useEffect(() => {
+    if (!introActive) return;
+    const guard = window.setTimeout(() => setIntroActive(false), 1800);
+    return () => window.clearTimeout(guard);
+  }, [introActive]);
+
   // Global Cmd/Ctrl+K shortcut triggers lazy-loaded CommandMenu chunk on demand
   useEffect(() => {
     function handleCommandShortcut(e: KeyboardEvent) {
@@ -139,7 +146,7 @@ function PortfolioContent() {
       <IntroOverlay active={introActive} onFinish={handleFinishIntro} />
       <AmbientBackground />
       <ScrollProgress />
-      <Navbar onOpenCommandMenu={handleOpenCommandMenu} />
+      <Navbar ready={!introActive} onOpenCommandMenu={handleOpenCommandMenu} />
       <SectionRail />
 
       {commandMounted && (
@@ -174,12 +181,12 @@ function PortfolioContent() {
         className="relative z-10 mx-auto max-w-5xl space-y-20 overflow-x-clip px-4 py-12 sm:px-6 md:space-y-24 md:py-20"
       >
         {/* Hero with multi-plane Lenis scroll parallax */}
-        <section className="grid items-center gap-10 pt-2 lg:grid-cols-[1.15fr_0.85fr]">
+        <section className="grid grid-cols-1 items-center gap-10 pt-2 lg:grid-cols-[1.15fr_0.85fr]">
           <motion.div
             style={{ y: prefersReducedMotion ? 0 : heroParallaxY }}
-            className="space-y-6 will-change-transform"
+            className="min-w-0 space-y-6 will-change-transform"
           >
-            <FadeIn immediate ready delay={0.05}>
+            <FadeIn immediate ready={!introActive} delay={0.06} yOffset={16}>
               <div className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] text-accent-fg sm:rounded-full sm:px-3.5 sm:text-xs">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/75" />
@@ -189,7 +196,7 @@ function PortfolioContent() {
               </div>
             </FadeIn>
 
-            <FadeIn immediate ready delay={0.1}>
+            <FadeIn immediate ready={!introActive} delay={0.12} yOffset={22}>
               <h1 className="font-display text-4xl font-bold leading-[1.04] tracking-[-0.035em] text-ink sm:text-5xl md:text-6xl">
                 {PROFILE.name}
                 <span className="text-accent">.</span>
@@ -199,13 +206,13 @@ function PortfolioContent() {
               </p>
             </FadeIn>
 
-            <FadeIn immediate ready delay={0.15}>
+            <FadeIn immediate ready={!introActive} delay={0.18} yOffset={20}>
               <p className="max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
                 {PROFILE.summary}
               </p>
             </FadeIn>
 
-            <FadeIn immediate ready delay={0.2} className="flex flex-wrap items-center gap-3 pt-2">
+            <FadeIn immediate ready={!introActive} delay={0.24} yOffset={18} className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="#projects"
                 onClick={(e) => {
@@ -232,22 +239,24 @@ function PortfolioContent() {
               </span>
             </FadeIn>
 
-            <motion.div
-              style={{ opacity: prefersReducedMotion ? 1 : heroScrollCueOpacity }}
-              className="pt-2"
-            >
-              <button
-                type="button"
-                onClick={() => scrollTo("#skills")}
-                className="group inline-flex items-center gap-2 font-mono text-xs text-ink-subtle transition-colors hover:text-accent-fg"
+            <FadeIn immediate ready={!introActive} delay={0.32} yOffset={12}>
+              <motion.div
+                style={{ opacity: prefersReducedMotion ? 1 : heroScrollCueOpacity }}
+                className="pt-2"
               >
-                <ArrowDown className="h-3.5 w-3.5 text-accent transition-transform duration-200 group-hover:translate-y-0.5" />
-                <span>Scroll to explore stack &amp; parallax</span>
-              </button>
-            </motion.div>
+                <button
+                  type="button"
+                  onClick={() => scrollTo("#skills")}
+                  className="group inline-flex items-center gap-2 font-mono text-xs text-ink-subtle transition-colors hover:text-accent-fg"
+                >
+                  <ArrowDown className="h-3.5 w-3.5 text-accent transition-transform duration-200 group-hover:translate-y-0.5" />
+                  <span>Scroll to explore stack &amp; parallax</span>
+                </button>
+              </motion.div>
+            </FadeIn>
           </motion.div>
 
-          <HeroParallax ready />
+          <HeroParallax ready={!introActive} />
         </section>
 
         {/* Scroll-Scrubbed Horizontal Parallax Typography Strip */}
@@ -350,12 +359,12 @@ function PortfolioContent() {
             </h2>
           </FadeIn>
 
-          <div className="grid gap-x-4 gap-y-7 pt-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-4 gap-y-7 pt-3 md:grid-cols-2">
             {EDUCATION.map((item, idx) => (
               <FadeIn
                 key={`${item.institution}-${item.program}`}
                 delay={idx * 0.05}
-                className="h-full"
+                className="h-full min-w-0"
               >
                 <SpotlightCard
                   orbIcon={
@@ -395,7 +404,7 @@ function PortfolioContent() {
             <h3 className="font-mono text-xs uppercase tracking-wider text-ink-subtle">
               Licenses &amp; Certifications
             </h3>
-            <div className="mt-3 grid gap-x-4 gap-y-7 pt-3 sm:grid-cols-2">
+            <div className="mt-3 grid grid-cols-1 gap-x-4 gap-y-7 pt-3 sm:grid-cols-2">
               {CERTIFICATIONS.map((cert) => {
                 const cardBody = (
                   <SpotlightCard
@@ -432,12 +441,12 @@ function PortfolioContent() {
                     href={cert.credentialUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="block h-full min-w-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     {cardBody}
                   </a>
                 ) : (
-                  <div key={cert.title} className="h-full">
+                  <div key={cert.title} className="h-full min-w-0">
                     {cardBody}
                   </div>
                 );
