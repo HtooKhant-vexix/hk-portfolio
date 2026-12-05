@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "*.local"],
   images: {
-    qualities: [75, 95],
+    qualities: [75, 90, 95],
   },
   turbopack: {
     root: path.resolve(__dirname),

@@ -56,6 +56,7 @@ export const PROJECTS: Project[] = [
       "Cross-platform React Native & Expo application controlling hardware devices via MQTT and Modbus serial protocols.",
     category: "Mobile & IoT",
     featured: true,
+    image: "/images/projects/smart-home-iot.jpg",
     metrics: [
       "MQTT + Modbus Serial",
       "Real-Time Device Telemetry",
@@ -84,6 +85,7 @@ export const PROJECTS: Project[] = [
     tagline:
       "Location-aware cross-platform travel companion built with React Native, Expo, and TypeScript.",
     category: "Mobile & IoT",
+    image: "/images/projects/guidemigo-mobile.jpg",
     metrics: [
       "Location-Based Services",
       "Real-Time Search",
@@ -137,6 +139,7 @@ export const PROJECTS: Project[] = [
       "Algorithmic stack sorting and POSIX-compliant standard library implementations in strict C.",
     category: "Systems & C",
     featured: true,
+    image: "/images/projects/42-core-systems.jpg",
     metrics: [
       "Zero Memory Leaks (Valgrind)",
       "42 Norm Compliant",
@@ -159,6 +162,7 @@ export const PROJECTS: Project[] = [
     tagline:
       "Event-driven crypto market telemetry and webhook execution workflow.",
     category: "Web3 & Automation",
+    image: "/images/projects/arbitrage-signal-engine.jpg",
     metrics: [
       "Multi-Exchange CCXT Feeds",
       "Automated Alert Routing",

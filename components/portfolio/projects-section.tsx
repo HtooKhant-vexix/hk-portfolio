@@ -13,6 +13,7 @@ import { type CSSProperties, useMemo, useRef, useState } from "react";
 import { EDITORIAL_EASE, FadeIn } from "@/components/motion/fade-in";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { ProjectDrawer } from "@/components/portfolio/project-drawer";
+import { ProjectPreview } from "@/components/portfolio/project-preview";
 import { PROJECTS } from "@/data/portfolio";
 import type { Project, ProjectCategory } from "@/types/portfolio";
 
@@ -160,36 +161,74 @@ export function ProjectsSection({
                   onClick={() => handleSelectProject(project)}
                   onHoverChange={(hovered) => setHoveredIndex(hovered ? idx : null)}
                   cursorLabel="View case study"
-                  className="cursor-pointer"
+                  className="flex cursor-pointer flex-col !p-0"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 font-mono text-xs">
-                        <span className="text-ink-subtle">{counter}</span>
-                        <span className="text-border">·</span>
-                        <span className="text-accent-fg">{project.category}</span>
-                      </div>
-                      <span className="inline-flex items-center gap-1 text-xs text-ink-muted transition-colors group-hover:text-ink">
-                        Case Study
-                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  {/* Visual Preview Frame */}
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border/80 bg-[#09090b]">
+                    <ProjectPreview
+                      project={project}
+                      interactiveHover
+                      sizes="(max-width: 768px) 100vw, 480px"
+                    />
+
+                    {/* Bottom gradient legibility scrim */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/90 via-[#09090b]/15 to-transparent"
+                    />
+
+                    {/* Top badges: index + category left, inspect arrow right */}
+                    <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#09090b]/75 px-2.5 py-1 font-mono text-[10px] text-zinc-200 backdrop-blur-md">
+                        <span className="text-zinc-400">{counter}</span>
+                        <span className="text-zinc-600">·</span>
+                        <span className="text-emerald-300">{project.category}</span>
+                      </span>
+
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-[#09090b]/75 text-zinc-200 backdrop-blur-md transition-all duration-200 group-hover:border-emerald-400/60 group-hover:bg-emerald-500 group-hover:text-zinc-950">
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-lg font-semibold text-ink">
-                      <span className="editorial-underline inline pb-0.5">{project.title}</span>
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">{project.tagline}</p>
+                    {/* Primary metric highlight anchored inside preview */}
+                    {project.metrics[0] && (
+                      <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 z-10 flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-[#09090b]/80 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300 backdrop-blur-md">
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                          {project.metrics[0]}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="mt-6 flex flex-wrap gap-1.5">
-                    {project.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded border border-border bg-background/80 px-2 py-0.5 font-mono text-[11px] text-ink-muted transition-colors group-hover:border-zinc-300 dark:group-hover:border-zinc-700"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                  {/* Card Details Body */}
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-ink">
+                        <span className="editorial-underline inline pb-0.5">{project.title}</span>
+                      </h3>
+                      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-muted">
+                        {project.tagline}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3.5">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.stack.slice(0, 4).map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-md border border-border bg-background/85 px-2 py-0.5 font-mono text-[11px] text-ink-muted transition-colors group-hover:border-emerald-500/30 dark:group-hover:border-emerald-500/30"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {project.stack.length > 4 && (
+                          <span className="rounded-md border border-border bg-background/60 px-2 py-0.5 font-mono text-[11px] text-ink-subtle">
+                            +{project.stack.length - 4}
+                          </span>
+                        )}
+                      </div>
+                    </div>
                   </div>
                 </SpotlightCard>
               </motion.div>

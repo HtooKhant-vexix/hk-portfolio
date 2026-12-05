@@ -4,24 +4,24 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #fafaf9;
-  --surface: #ffffff;
-  --surface-hover: #f4f4f5;
-  --border: #e4e4e7;
+  --bg: #ebf1ee;
+  --surface: #f7fbf9;
+  --surface-hover: #dfeae4;
+  --border: #cbd9d2;
   --accent: #059669;
   --accent-fg: #047857;
   --ink: #09090b;
-  --ink-muted: #52525b;
-  --ink-subtle: #71717a;
+  --ink-muted: #4b5552;
+  --ink-subtle: #68736f;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
 
 :root.dark {
   --bg: #09090b;
-  --surface: #121215;
-  --surface-hover: #18181c;
-  --border: #27272a;
+  --surface: #0f1413;
+  --surface-hover: #151d1b;
+  --border: #232d2a;
   --accent: #10b981;
   --accent-fg: #6ee7b7;
   --ink: #fafafa;

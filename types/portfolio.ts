@@ -11,6 +11,7 @@ export interface Project {
   tagline: string;
   category: Exclude<ProjectCategory, "All">;
   featured?: boolean;
+  image?: string;
   metrics: string[];
   stack: string[];
   repoUrl?: string;

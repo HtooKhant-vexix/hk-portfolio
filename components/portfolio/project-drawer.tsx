@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Layers, ShieldAlert, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { GitHubIcon } from "@/components/portfolio/social-icons";
+import { ProjectPreview } from "@/components/portfolio/project-preview";
 import type { Project } from "@/types/portfolio";
 
 interface ProjectDrawerProps {
@@ -136,6 +137,13 @@ export function ProjectDrawer({
               </div>
 
               <div className="mt-6 space-y-8">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border bg-[#09090b] shadow-lg">
+                  <ProjectPreview
+                    project={project}
+                    sizes="(max-width: 768px) 100vw, 620px"
+                  />
+                </div>
+
                 {project.metrics.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {project.metrics.map((metric) => (

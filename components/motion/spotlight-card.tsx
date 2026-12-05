@@ -81,7 +81,7 @@ export function SpotlightCard({
       whileHover={prefersReducedMotion ? undefined : { y: -4 }}
       whileTap={onClick && !prefersReducedMotion ? { scale: 0.99 } : undefined}
       transition={{ duration: prefersReducedMotion ? 0.01 : 0.45, ease: EDITORIAL_EASE }}
-      className={`group relative h-full overflow-hidden rounded-xl border border-border bg-surface/95 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.08)] transition-[border-color,box-shadow] duration-200 hover:border-zinc-300 hover:shadow-[0_16px_42px_-14px_rgba(0,0,0,0.14)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05),0_16px_40px_-16px_rgba(0,0,0,0.5)] dark:hover:border-zinc-700 dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_20px_48px_-14px_rgba(0,0,0,0.72)] ${className}`}
+      className={`group relative h-full overflow-hidden rounded-2xl border border-border/90 bg-gradient-to-b from-surface/95 to-surface/80 p-6 backdrop-blur-sm shadow-[0_2px_6px_rgba(0,0,0,0.04),0_14px_34px_-12px_rgba(6,44,34,0.1)] transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/40 hover:shadow-[0_18px_46px_-14px_rgba(6,78,59,0.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_18px_42px_-16px_rgba(0,0,0,0.6)] dark:hover:border-emerald-500/40 dark:hover:shadow-[inset_0_1px_0_0_rgba(16,185,129,0.18),0_22px_52px_-14px_rgba(0,0,0,0.82)] ${className}`}
     >
       <motion.div
         className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"

@@ -88,7 +88,7 @@ export function AmbientBackground() {
           transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
           style={{
             background:
-              "radial-gradient(ellipse 60% 55% at 50% 50%, rgba(16, 185, 129, 0.22), rgba(20, 184, 166, 0.08) 45%, transparent 72%)",
+              "radial-gradient(ellipse 64% 58% at 50% 50%, rgba(16, 185, 129, 0.25), rgba(20, 184, 166, 0.1) 46%, transparent 74%)",
           }}
           className="h-full w-full will-change-transform"
         />
@@ -119,18 +119,26 @@ export function AmbientBackground() {
       <div
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.14), transparent 68%)",
+            "radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.18), rgba(6, 95, 70, 0.08) 45%, transparent 72%)",
         }}
-        className="absolute -bottom-48 -left-40 h-[34rem] w-[38rem]"
+        className="absolute -bottom-48 -left-32 h-[38rem] w-[42rem]"
+      />
+
+      <div
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 55% at 50% 50%, rgba(16, 185, 129, 0.14), transparent 72%)",
+        }}
+        className="absolute bottom-[-18rem] left-1/2 h-[34rem] w-[58rem] -translate-x-1/2"
       />
 
       {/* Base architectural SVG grid + pulsing emerald bento cells with Lenis parallax */}
       <motion.div
         style={{ y: prefersReducedMotion ? 0 : gridParallaxY }}
-        className="absolute -inset-y-64 inset-x-0 will-change-transform [mask-image:radial-gradient(ellipse_92%_80%_at_50%_25%,black_35%,transparent_100%)]"
+        className="absolute -inset-y-64 inset-x-0 will-change-transform [mask-image:radial-gradient(ellipse_96%_94%_at_50%_50%,black_58%,transparent_100%)]"
       >
         <svg
-          className="h-full w-full text-zinc-900/[0.075] dark:text-white/[0.075]"
+          className="h-full w-full text-emerald-950/[0.085] dark:text-emerald-300/[0.07]"
           aria-hidden="true"
         >
           <defs>
