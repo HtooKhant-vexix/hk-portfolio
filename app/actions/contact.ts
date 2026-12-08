@@ -2,6 +2,7 @@
 
 import { Resend } from "resend";
 import { PROFILE } from "@/data/portfolio";
+import { getSiteUrl } from "@/lib/site-url";
 
 export interface ContactFormValues {
   name: string;
@@ -84,26 +85,65 @@ export async function sendContactMessage(
   }
 
   const subjectName = name.replace(/[\r\n]+/g, " ");
+  const siteUrl = getSiteUrl();
+  const siteHost = new URL(siteUrl).hostname;
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
   const safeMessage = escapeHtml(message).replaceAll("\n", "<br />");
+  const safeSiteHost = escapeHtml(siteHost);
 
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
-      from: `Portfolio Contact <${fromEmail}>`,
+      from: `${PROFILE.name} (${siteHost}) <${fromEmail}>`,
       to: [toEmail],
-      replyTo: email,
-      subject: `[Portfolio Inquiry] ${subjectName}`,
-      text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
-      html: `
-        <div style="font-family: ui-sans-serif, system-ui, sans-serif; line-height: 1.6; color: #18181b;">
-          <h2 style="margin-bottom: 12px;">New Portfolio Message</h2>
-          <p><strong>From:</strong> ${safeName} (${safeEmail})</p>
-          <hr style="border: none; border-top: 1px solid #e4e4e7; margin: 16px 0;" />
-          <p>${safeMessage}</p>
-        </div>
-      `,
+      replyTo: email.replace(/[\r\n]+/g, ""),
+      subject: `Message from ${subjectName} via ${siteHost}`,
+      headers: {
+        "X-Entity-Ref-ID": crypto.randomUUID(),
+      },
+      text: [
+        `New message received from ${siteHost}`,
+        "",
+        `From: ${name} <${email}>`,
+        "",
+        "Message:",
+        message,
+        "",
+        `---`,
+        `Reply directly to this email to respond to ${name} (${email}).`,
+      ].join("\n"),
+      html: `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Message from ${safeName}</title>
+  </head>
+  <body style="margin:0;padding:24px;background-color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#18181b;">
+    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;margin:0 auto;background-color:#ffffff;border:1px solid #e4e4e7;border-radius:12px;">
+      <tr>
+        <td style="padding:24px 28px;">
+          <p style="margin:0 0 6px;font-size:12px;color:#047857;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">
+            ${safeSiteHost} · Contact Form
+          </p>
+          <h1 style="margin:0 0 18px;font-size:20px;line-height:1.3;color:#09090b;">
+            Message from ${safeName}
+          </h1>
+          <p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#3f3f46;">
+            <strong>Sender:</strong> ${safeName} &lt;${safeEmail}&gt;
+          </p>
+          <div style="padding:16px;background-color:#fafafa;border:1px solid #e4e4e7;border-radius:8px;font-size:15px;line-height:1.65;color:#18181b;">
+            ${safeMessage}
+          </div>
+          <p style="margin:20px 0 0;font-size:12px;line-height:1.5;color:#71717a;">
+            Reply directly to respond to ${safeName} (${safeEmail}).
+          </p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`,
     });
 
     if (error) {
