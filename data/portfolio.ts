@@ -26,6 +26,7 @@ export const PROJECTS: Project[] = [
     tagline:
       "Multi-branch MERN/PostgreSQL forecourt platform with React Native Android dispenser and tank-gauge apps.",
     category: "Full-Stack",
+    date: "Nov 2023 — Feb 2025",
     featured: true,
     metrics: [
       "20+ Production Stations",
@@ -41,6 +42,9 @@ export const PROJECTS: Project[] = [
       "PostgreSQL",
       "AWS EC2",
     ],
+    access: "internal",
+    confidentialNote:
+      "Built for Digital Engineering Tech Ltd. — internal proprietary repository and private forecourt station deployment; public source code and live demo are unavailable.",
     overview:
       "End-to-end fuel retail operations platform maintained and expanded at Digital Engineering Tech across 20+ active stations—including a 10-station centralized network for Kyawsan. Combines a Figma-designed web manager dashboard, React Native Android forecourt apps, and cloud hosting on AWS EC2.",
     architecture: [
@@ -57,6 +61,7 @@ export const PROJECTS: Project[] = [
     tagline:
       "Cross-platform React Native & Expo application controlling hardware devices via MQTT and Modbus serial protocols.",
     category: "Mobile & IoT",
+    date: "Feb 2025 — Feb 2026",
     featured: true,
     image: "/images/projects/smart-home-iot.jpg",
     metrics: [
@@ -72,6 +77,9 @@ export const PROJECTS: Project[] = [
       "MQTT",
       "Modbus / Serial",
     ],
+    access: "internal",
+    confidentialNote:
+      "Built at Innovatic IoT House Co., Ltd. — internal proprietary source code paired with private edge hardware; public repository and live web demo are unavailable.",
     overview:
       "Cross-platform smart home control application built at Innovatic IoT House, enabling users to monitor sensor states and dispatch real-time commands to edge microcontrollers and industrial relays.",
     architecture: [
@@ -87,6 +95,7 @@ export const PROJECTS: Project[] = [
     tagline:
       "Location-aware cross-platform travel companion built with React Native, Expo, and TypeScript.",
     category: "Mobile & IoT",
+    date: "Feb 2025 — Feb 2026",
     image: "/images/projects/guidemigo-mobile.jpg",
     metrics: [
       "Location-Based Services",
@@ -94,6 +103,9 @@ export const PROJECTS: Project[] = [
       "React Native + Expo",
     ],
     stack: ["React Native", "Expo", "TypeScript", "Zustand", "REST APIs"],
+    access: "internal",
+    confidentialNote:
+      "Built at Innovatic IoT House Co., Ltd. — internal commercial repository and private backend API; public source code and live demo are unavailable.",
     overview:
       "Scalable cross-platform mobile travel guide built at Innovatic IoT House with real-time destination search, geolocation discovery, and secure user authentication.",
     architecture: [
@@ -107,11 +119,25 @@ export const PROJECTS: Project[] = [
 
 export const ARCHIVE_PROJECTS: ArchiveProject[] = [
   {
+    id: "trust-net-solutions",
+    title: "Trust Net Solutions Co., Ltd.",
+    category: "Web UI",
+    date: "2026",
+    badges: ["Front-end", "Corporate"],
+    context: "Enterprise Website",
+    summary:
+      "Corporate IT system integration, network infrastructure, and cybersecurity platform showcasing 8 enterprise solutions, lifecycle support stages, and company profile.",
+    image: "/images/projects/archive/trust-net-solutions.png",
+    liveUrl: "https://trust-net-solutions-nine.vercel.app/",
+    tags: ["Enterprise IT", "Hybrid Cloud & Security", "Managed Services", "Responsive UI"],
+  },
+  {
     id: "pos-system",
     title: "POS System",
     category: "App & API",
+    date: "2023",
     badges: ["Front-end", "API"],
-    context: "MMSIT Team Project · 2023",
+    context: "MMSIT Team Project",
     summary:
       "A POS website that streamlines sales operations by managing inventory, creating receipts, and analyzing sales data.",
     image: "/images/projects/archive/pos-system.png",
@@ -123,8 +149,9 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     id: "nft-marketplace",
     title: "NFT Marketplace",
     category: "Web UI",
+    date: "2023",
     badges: ["Front-end"],
-    context: "Team Collaboration · 2023",
+    context: "Team Collaboration",
     summary:
       "Buy and sell digital art NFT collections with collection showcases, wallet-connect onboarding, and dApp creation flows.",
     image: "/images/projects/archive/nft-marketplace.png",
@@ -133,11 +160,25 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     tags: ["Digital Art Storefront", "Collection Explorer", "Responsive UI"],
   },
   {
+    id: "portfolio-v1",
+    title: "Developer Portfolio (2023 Edition)",
+    category: "Web UI",
+    date: "2023",
+    badges: ["Front-end"],
+    context: "Personal Archive",
+    summary:
+      "My first React frontend developer portfolio featuring an interactive project showcase carousel, skills matrix, timeline, and direct contact workflow.",
+    image: "/images/projects/archive/portfolio-v1.png",
+    liveUrl: "https://portfolio-brige-two-20.vercel.app/",
+    tags: ["React.js", "Redux", "Tailwind CSS", "Framer Motion"],
+  },
+  {
     id: "nft-market-dashboard",
     title: "NFT-Market Dashboard",
     category: "Dashboards",
+    date: "2023",
     badges: ["Front-end"],
-    context: "Team Collaboration · 2023",
+    context: "Team Collaboration",
     summary:
       "Admin dashboard built for customizing, monitoring, and managing marketplace assets, visitors, and trending actions.",
     image: "/images/projects/archive/nft-dashboard.png",
@@ -149,8 +190,9 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     id: "dashly-dashboard",
     title: "Dashly Dashboard",
     category: "Dashboards",
+    date: "2023",
     badges: ["Front-end"],
-    context: "Team Collaboration · 2023",
+    context: "Team Collaboration",
     summary:
       "Intuitive e-commerce admin dashboard to manage products, track orders, and surface customer insights for data-driven decisions.",
     image: "/images/projects/archive/dashly-dashboard.png",
@@ -162,8 +204,9 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     id: "api-mini-pj",
     title: "Api Mini Pj",
     category: "App & API",
+    date: "2023",
     badges: ["Front-end", "API"],
-    context: "Personal Build · 2023",
+    context: "Personal Build",
     summary:
       "CRUD practice web application featuring live REST API integration, catalog filtering, and predictable state management with Redux Toolkit.",
     image: "/images/projects/archive/api-mini-pj.png",
@@ -175,8 +218,9 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     id: "foodie",
     title: "Foodie",
     category: "Web UI",
+    date: "2023",
     badges: ["Front-end"],
-    context: "Personal Build · 2023",
+    context: "Personal Build",
     summary:
       "Responsive restaurant and culinary showcase website crafted with HTML, CSS, JavaScript, Bootstrap, and Wow.js scroll animations.",
     image: "/images/projects/archive/foodie.png",
@@ -188,8 +232,9 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     id: "bookmark",
     title: "Bookmark",
     category: "Web UI",
+    date: "2023",
     badges: ["Front-end"],
-    context: "Personal Build · 2023",
+    context: "Personal Build",
     summary:
       "A clean and simple interface to organize favourite websites and launch bookmarked links quickly from an intuitive browser layout.",
     image: "/images/projects/archive/bookmark.png",
@@ -201,8 +246,9 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     id: "contact-clone",
     title: "Contact Clone",
     category: "App & API",
+    date: "2023",
     badges: ["Front-end", "API"],
-    context: "Team Collaboration · 2023",
+    context: "Team Collaboration",
     summary:
       "Google Contacts web clone — an online address book interface supporting contact CRUD workflows, search, and backend API synchronization.",
     image: "/images/projects/archive/contact-clone.png",

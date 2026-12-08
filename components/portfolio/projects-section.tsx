@@ -8,7 +8,7 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { ArrowUpRight, FolderGit2, Layers } from "lucide-react";
+import { ArrowUpRight, FolderGit2, Layers, Lock } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { type CSSProperties, useMemo, useRef, useState } from "react";
@@ -208,12 +208,15 @@ export function ProjectsSection({
                   className="flex cursor-pointer flex-col !p-0"
                 >
                   {/* Card Top Strip (cleanly clear of top-right notch orb) */}
-                  <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2 pr-24 sm:px-5 sm:pt-4 sm:pb-2.5">
+                  <div className="flex flex-wrap items-center gap-2 px-4 pt-3.5 pb-2 pr-24 sm:px-5 sm:pt-4 sm:pb-2.5">
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-ink">
                       <span className="text-ink-subtle">{counter}</span>
                       <span className="text-border">·</span>
                       <span className="text-accent-fg">{project.category}</span>
                     </span>
+                    {project.date && (
+                      <span className="font-mono text-[10px] text-ink-subtle">{project.date}</span>
+                    )}
                   </div>
 
                   {/* Inset 16:9 Visual Preview Frame */}
@@ -270,6 +273,16 @@ export function ProjectsSection({
                           </span>
                         )}
                       </div>
+
+                      {project.access === "internal" && (
+                        <span
+                          title="Internal company repository & private production deployment"
+                          className="inline-flex items-center gap-1 font-mono text-[10px] text-ink-subtle"
+                        >
+                          <Lock className="h-3 w-3 text-accent/80" />
+                          <span>Internal Source</span>
+                        </span>
+                      )}
                     </div>
                   </div>
                 </SpotlightCard>
@@ -299,7 +312,7 @@ export function ProjectsSection({
               className="flex flex-col !p-0"
             >
               {/* Card Top Strip matching flagship cards */}
-              <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2 pr-24 sm:px-5 sm:pt-4 sm:pb-2.5">
+              <div className="flex flex-wrap items-center gap-2 px-4 pt-3.5 pb-2 pr-24 sm:px-5 sm:pt-4 sm:pb-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-ink">
                   <span className="text-ink-subtle">Archive</span>
                   <span className="text-border">·</span>
@@ -307,6 +320,7 @@ export function ProjectsSection({
                     {String(ARCHIVE_PROJECTS.length).padStart(2, "0")} Builds
                   </span>
                 </span>
+                <span className="font-mono text-[10px] text-ink-subtle">2023 — 2026</span>
               </div>
 
               {/* Matching 16:9 Collage Frame Preview -> Opens Archive Drawer */}
@@ -364,8 +378,8 @@ export function ProjectsSection({
                     </h3>
                   </button>
                   <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-muted sm:mt-2">
-                    POS systems, NFT &amp; analytics dashboards, CRUD API apps, and responsive web
-                    builds in an interactive archive drawer.
+                    Corporate IT platforms, POS systems, NFT &amp; analytics dashboards, and
+                    earlier web builds in an interactive archive drawer.
                   </p>
                 </div>
 

@@ -10,12 +10,15 @@ export interface Project {
   title: string;
   tagline: string;
   category: Exclude<ProjectCategory, "All">;
+  date?: string;
   featured?: boolean;
   image?: string;
   metrics: string[];
   stack: string[];
   repoUrl?: string;
   liveUrl?: string;
+  access?: "internal" | "public";
+  confidentialNote?: string;
   overview: string;
   architecture: string[];
   challenges: string;
@@ -27,12 +30,13 @@ export interface ArchiveProject {
   id: string;
   title: string;
   category: Exclude<ArchiveCategory, "All">;
+  date?: string;
   badges: string[];
   context: string;
   summary: string;
   image: string;
   liveUrl: string;
-  repoUrl: string;
+  repoUrl?: string;
   tags?: string[];
 }
 

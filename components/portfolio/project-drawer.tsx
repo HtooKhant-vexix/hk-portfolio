@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Layers, ShieldAlert, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Layers, Lock, ShieldAlert, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { GitHubIcon } from "@/components/portfolio/social-icons";
 import { ProjectPreview } from "@/components/portfolio/project-preview";
@@ -115,6 +115,9 @@ export function ProjectDrawer({
                 <div>
                   <p className="font-mono text-xs uppercase tracking-wider text-accent-fg">
                     {project.category}
+                    {project.date && (
+                      <span className="text-ink-subtle"> · {project.date}</span>
+                    )}
                   </p>
                   <h2
                     id="project-drawer-title"
@@ -209,7 +212,7 @@ export function ProjectDrawer({
                   </div>
                 </section>
 
-                {(project.repoUrl || project.liveUrl) && (
+                {project.repoUrl || project.liveUrl ? (
                   <div className="flex flex-wrap gap-3 border-t border-border pt-6">
                     {project.liveUrl && (
                       <a
@@ -233,6 +236,19 @@ export function ProjectDrawer({
                         <span>Source Repository</span>
                       </a>
                     )}
+                  </div>
+                ) : (
+                  <div className="border-t border-border pt-6">
+                    <div className="rounded-xl border border-border bg-background/80 p-4">
+                      <div className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-fg">
+                        <Lock className="h-3.5 w-3.5" />
+                        <span>Internal Source · No Public Live Demo</span>
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                        {project.confidentialNote ??
+                          "Proprietary company/client codebase — public GitHub repository and live demo are unavailable."}
+                      </p>
+                    </div>
                   </div>
                 )}
               </div>

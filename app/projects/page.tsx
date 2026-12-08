@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowUpRight, Layers } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Layers, Lock } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -88,12 +88,15 @@ export default function ProjectsArchivePage() {
                   sideNotches={false}
                   className="flex cursor-pointer flex-col !p-0"
                 >
-                  <div className="px-4 pt-3.5 pb-2 pr-24">
+                  <div className="flex flex-wrap items-center gap-2 px-4 pt-3.5 pb-2 pr-24">
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-ink">
                       <span className="text-ink-subtle">0{idx + 1}</span>
                       <span className="text-border">·</span>
                       <span className="text-accent-fg">{project.category}</span>
                     </span>
+                    {project.date && (
+                      <span className="font-mono text-[10px] text-ink-subtle">{project.date}</span>
+                    )}
                   </div>
 
                   <div className="relative mx-3 aspect-[16/9] overflow-hidden rounded-xl border border-white/10 bg-[#09090b]">
@@ -113,15 +116,23 @@ export default function ProjectsArchivePage() {
                         {project.tagline}
                       </p>
                     </div>
-                    <div className="mt-4 flex flex-wrap gap-1.5 border-t border-border/60 pt-3">
-                      {project.stack.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-md border border-border/80 bg-background/70 px-2 py-0.5 font-mono text-[10px] text-ink-muted"
-                        >
-                          {tech}
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.stack.slice(0, 3).map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-md border border-border/80 bg-background/70 px-2 py-0.5 font-mono text-[10px] text-ink-muted"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      {project.access === "internal" && (
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-ink-subtle">
+                          <Lock className="h-3 w-3 text-accent/80" />
+                          <span>Internal</span>
                         </span>
-                      ))}
+                      )}
                     </div>
                   </div>
                 </SpotlightCard>
@@ -160,7 +171,8 @@ export default function ProjectsArchivePage() {
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-wide text-accent-fg">
-                        {item.badges.join(" / ")} · {item.context}
+                        {item.badges.join(" / ")} · {item.date ? `${item.date} · ` : ""}
+                        {item.context}
                       </p>
                       <h3 className="mt-1.5 font-display text-base font-semibold text-ink">
                         {item.title}
@@ -178,15 +190,17 @@ export default function ProjectsArchivePage() {
                         <span>Live Demo</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
-                      <a
-                        href={item.repoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-emerald-500/40 hover:text-accent-fg"
-                      >
-                        <GitHubIcon className="h-3.5 w-3.5" />
-                        <span>Git Repo</span>
-                      </a>
+                      {item.repoUrl && (
+                        <a
+                          href={item.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-emerald-500/40 hover:text-accent-fg"
+                        >
+                          <GitHubIcon className="h-3.5 w-3.5" />
+                          <span>Git Repo</span>
+                        </a>
+                      )}
                     </div>
                   </div>
                 </SpotlightCard>

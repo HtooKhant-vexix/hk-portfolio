@@ -306,7 +306,8 @@ export function ArchiveProjectsDrawer({
                           </span>
                         ))}
                         <span className="font-mono text-[11px] text-ink-subtle">
-                          · {focusedProject.context}
+                          · {focusedProject.date ? `${focusedProject.date} · ` : ""}
+                          {focusedProject.context}
                         </span>
                       </div>
 
@@ -345,15 +346,17 @@ export function ArchiveProjectsDrawer({
                         <span>Open Live Demo</span>
                         <ArrowUpRight className="h-4 w-4" />
                       </a>
-                      <a
-                        href={focusedProject.repoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:border-emerald-500/40 hover:text-accent-fg active:scale-[0.97]"
-                      >
-                        <GitHubIcon className="h-4 w-4" />
-                        <span>View Git Repository</span>
-                      </a>
+                      {focusedProject.repoUrl && (
+                        <a
+                          href={focusedProject.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:border-emerald-500/40 hover:text-accent-fg active:scale-[0.97]"
+                        >
+                          <GitHubIcon className="h-4 w-4" />
+                          <span>View Git Repository</span>
+                        </a>
+                      )}
                     </div>
 
                     {/* Prev / Next Navigation */}
@@ -430,6 +433,10 @@ export function ArchiveProjectsDrawer({
                           {/* Card Info + Instant Action Links */}
                           <div className="flex flex-1 flex-col justify-between p-4">
                             <div>
+                              <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-accent-fg">
+                                {project.date ? `${project.date} · ` : ""}
+                                {project.context}
+                              </p>
                               <button
                                 type="button"
                                 onClick={() => openDetail(project)}
@@ -455,16 +462,18 @@ export function ArchiveProjectsDrawer({
                                   <span>Live Demo</span>
                                   <ArrowUpRight className="h-3 w-3" />
                                 </a>
-                                <a
-                                  href={project.repoUrl}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  aria-label={`${project.title} GitHub repository`}
-                                  className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-muted transition-colors hover:border-emerald-500/40 hover:text-ink"
-                                >
-                                  <GitHubIcon className="h-3 w-3" />
-                                  <span>Repo</span>
-                                </a>
+                                {project.repoUrl && (
+                                  <a
+                                    href={project.repoUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    aria-label={`${project.title} GitHub repository`}
+                                    className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-muted transition-colors hover:border-emerald-500/40 hover:text-ink"
+                                  >
+                                    <GitHubIcon className="h-3 w-3" />
+                                    <span>Repo</span>
+                                  </a>
+                                )}
                               </div>
 
                               <button

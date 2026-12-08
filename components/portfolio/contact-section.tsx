@@ -54,7 +54,7 @@ export function ContactSection() {
           className="dither-backdrop pointer-events-none absolute inset-0 opacity-55 [mask-image:radial-gradient(ellipse_at_top_left,black_15%,transparent_75%)]"
         />
 
-        <div className="relative z-10 grid gap-8 md:grid-cols-5">
+        <div className="relative z-10 grid grid-cols-1 gap-8 md:grid-cols-5">
           {/* Left Column: Direct Links & Resume */}
           <div className="flex min-w-0 flex-col justify-between space-y-6 md:col-span-2">
             <div className="min-w-0">

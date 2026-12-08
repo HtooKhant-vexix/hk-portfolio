@@ -79,7 +79,14 @@ export default function ResumePage() {
             {PROJECTS.slice(0, 3).map((project) => (
               <div key={project.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-zinc-950">{project.title}</h3>
+                  <h3 className="text-sm font-semibold text-zinc-950">
+                    {project.title}
+                    {project.date && (
+                      <span className="ml-2 font-mono text-[11px] font-normal text-zinc-500">
+                        ({project.date})
+                      </span>
+                    )}
+                  </h3>
                   <span className="font-mono text-[11px] text-zinc-500">
                     {project.stack.join(" · ")}
                   </span>

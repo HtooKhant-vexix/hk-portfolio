@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Code2, FileText, FolderGit2, GraduationCap, Mail, Terminal, User } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { PROFILE, PROJECTS } from "@/data/portfolio";
+import { ARCHIVE_PROJECTS, PROFILE, PROJECTS } from "@/data/portfolio";
 import type { Project } from "@/types/portfolio";
 
 interface CommandMenuProps {
@@ -123,7 +123,7 @@ export function CommandMenu({
                     className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-ink aria-selected:bg-surface-hover dark:aria-selected:bg-zinc-800"
                   >
                     <FolderGit2 className="h-4 w-4 text-accent" />
-                    <span>Project Archive (8 Past Builds)</span>
+                    <span>Project Archive ({ARCHIVE_PROJECTS.length} Past Builds)</span>
                   </Command.Item>
                 </Command.Group>
 
