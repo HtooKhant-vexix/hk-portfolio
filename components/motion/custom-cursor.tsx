@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EDITORIAL_EASE } from "@/components/motion/fade-in";
 
 type CursorVariant = "default" | "interactive" | "card" | "text";
@@ -11,6 +11,8 @@ export function CustomCursor() {
   const [visible, setVisible] = useState(false);
   const [pressed, setPressed] = useState(false);
   const [variant, setVariant] = useState<CursorVariant>("default");
+  const visibleRef = useRef(false);
+  const variantRef = useRef<CursorVariant>("default");
 
   // Raw coordinates for 0ms-lag pointer tip
   const rawX = useMotionValue(-100);
@@ -39,9 +41,18 @@ export function CustomCursor() {
       if (e.pointerType !== "mouse") return;
       rawX.set(e.clientX);
       rawY.set(e.clientY);
-      root.classList.add("custom-cursor-active");
-      setVisible(true);
-      setVariant(detectVariant(e.target));
+
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        root.classList.add("custom-cursor-active");
+        setVisible(true);
+      }
+
+      const nextVariant = detectVariant(e.target);
+      if (nextVariant !== variantRef.current) {
+        variantRef.current = nextVariant;
+        setVariant(nextVariant);
+      }
     }
 
     function handlePointerDown(e: PointerEvent) {
@@ -54,7 +65,10 @@ export function CustomCursor() {
     }
 
     function handleMouseLeave() {
-      setVisible(false);
+      if (visibleRef.current) {
+        visibleRef.current = false;
+        setVisible(false);
+      }
     }
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
@@ -63,6 +77,7 @@ export function CustomCursor() {
     document.documentElement.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
+      visibleRef.current = false;
       root.classList.remove("custom-cursor-active");
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerdown", handlePointerDown);

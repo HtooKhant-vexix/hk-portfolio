@@ -215,11 +215,7 @@ export function BentoGrid({ onOpenCommandMenu }: BentoGridProps) {
                   <span className="absolute inset-6 rounded-full border border-emerald-500/30" />
 
                   {!prefersReducedMotion && (
-                    <motion.span
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-                      className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgba(16,185,129,0.28)_55deg,transparent_85deg)]"
-                    />
+                    <span className="absolute inset-0 animate-[spin_6s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgba(16,185,129,0.28)_55deg,transparent_85deg)] motion-reduce:animate-none" />
                   )}
 
                   <span className="relative flex h-3.5 w-3.5 items-center justify-center">

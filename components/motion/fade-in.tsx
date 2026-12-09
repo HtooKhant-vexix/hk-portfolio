@@ -37,7 +37,7 @@ export function FadeIn({
         initial={false}
         animate={ready ? visibleState : hiddenState}
         transition={transition}
-        className={`will-change-transform ${className ?? ""}`}
+        className={className}
       >
         {children}
       </motion.div>
@@ -50,7 +50,7 @@ export function FadeIn({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some", margin: "0px 0px 80px 0px" }}
       transition={prefersReducedMotion ? { duration: 0.01 } : { duration: 0.45, ease: EDITORIAL_EASE, delay }}
-      className={`will-change-transform ${className ?? ""}`}
+      className={className}
     >
       {children}
     </motion.div>

@@ -329,7 +329,7 @@ export function ProjectsSection({
                   type="button"
                   onClick={handleOpenArchive}
                   aria-label="Open project archive drawer"
-                  className="group/preview relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#09090b] p-2 text-left shadow-inner focus-visible:outline-2 focus-visible:outline-accent"
+                  className="relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#09090b] p-2 text-left shadow-inner focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   <div className="grid h-full w-full grid-cols-2 grid-rows-2 gap-1.5">
                     {ARCHIVE_PROJECTS.slice(0, 4).map((item) => (
@@ -343,7 +343,7 @@ export function ProjectsSection({
                           fill
                           quality={75}
                           sizes="(max-width: 768px) 45vw, 220px"
-                          className="object-cover object-top transition-transform duration-500 ease-out group-hover/preview:scale-[1.06]"
+                          className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.05]"
                         />
                       </div>
                     ))}

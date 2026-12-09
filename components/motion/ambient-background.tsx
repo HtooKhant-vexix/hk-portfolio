@@ -7,7 +7,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { useEffect } from "react";
+import { type CSSProperties, useEffect } from "react";
 import { useLenisScroll } from "@/components/motion/smooth-scroll";
 
 // Deterministic subtle highlighted cells aligned to 48px grid (static for 60fps scroll perf)
@@ -21,14 +21,14 @@ const HIGHLIGHT_CELLS: ReadonlyArray<readonly [number, number]> = [
   [24, 3],
 ];
 
-// Beams aligned to exact 48px grid lines
+// Beams aligned to exact 48px grid lines (driven purely by GPU CSS keyframes)
 const GRID_BEAMS = [
-  { id: "h1", axis: "x" as const, linePx: 48 * 3, duration: 7.5, delay: 0 },
-  { id: "h2", axis: "x" as const, linePx: 48 * 7, duration: 10.5, delay: 2.5 },
-  { id: "h3", axis: "x" as const, linePx: 48 * 12, duration: 9.5, delay: 5 },
-  { id: "v1", axis: "y" as const, linePx: 48 * 5, duration: 9, delay: 1 },
-  { id: "v2", axis: "y" as const, linePx: 48 * 14, duration: 11.5, delay: 3.5 },
-  { id: "v3", axis: "y" as const, linePx: 48 * 22, duration: 10, delay: 6 },
+  { id: "h1", axis: "x" as const, linePx: 48 * 3, duration: "7.5s", delay: "0s" },
+  { id: "h2", axis: "x" as const, linePx: 48 * 7, duration: "10.5s", delay: "2.5s" },
+  { id: "h3", axis: "x" as const, linePx: 48 * 12, duration: "9.5s", delay: "5s" },
+  { id: "v1", axis: "y" as const, linePx: 48 * 5, duration: "9s", delay: "1s" },
+  { id: "v2", axis: "y" as const, linePx: 48 * 14, duration: "11.5s", delay: "3.5s" },
+  { id: "v3", axis: "y" as const, linePx: 48 * 22, duration: "10s", delay: "6s" },
 ];
 
 export function AmbientBackground() {
@@ -65,48 +65,30 @@ export function AmbientBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Pre-softened radial aurora glows with Lenis scroll parallax */}
+      {/* Pre-softened radial aurora glows with Lenis scroll parallax (CSS keyframe drift avoids JS rAF ticks) */}
       <motion.div
         style={{ y: prefersReducedMotion ? 0 : topOrbParallaxY }}
-        className="pointer-events-none absolute -top-56 left-1/2 h-[44rem] w-[68rem] -translate-x-1/2 will-change-transform"
+        className="pointer-events-none absolute -top-56 left-1/2 h-[44rem] w-[68rem] -translate-x-1/2"
       >
-        <motion.div
-          animate={
-            prefersReducedMotion
-              ? undefined
-              : {
-                  x: [-24, 32, -24],
-                  y: [-14, 18, -14],
-                }
-          }
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+        <div
           style={{
             background:
               "radial-gradient(ellipse 64% 58% at 50% 50%, rgba(16, 185, 129, 0.25), rgba(20, 184, 166, 0.1) 46%, transparent 74%)",
           }}
-          className="h-full w-full will-change-transform"
+          className="animate-aurora-drift h-full w-full"
         />
       </motion.div>
 
       <motion.div
         style={{ y: prefersReducedMotion ? 0 : sideOrbParallaxY }}
-        className="pointer-events-none absolute top-[28%] -right-40 h-[38rem] w-[38rem] will-change-transform"
+        className="pointer-events-none absolute top-[28%] -right-40 h-[38rem] w-[38rem]"
       >
-        <motion.div
-          animate={
-            prefersReducedMotion
-              ? undefined
-              : {
-                  x: [0, -28, 0],
-                  y: [0, 24, 0],
-                }
-          }
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+        <div
           style={{
             background:
               "radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.16), transparent 68%)",
           }}
-          className="h-full w-full will-change-transform"
+          className="animate-aurora-drift h-full w-full"
         />
       </motion.div>
 
@@ -126,10 +108,10 @@ export function AmbientBackground() {
         className="absolute bottom-[-18rem] left-1/2 h-[34rem] w-[58rem] -translate-x-1/2"
       />
 
-      {/* Base architectural SVG grid + pulsing emerald bento cells with Lenis parallax */}
+      {/* Base architectural SVG grid + subtle cells with Lenis parallax */}
       <motion.div
         style={{ y: prefersReducedMotion ? 0 : gridParallaxY }}
-        className="absolute -inset-y-64 inset-x-0 will-change-transform [mask-image:radial-gradient(ellipse_96%_94%_at_50%_50%,black_58%,transparent_100%)]"
+        className="absolute -inset-y-64 inset-x-0 [mask-image:radial-gradient(ellipse_96%_94%_at_50%_50%,black_58%,transparent_100%)]"
       >
         <svg
           className="h-full w-full text-emerald-950/[0.085] dark:text-emerald-300/[0.07]"
@@ -172,52 +154,35 @@ export function AmbientBackground() {
         className="absolute left-0 top-0 hidden h-[520px] w-[520px] will-change-transform motion-reduce:hidden md:block"
       />
 
-      {/* GPU-composited light beams gliding along 48px grid tracks */}
-      {GRID_BEAMS.map((beam) =>
-        beam.axis === "x" ? (
-          <motion.span
-            key={beam.id}
-            style={{ top: `${beam.linePx}px` }}
-            initial={{ x: "-20vw", opacity: 0 }}
-            animate={
-              prefersReducedMotion
-                ? undefined
-                : {
-                    x: ["-20vw", "120vw"],
-                    opacity: [0, 0.9, 0.9, 0],
-                  }
-            }
-            transition={{
-              duration: beam.duration,
-              delay: beam.delay,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="absolute left-0 hidden h-[1.5px] w-48 bg-gradient-to-r from-transparent via-emerald-500/80 to-transparent will-change-transform dark:via-emerald-400/80 motion-reduce:hidden sm:block"
-          />
-        ) : (
-          <motion.span
-            key={beam.id}
-            style={{ left: `${beam.linePx}px` }}
-            initial={{ y: "-20vh", opacity: 0 }}
-            animate={
-              prefersReducedMotion
-                ? undefined
-                : {
-                    y: ["-20vh", "120vh"],
-                    opacity: [0, 0.85, 0.85, 0],
-                  }
-            }
-            transition={{
-              duration: beam.duration,
-              delay: beam.delay,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="absolute top-0 hidden h-48 w-[1.5px] bg-gradient-to-b from-transparent via-emerald-500/75 to-transparent will-change-transform dark:via-emerald-400/75 motion-reduce:hidden sm:block"
-          />
-        )
-      )}
+      {/* Pure GPU CSS light beams gliding along 48px grid tracks (desktop/tablet only, 0 JS rAF overhead) */}
+      {!prefersReducedMotion &&
+        GRID_BEAMS.map((beam) =>
+          beam.axis === "x" ? (
+            <span
+              key={beam.id}
+              style={
+                {
+                  top: `${beam.linePx}px`,
+                  "--beam-duration": beam.duration,
+                  "--beam-delay": beam.delay,
+                } as CSSProperties
+              }
+              className="animate-beam-x absolute left-0 hidden h-[1.5px] w-48 bg-gradient-to-r from-transparent via-emerald-500/80 to-transparent dark:via-emerald-400/80 motion-reduce:hidden sm:block"
+            />
+          ) : (
+            <span
+              key={beam.id}
+              style={
+                {
+                  left: `${beam.linePx}px`,
+                  "--beam-duration": beam.duration,
+                  "--beam-delay": beam.delay,
+                } as CSSProperties
+              }
+              className="animate-beam-y absolute top-0 hidden h-48 w-[1.5px] bg-gradient-to-b from-transparent via-emerald-500/75 to-transparent dark:via-emerald-400/75 motion-reduce:hidden sm:block"
+            />
+          )
+        )}
     </div>
   );
 }
