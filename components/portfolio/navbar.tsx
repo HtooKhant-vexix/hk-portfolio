@@ -146,23 +146,23 @@ export function Navbar({ ready = true, onOpenCommandMenu }: NavbarProps) {
             ? { duration: 0.01 }
             : { duration: 0.5, ease: EDITORIAL_EASE, delay: ready ? 0.04 : 0 }
         }
-        className="sticky top-0 z-40 px-4 pt-3 sm:pt-4"
+        className="fixed inset-x-0 top-0 z-40 px-4 pt-3 sm:pt-4"
       >
         <div
           className={`mx-auto flex h-13 max-w-5xl items-center justify-between gap-2 rounded-full border px-3.5 transition-[background-color,border-color,box-shadow] duration-300 sm:px-4 ${
             scrolled || mobileOpen
-              ? "border-border bg-surface/94 shadow-[0_14px_40px_-14px_rgba(0,0,0,0.18)] backdrop-blur-md dark:border-zinc-800/90 dark:shadow-[0_14px_40px_-12px_rgba(0,0,0,0.75)]"
-              : "border-border/80 bg-surface/80 shadow-xs backdrop-blur-sm dark:bg-background/80"
+              ? "border-white/15 bg-[#0b100e]/88 text-zinc-100 shadow-[0_14px_40px_-12px_rgba(0,0,0,0.65)] backdrop-blur-md"
+              : "border-white/12 bg-[#09090b]/78 text-zinc-100 shadow-xs backdrop-blur-sm"
           }`}
         >
           <a
             href="#"
             onClick={(e) => handleSectionNav(e, 0)}
-            className="flex min-w-0 items-center gap-2 rounded-full pl-1 pr-2 font-mono text-xs font-semibold tracking-tight text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:text-sm"
+            className="flex min-w-0 items-center gap-2 rounded-full pl-1 pr-2 font-mono text-xs font-semibold tracking-tight text-white transition-colors hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 sm:text-sm"
           >
             <span className="relative flex h-2 w-2 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
             <span className="truncate">{PROFILE.name.toLowerCase().replace(/\s+/g, ".")}</span>
           </a>
@@ -176,8 +176,8 @@ export function Navbar({ ready = true, onOpenCommandMenu }: NavbarProps) {
                   href={link.href}
                   onClick={(e) => handleSectionNav(e, link.href)}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative rounded-full px-3.5 py-1.5 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                    isActive ? "font-medium text-accent-fg" : "text-ink-muted hover:text-ink"
+                  className={`relative rounded-full px-3.5 py-1.5 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
+                    isActive ? "font-medium text-emerald-300" : "text-zinc-300 hover:text-white"
                   }`}
                 >
                   {isActive && (
@@ -188,7 +188,7 @@ export function Navbar({ ready = true, onOpenCommandMenu }: NavbarProps) {
                           ? { duration: 0 }
                           : { duration: 0.35, ease: EDITORIAL_EASE }
                       }
-                      className="absolute inset-0 rounded-full border border-emerald-500/25 bg-emerald-500/10"
+                      className="absolute inset-0 rounded-full border border-emerald-400/30 bg-emerald-500/15"
                     />
                   )}
                   <span className="relative z-10">{link.label}</span>
@@ -200,14 +200,14 @@ export function Navbar({ ready = true, onOpenCommandMenu }: NavbarProps) {
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {/* Compact mobile active-section hint pill when scrolled */}
             {activeLink && !mobileOpen && (
-              <span className="hidden rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] text-accent-fg min-[370px]:inline-flex md:hidden">
+              <span className="hidden rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 font-mono text-[10px] text-emerald-300 min-[370px]:inline-flex md:hidden">
                 {activeLink.label}
               </span>
             )}
 
             <Link
               href="/resume"
-              className="group hidden items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-accent-fg md:inline-flex"
+              className="group hidden items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:text-emerald-300 md:inline-flex"
             >
               <span>Resume</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -223,11 +223,11 @@ export function Navbar({ ready = true, onOpenCommandMenu }: NavbarProps) {
                 onOpenCommandMenu();
               }}
               aria-label="Open command menu"
-              className="hidden items-center gap-2 rounded-full border border-border bg-background/80 px-3 py-1.5 font-mono text-xs text-ink-muted transition-all duration-150 hover:border-zinc-400 hover:text-ink active:scale-[0.97] dark:hover:border-zinc-700 md:inline-flex"
+              className="hidden items-center gap-2 rounded-full border border-white/15 bg-zinc-900/90 px-3 py-1.5 font-mono text-xs text-zinc-300 transition-all duration-150 hover:border-emerald-400/40 hover:text-white active:scale-[0.97] md:inline-flex"
             >
-              <Command className="h-3.5 w-3.5 text-accent" />
+              <Command className="h-3.5 w-3.5 text-emerald-400" />
               <span>Command</span>
-              <kbd className="rounded bg-surface-hover px-1.5 py-0.5 text-[10px] text-ink-subtle">
+              <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] text-zinc-300">
                 ⌘K
               </kbd>
             </button>
@@ -239,8 +239,8 @@ export function Navbar({ ready = true, onOpenCommandMenu }: NavbarProps) {
               aria-expanded={mobileOpen}
               className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 font-mono text-[11px] font-medium transition-all duration-150 active:scale-[0.96] md:hidden ${
                 mobileOpen
-                  ? "border-emerald-500/45 bg-emerald-500/15 text-accent-fg"
-                  : "border-border bg-background/85 text-ink hover:border-zinc-400 dark:hover:border-zinc-700"
+                  ? "border-emerald-400/45 bg-emerald-500/20 text-emerald-300"
+                  : "border-white/15 bg-zinc-900/90 text-zinc-100 hover:border-white/30"
               }`}
             >
               <span>{mobileOpen ? "Close" : "Menu"}</span>

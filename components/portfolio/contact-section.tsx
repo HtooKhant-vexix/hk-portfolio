@@ -46,7 +46,37 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-24 pt-4">
+    <section id="contact" className="scroll-mt-24 space-y-10">
+      {/* Bold Centered Headline */}
+      <div className="mx-auto max-w-2xl text-center">
+        <div className="inline-flex max-w-full items-center gap-2 overflow-hidden rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-accent-fg sm:h-7">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={AVAILABILITY_BADGES[badgeIndex]}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.16,
+                ease: EDITORIAL_EASE,
+              }}
+              className="truncate"
+            >
+              {AVAILABILITY_BADGES[badgeIndex]}
+            </motion.span>
+          </AnimatePresence>
+        </div>
+
+        <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          Let&apos;s build something together<span className="text-accent">.</span>
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+          Available for Full-Stack Software Developer roles worldwide — open to remote teams,
+          hybrid roles, and international relocation.
+        </p>
+      </div>
+
       <SpotlightCard orbIcon={<Mail className="h-4 w-4" />} className="!p-5 sm:!p-8">
         {/* Ambient Dithered Halftone Backdrop */}
         <div
@@ -58,31 +88,15 @@ export function ContactSection() {
           {/* Left Column: Direct Links & Resume */}
           <div className="flex min-w-0 flex-col justify-between space-y-6 md:col-span-2">
             <div className="min-w-0">
-              <div className="inline-flex max-w-full items-center gap-2 overflow-hidden rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] text-accent-fg sm:h-6 sm:px-3 sm:text-[11px]">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={AVAILABILITY_BADGES[badgeIndex]}
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.16,
-                      ease: EDITORIAL_EASE,
-                    }}
-                    className="truncate"
-                  >
-                    {AVAILABILITY_BADGES[badgeIndex]}
-                  </motion.span>
-                </AnimatePresence>
-              </div>
-
-              <h2 className="mt-4 text-2xl font-semibold text-ink">
+              <p className="font-mono text-xs uppercase tracking-wider text-accent-fg">
+                Direct Channels
+              </p>
+              <h3 className="mt-2 font-display text-xl font-semibold text-ink">
                 Let&apos;s build reliable software.
-              </h2>
+              </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                Available for Full-Stack Software Developer roles worldwide — open to remote teams,
-                hybrid roles, and international relocation.
+                Reach out directly via email, LinkedIn, or send a message using the form — I reply
+                within 24 hours.
               </p>
             </div>
 
@@ -225,7 +239,7 @@ export function ContactSection() {
             <button
               type="submit"
               disabled={isPending}
-              className="group inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-all duration-150 hover:opacity-90 active:scale-[0.97] disabled:opacity-50 dark:text-zinc-950"
+              className="group inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-zinc-950 transition-all duration-150 hover:opacity-90 active:scale-[0.97] disabled:opacity-50"
             >
               <Send className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
               <span>{isPending ? "Sending..." : "Send Message"}</span>

@@ -214,7 +214,7 @@ export function SpotlightCard({
                 : { y: 0, scale: 1, rotate: 0 }
           }
           transition={{ type: "spring", stiffness: 380, damping: 24, mass: 0.5 }}
-          className="pointer-events-none absolute z-30 flex h-[38px] w-[38px] items-center justify-center rounded-full border border-emerald-500/40 bg-surface/95 text-accent shadow-[0_6px_18px_rgba(16,185,129,0.2)] transition-colors duration-200 group-hover:border-emerald-400/80 group-hover:bg-emerald-500/15 group-hover:shadow-[0_0_22px_rgba(16,185,129,0.42)] dark:bg-[#0b1311]/95 dark:text-emerald-300"
+          className="pointer-events-none absolute z-30 flex h-[38px] w-[38px] items-center justify-center rounded-full border border-emerald-500/40 bg-surface/95 text-accent-fg shadow-[0_6px_18px_rgba(16,185,129,0.2)] transition-colors duration-200 group-hover:border-emerald-400/80 group-hover:bg-emerald-500/15 group-hover:shadow-[0_0_22px_rgba(16,185,129,0.42)]"
         >
           {orbIcon ?? <Sparkles className="h-4 w-4" />}
         </motion.div>
@@ -223,7 +223,7 @@ export function SpotlightCard({
       {/* Translucent Notched Card Body (GPU-fast, zero heavy backdrop-blur stacks) */}
       <div
         style={notchedPath ? { clipPath: `url(#${clipId})` } : undefined}
-        className={`relative h-full w-full overflow-hidden bg-surface/92 p-6 shadow-[0_14px_38px_-14px_rgba(6,44,34,0.12)] transition-shadow duration-200 group-hover:shadow-[0_20px_48px_-14px_rgba(6,78,59,0.2)] dark:bg-[#0a100e]/90 dark:shadow-[0_22px_52px_-16px_rgba(0,0,0,0.75)] ${
+        className={`relative h-full w-full overflow-hidden bg-surface/95 p-6 shadow-[0_14px_38px_-14px_rgba(6,44,34,0.14)] transition-shadow duration-200 group-hover:shadow-[0_20px_48px_-14px_rgba(6,78,59,0.22)] ${
           notchedPath ? "" : "rounded-[22px] border border-border/80"
         } ${className}`}
       >

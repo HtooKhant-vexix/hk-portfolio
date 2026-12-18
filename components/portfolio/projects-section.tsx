@@ -188,12 +188,14 @@ export function ProjectsSection({
             const counter = `${String(idx + 1).padStart(2, "0")}/${String(
               filteredProjects.length
             ).padStart(2, "0")}`;
+            const isHeroSpan =
+              (activeCategory === "All" && idx === 0) || filteredProjects.length === 1;
 
             return (
               <motion.div
                 key={project.id}
                 layout="position"
-                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97 }}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
                 transition={{
@@ -201,7 +203,7 @@ export function ProjectsSection({
                   duration: prefersReducedMotion ? 0 : 0.25,
                   ease: EDITORIAL_EASE,
                 }}
-                className="h-full min-w-0"
+                className={`h-full min-w-0 ${isHeroSpan ? "md:col-span-2" : ""}`}
               >
                 <SpotlightCard
                   onClick={() => handleSelectProject(project)}
@@ -212,103 +214,131 @@ export function ProjectsSection({
                   }
                   className="flex cursor-pointer flex-col !p-0"
                 >
-                  {/* Card Top Strip (cleanly clear of top-right notch orb) */}
-                  <div className="flex flex-wrap items-center gap-2 px-4 pt-3.5 pb-2 pr-24 sm:px-5 sm:pt-4 sm:pb-2.5">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-ink">
-                      <span className="text-ink-subtle">{counter}</span>
-                      <span className="text-border">·</span>
-                      <span className="text-accent-fg">{project.category}</span>
-                    </span>
-                    {project.date && (
-                      <span className="font-mono text-[10px] text-ink-subtle">{project.date}</span>
-                    )}
-                  </div>
-
-                  {/* Inset 16:9 Visual Preview Frame */}
-                  <div className="px-2.5 sm:px-4">
-                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#09090b] shadow-inner">
-                      <motion.div
-                        style={
-                          prefersReducedMotion
-                            ? undefined
-                            : { y: previewParallaxY, scale: 1.06 }
-                        }
-                        className="relative h-full w-full will-change-transform"
-                      >
-                        <ProjectPreview
-                          project={project}
-                          interactiveHover
-                          sizes="(max-width: 768px) 100vw, 460px"
-                        />
-                      </motion.div>
-
-                      {/* Bottom gradient legibility scrim */}
+                  <div className={isHeroSpan ? "grid h-full grid-cols-1 md:grid-cols-12 md:items-stretch" : "flex h-full flex-col"}>
+                    <div className={isHeroSpan ? "flex flex-col justify-between md:col-span-6" : ""}>
+                      {/* Card Top Strip (cleanly clear of top-right notch orb) */}
                       <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/90 via-[#09090b]/15 to-transparent"
-                      />
-
-                      {/* Primary metric highlight anchored inside preview */}
-                      {project.metrics[0] && (
-                        <div className="pointer-events-none absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 sm:bottom-2.5 sm:left-3 sm:right-3">
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-[#09090b]/80 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
-                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                            {project.metrics[0]}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Card Details Body */}
-                  <div className="flex flex-1 flex-col justify-between p-4 pt-3.5 sm:p-5 sm:pt-4">
-                    <div>
-                      <h3 className="font-display text-base font-semibold leading-snug tracking-tight text-ink sm:text-lg">
-                        <span className="editorial-underline inline pb-0.5">{project.title}</span>
-                      </h3>
-                      <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-muted sm:mt-2">
-                        {project.tagline}
-                      </p>
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3 sm:mt-5 sm:pt-3.5">
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.stack.slice(0, 4).map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded-md border border-border/80 bg-background/70 px-2 py-0.5 font-mono text-[11px] text-ink-muted transition-colors group-hover:border-emerald-500/35"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                        {project.stack.length > 4 && (
-                          <span className="rounded-md border border-border/80 bg-background/50 px-2 py-0.5 font-mono text-[11px] text-ink-subtle">
-                            +{project.stack.length - 4}
-                          </span>
+                        className={`flex flex-wrap items-center gap-2 px-4 pt-3.5 pb-2 sm:px-5 sm:pt-4 sm:pb-2.5 ${
+                          isHeroSpan ? "pr-24 md:pr-5" : "pr-24"
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-ink">
+                          <span className="text-ink-subtle">{counter}</span>
+                          <span className="text-border">·</span>
+                          <span className="text-accent-fg">{project.category}</span>
+                        </span>
+                        {project.date && (
+                          <span className="font-mono text-[10px] text-ink-subtle">{project.date}</span>
                         )}
                       </div>
 
-                      {project.access === "internal" && (
-                        <span
-                          title="Internal company repository & private production deployment"
-                          className="inline-flex items-center gap-1 font-mono text-[10px] text-ink-subtle"
+                      {/* Inset 16:9 Visual Preview Frame */}
+                      <div className={`px-2.5 sm:px-4 ${isHeroSpan ? "md:pb-4" : ""}`}>
+                        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#09090b] shadow-inner">
+                          <motion.div
+                            style={
+                              prefersReducedMotion
+                                ? undefined
+                                : { y: previewParallaxY, scale: 1.06 }
+                            }
+                            className="relative h-full w-full will-change-transform"
+                          >
+                            <ProjectPreview
+                              project={project}
+                              interactiveHover
+                              sizes={isHeroSpan ? "(max-width: 768px) 100vw, 520px" : "(max-width: 768px) 100vw, 460px"}
+                            />
+                          </motion.div>
+
+                          {/* Bottom gradient legibility scrim */}
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/90 via-[#09090b]/15 to-transparent"
+                          />
+
+                          {/* Primary metric highlight anchored inside preview */}
+                          {project.metrics[0] && (
+                            <div className="pointer-events-none absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 sm:bottom-2.5 sm:left-3 sm:right-3">
+                              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-[#09090b]/80 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                                {project.metrics[0]}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Card Details Body */}
+                    <div
+                      className={`flex flex-1 flex-col justify-between p-4 pt-3.5 sm:p-5 sm:pt-4 ${
+                        isHeroSpan ? "md:col-span-6 md:pt-5 md:pr-20" : ""
+                      }`}
+                    >
+                      <div>
+                        <h3
+                          className={`font-display font-semibold leading-snug tracking-tight text-ink ${
+                            isHeroSpan ? "text-lg sm:text-xl" : "text-base sm:text-lg"
+                          }`}
                         >
-                          <Lock className="h-3 w-3 text-accent/80" />
-                          <span>Internal Source</span>
-                        </span>
-                      )}
+                          <span className="editorial-underline inline pb-0.5">{project.title}</span>
+                        </h3>
+                        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-muted sm:mt-2">
+                          {project.tagline}
+                        </p>
+                        {isHeroSpan && project.metrics.length > 1 && (
+                          <div className="mt-3 hidden flex-wrap gap-1.5 md:flex">
+                            {project.metrics.slice(1).map((metric) => (
+                              <span
+                                key={metric}
+                                className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-accent-fg"
+                              >
+                                {metric}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3 sm:mt-5 sm:pt-3.5">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.stack.slice(0, 4).map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-md border border-border/80 bg-background/70 px-2 py-0.5 font-mono text-[11px] text-ink-muted transition-colors group-hover:border-emerald-500/35"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                          {project.stack.length > 4 && (
+                            <span className="rounded-md border border-border/80 bg-background/50 px-2 py-0.5 font-mono text-[11px] text-ink-subtle">
+                              +{project.stack.length - 4}
+                            </span>
+                          )}
+                        </div>
+
+                        {project.access === "internal" && (
+                          <span
+                            title="Internal company repository & private production deployment"
+                            className="inline-flex items-center gap-1 font-mono text-[10px] text-ink-subtle"
+                          >
+                            <Lock className="h-3 w-3 text-accent/80" />
+                            <span>Internal Source</span>
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </SpotlightCard>
               </motion.div>
             );
           })}
-        {/* Dedicated Explore Archive Drawer Card (balances 2x2 grid with matching 16:9 collage preview) */}
+        {/* Dedicated Explore Archive Drawer Card (wide bento banner at bottom of All view) */}
         {activeCategory === "All" && (
           <motion.div
             key="projects-archive-cta"
             layout="position"
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97 }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
             transition={{
@@ -316,111 +346,112 @@ export function ProjectsSection({
               duration: prefersReducedMotion ? 0 : 0.25,
               ease: EDITORIAL_EASE,
             }}
-            className="h-full min-w-0"
+            className="h-full min-w-0 md:col-span-2"
           >
             <SpotlightCard
               orbIcon={<FolderGit2 className="h-4 w-4" />}
               className="flex flex-col !p-0"
             >
-              {/* Card Top Strip matching flagship cards */}
-              <div className="flex flex-wrap items-center gap-2 px-4 pt-3.5 pb-2 pr-24 sm:px-5 sm:pt-4 sm:pb-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-ink">
-                  <span className="text-ink-subtle">Archive</span>
-                  <span className="text-border">·</span>
-                  <span className="text-accent-fg">
-                    {String(ARCHIVE_PROJECTS.length).padStart(2, "0")} Builds
-                  </span>
-                </span>
-                <span className="font-mono text-[10px] text-ink-subtle">2023 — 2026</span>
-              </div>
-
-              {/* Matching 16:9 Collage Frame Preview -> Opens Archive Drawer */}
-              <div className="px-2.5 sm:px-4">
-                <button
-                  type="button"
-                  onClick={handleOpenArchive}
-                  aria-label="Open project archive drawer"
-                  className="relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#09090b] p-2 text-left shadow-inner focus-visible:outline-2 focus-visible:outline-accent"
-                >
-                  <motion.div
-                    style={
-                      prefersReducedMotion
-                        ? undefined
-                        : { y: previewParallaxY, scale: 1.06 }
-                    }
-                    className="grid h-full w-full grid-cols-2 grid-rows-2 gap-1.5 will-change-transform"
-                  >
-                    {ARCHIVE_PROJECTS.slice(0, 4).map((item) => (
-                      <div
-                        key={item.id}
-                        className="relative overflow-hidden rounded-lg border border-white/10 bg-zinc-900"
-                      >
-                        <Image
-                          src={item.image}
-                          alt={item.title}
-                          fill
-                          quality={75}
-                          sizes="(max-width: 768px) 45vw, 220px"
-                          className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.05]"
-                        />
-                      </div>
-                    ))}
-                  </motion.div>
-
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/92 via-[#09090b]/20 to-transparent"
-                  />
-
-                  <div className="pointer-events-none absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 sm:bottom-2.5 sm:left-3 sm:right-3">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-[#09090b]/85 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                      {ARCHIVE_PROJECTS.length} Live Demos &amp; Git Repos
-                    </span>
-                  </div>
-                </button>
-              </div>
-
-              {/* Card Body & Drawer CTA */}
-              <div className="flex flex-1 flex-col justify-between p-4 pt-3.5 sm:p-5 sm:pt-4">
-                <div>
-                  <button
-                    type="button"
-                    onClick={handleOpenArchive}
-                    className="text-left focus-visible:outline-2 focus-visible:outline-accent"
-                  >
-                    <h3 className="font-display text-base font-semibold leading-snug tracking-tight text-ink sm:text-lg">
-                      <span className="editorial-underline inline pb-0.5">
-                        More Projects &amp; Past Builds
+              <div className="grid h-full grid-cols-1 md:grid-cols-12 md:items-center">
+                {/* Card Body & Drawer CTA */}
+                <div className="flex flex-1 flex-col justify-between p-4 sm:p-6 md:col-span-7">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 pb-3 pr-20 md:pr-0">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-ink">
+                        <span className="text-ink-subtle">Archive</span>
+                        <span className="text-border">·</span>
+                        <span className="text-accent-fg">
+                          {String(ARCHIVE_PROJECTS.length).padStart(2, "0")} Builds
+                        </span>
                       </span>
-                    </h3>
-                  </button>
-                  <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-muted sm:mt-2">
-                    Corporate IT platforms, POS systems, NFT &amp; analytics dashboards, and
-                    earlier web builds in an interactive archive drawer.
-                  </p>
+                      <span className="font-mono text-[10px] text-ink-subtle">2023 — 2026</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleOpenArchive}
+                      className="text-left focus-visible:outline-2 focus-visible:outline-accent"
+                    >
+                      <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-ink sm:text-xl">
+                        <span className="editorial-underline inline pb-0.5">
+                          More Projects &amp; Past Builds
+                        </span>
+                      </h3>
+                    </button>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                      Corporate IT platforms, POS systems, NFT &amp; analytics dashboards, and
+                      earlier web builds in an interactive archive drawer.
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-border/60 pt-4">
+                    <button
+                      type="button"
+                      onClick={handleOpenArchive}
+                      className="group/btn inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-zinc-950 shadow-sm transition-all duration-150 hover:opacity-90 active:scale-[0.97]"
+                    >
+                      <Layers className="h-3.5 w-3.5" />
+                      <span>Explore Project Archive</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+                    </button>
+
+                    <a
+                      href={`${PROFILE.github}?tab=repositories`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-emerald-500/40 hover:text-accent-fg active:scale-[0.97]"
+                    >
+                      <GitHubIcon className="h-3.5 w-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                  </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3 sm:mt-5 sm:pt-3.5">
+                {/* Matching 16:9 Collage Frame Preview -> Opens Archive Drawer */}
+                <div className="px-3 pb-3 md:col-span-5 md:py-4 md:pr-20 md:pl-0">
                   <button
                     type="button"
                     onClick={handleOpenArchive}
-                    className="group/btn inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-all duration-150 hover:opacity-90 active:scale-[0.97] dark:text-zinc-950"
+                    aria-label="Open project archive drawer"
+                    className="relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#09090b] p-2 text-left shadow-inner focus-visible:outline-2 focus-visible:outline-accent"
                   >
-                    <Layers className="h-3.5 w-3.5" />
-                    <span>Explore Project Archive</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
-                  </button>
+                    <motion.div
+                      style={
+                        prefersReducedMotion
+                          ? undefined
+                          : { y: previewParallaxY, scale: 1.06 }
+                      }
+                      className="grid h-full w-full grid-cols-2 grid-rows-2 gap-1.5 will-change-transform"
+                    >
+                      {ARCHIVE_PROJECTS.slice(0, 4).map((item) => (
+                        <div
+                          key={item.id}
+                          className="relative overflow-hidden rounded-lg border border-white/10 bg-zinc-900"
+                        >
+                          <Image
+                            src={item.image}
+                            alt={item.title}
+                            fill
+                            quality={75}
+                            sizes="(max-width: 768px) 45vw, 220px"
+                            className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                          />
+                        </div>
+                      ))}
+                    </motion.div>
 
-                  <a
-                    href={`${PROFILE.github}?tab=repositories`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-emerald-500/40 hover:text-accent-fg active:scale-[0.97]"
-                  >
-                    <GitHubIcon className="h-3.5 w-3.5" />
-                    <span>GitHub</span>
-                  </a>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090b]/92 via-[#09090b]/20 to-transparent"
+                    />
+
+                    <div className="pointer-events-none absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 sm:bottom-2.5 sm:left-3 sm:right-3">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-[#09090b]/85 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        {ARCHIVE_PROJECTS.length} Live Demos &amp; Git Repos
+                      </span>
+                    </div>
+                  </button>
                 </div>
               </div>
             </SpotlightCard>

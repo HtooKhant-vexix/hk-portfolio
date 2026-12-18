@@ -83,7 +83,7 @@ export function SectionRail() {
   return (
     <aside
       aria-label="Section quick navigation"
-      className="fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-2.5 xl:flex"
+      className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-2 rounded-2xl border border-white/10 bg-[#09090b]/78 px-3 py-2.5 shadow-lg backdrop-blur-md xl:flex"
     >
       {RAIL_SECTIONS.map((section) => {
         const isActive = activeId === section.id;
@@ -93,13 +93,13 @@ export function SectionRail() {
             type="button"
             onClick={() => scrollTo(section.target)}
             aria-label={`Scroll to ${section.label}`}
-            className="group flex items-center gap-2.5 py-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="group flex items-center gap-2.5 py-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
           >
             <span
               className={`font-mono text-[10px] uppercase tracking-wider transition-all duration-200 ${
                 isActive
-                  ? "translate-x-0 text-accent-fg opacity-100"
-                  : "translate-x-1 text-ink-subtle opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                  ? "translate-x-0 text-emerald-300 opacity-100"
+                  : "translate-x-1 text-zinc-400 opacity-0 group-hover:translate-x-0 group-hover:text-zinc-200 group-hover:opacity-100"
               }`}
             >
               {section.label}
@@ -110,14 +110,14 @@ export function SectionRail() {
                 <motion.span
                   layoutId="sectionRailActive"
                   transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
-                  className="absolute inset-0 rounded-full bg-emerald-500/25 ring-1 ring-emerald-500/60"
+                  className="absolute inset-0 rounded-full bg-emerald-500/25 ring-1 ring-emerald-400/70"
                 />
               )}
               <span
                 className={`relative rounded-full transition-all duration-200 ${
                   isActive
-                    ? "h-1.5 w-1.5 bg-accent"
-                    : "h-1.5 w-1.5 bg-zinc-400/50 group-hover:bg-accent dark:bg-zinc-600"
+                    ? "h-1.5 w-1.5 bg-emerald-400"
+                    : "h-1.5 w-1.5 bg-zinc-500/70 group-hover:bg-emerald-400"
                 }`}
               />
             </span>

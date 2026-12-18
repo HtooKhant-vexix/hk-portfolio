@@ -155,6 +155,53 @@
   animation: beamSweepY var(--beam-duration, 10s) linear var(--beam-delay, 0s) infinite;
 }
 
+@keyframes circuitPulse {
+  0% {
+    stroke-dashoffset: 158;
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.animate-circuit-pulse {
+  animation: circuitPulse 2.8s linear infinite;
+}
+
+.section-dark {
+  --bg: #09090b;
+  --surface: #0f1413;
+  --surface-hover: #151d1b;
+  --border: #232d2a;
+  --accent: #10b981;
+  --accent-fg: #6ee7b7;
+  --ink: #fafafa;
+  --ink-muted: #a1a1aa;
+  --ink-subtle: #94a39e;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+.section-light {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --border: #e2e8f0;
+  --accent: #047857;
+  --accent-fg: #065f46;
+  --ink: #09090b;
+  --ink-muted: #475569;
+  --ink-subtle: #64748b;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
 :root.dark .dither-backdrop {
   background-image:
     radial-gradient(circle, rgba(16, 185, 129, 0.16) 1px, transparent 1px),
@@ -225,6 +272,7 @@ html.intro-timeout [data-hero-reveal] {
   .animate-aurora-drift,
   .animate-beam-x,
   .animate-beam-y,
+  .animate-circuit-pulse,
   .animate-marquee-left,
   .animate-marquee-right {
     animation: none;
