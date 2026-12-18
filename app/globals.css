@@ -70,7 +70,8 @@
     }
 
     html.custom-cursor-active input,
-    html.custom-cursor-active textarea {
+    html.custom-cursor-active textarea,
+    html.custom-cursor-active [contenteditable="true"] {
       cursor: text !important;
     }
   }
@@ -208,6 +209,12 @@
 
 .intro-failsafe {
   animation: introFailSafe 2.5s ease forwards;
+}
+
+html.intro-timeout [data-hero-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: opacity 0.4s var(--ease-editorial), transform 0.4s var(--ease-editorial) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

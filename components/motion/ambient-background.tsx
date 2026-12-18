@@ -68,7 +68,7 @@ export function AmbientBackground() {
       {/* Pre-softened radial aurora glows with Lenis scroll parallax (CSS keyframe drift avoids JS rAF ticks) */}
       <motion.div
         style={{ y: prefersReducedMotion ? 0 : topOrbParallaxY }}
-        className="pointer-events-none absolute -top-56 left-1/2 h-[44rem] w-[68rem] -translate-x-1/2"
+        className="pointer-events-none absolute -top-56 left-1/2 h-[44rem] w-[68rem] -translate-x-1/2 will-change-transform"
       >
         <div
           style={{
@@ -81,7 +81,7 @@ export function AmbientBackground() {
 
       <motion.div
         style={{ y: prefersReducedMotion ? 0 : sideOrbParallaxY }}
-        className="pointer-events-none absolute top-[28%] -right-40 h-[38rem] w-[38rem]"
+        className="pointer-events-none absolute top-[28%] -right-40 h-[38rem] w-[38rem] will-change-transform"
       >
         <div
           style={{
@@ -111,7 +111,7 @@ export function AmbientBackground() {
       {/* Base architectural SVG grid + subtle cells with Lenis parallax */}
       <motion.div
         style={{ y: prefersReducedMotion ? 0 : gridParallaxY }}
-        className="absolute -inset-y-64 inset-x-0 [mask-image:radial-gradient(ellipse_96%_94%_at_50%_50%,black_58%,transparent_100%)]"
+        className="absolute -inset-y-64 inset-x-0 will-change-transform [mask-image:radial-gradient(ellipse_96%_94%_at_50%_50%,black_58%,transparent_100%)]"
       >
         <svg
           className="h-full w-full text-emerald-950/[0.085] dark:text-emerald-300/[0.07]"

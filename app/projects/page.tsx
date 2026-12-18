@@ -1,12 +1,13 @@
 "use client";
 
 import { ArrowLeft, ArrowUpRight, Layers, Lock } from "lucide-react";
+import { MotionConfig } from "motion/react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AmbientBackground } from "@/components/motion/ambient-background";
-import { SmoothScrollProvider } from "@/components/motion/smooth-scroll";
+import { SmoothScrollProvider, useLenisScroll } from "@/components/motion/smooth-scroll";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { ProjectPreview } from "@/components/portfolio/project-preview";
 import { GitHubIcon } from "@/components/portfolio/social-icons";
@@ -18,9 +19,14 @@ const ProjectDrawer = dynamic(
   { ssr: false }
 );
 
-export default function ProjectsArchivePage() {
+function ProjectsArchiveContent() {
+  const { setScrollPaused } = useLenisScroll();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [drawerMounted, setDrawerMounted] = useState(false);
+
+  useEffect(() => {
+    setScrollPaused(Boolean(selectedProject));
+  }, [selectedProject, setScrollPaused]);
 
   function openProject(project: Project) {
     setDrawerMounted(true);
@@ -28,7 +34,7 @@ export default function ProjectsArchivePage() {
   }
 
   return (
-    <SmoothScrollProvider>
+    <MotionConfig reducedMotion="user">
       <AmbientBackground />
 
       {drawerMounted && (
@@ -209,6 +215,14 @@ export default function ProjectsArchivePage() {
           </section>
         </div>
       </div>
+    </MotionConfig>
+  );
+}
+
+export default function ProjectsArchivePage() {
+  return (
+    <SmoothScrollProvider>
+      <ProjectsArchiveContent />
     </SmoothScrollProvider>
   );
 }

@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   },
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);if(location.pathname==='/'){window.setTimeout(function(){if(!window.__INTRO_HYDRATED__)document.documentElement.classList.add('intro-timeout');},2350);}}catch(e){}})();`;
 
 export default function RootLayout({
   children,

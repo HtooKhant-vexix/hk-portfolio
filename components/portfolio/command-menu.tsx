@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Code2, FileText, FolderGit2, GraduationCap, Mail, Terminal, User } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useLenisScroll } from "@/components/motion/smooth-scroll";
 import { ARCHIVE_PROJECTS, PROFILE, PROJECTS } from "@/data/portfolio";
 import type { Project } from "@/types/portfolio";
 
@@ -24,6 +25,7 @@ export function CommandMenu({
   onNavigate,
 }: CommandMenuProps) {
   const router = useRouter();
+  const { scrollTo } = useLenisScroll();
   useEffect(() => {
     if (!open) return;
     function handleKeyDown(e: KeyboardEvent) {
@@ -40,7 +42,7 @@ export function CommandMenu({
     onOpenChange(false);
     onNavigate?.();
     requestAnimationFrame(() => {
-      document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+      scrollTo(hash);
     });
   }
 
@@ -133,6 +135,7 @@ export function CommandMenu({
                       key={project.id}
                       onSelect={() => {
                         onOpenChange(false);
+                        onNavigate?.();
                         onSelectProject(project);
                       }}
                       className="flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm text-ink aria-selected:bg-surface-hover dark:aria-selected:bg-zinc-800"

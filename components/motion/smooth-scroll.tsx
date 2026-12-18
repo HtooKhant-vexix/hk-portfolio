@@ -16,11 +16,22 @@ const fallbackScrollY = motionValue(0);
 const fallbackProgress = motionValue(0);
 const fallbackVelocity = motionValue(0);
 
+function nativeScrollTo(target: string | number | HTMLElement) {
+  if (typeof window === "undefined") return;
+  if (typeof target === "number") {
+    window.scrollTo({ top: target, behavior: "smooth" });
+  } else if (typeof target === "string") {
+    document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+  } else {
+    target.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
 const LenisContext = createContext<LenisContextValue>({
   scrollY: fallbackScrollY,
   scrollProgress: fallbackProgress,
   scrollVelocity: fallbackVelocity,
-  scrollTo: () => {},
+  scrollTo: nativeScrollTo,
   setScrollPaused: () => {},
 });
 
@@ -46,41 +57,65 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
   useEffect(() => {
     const lenis = new Lenis({
-      lerp: 0.13,
+      lerp: 0.2,
       smoothWheel: true,
       autoRaf: true,
-      anchors: true,
+      anchors: false,
       allowNestedScroll: true,
       respectReducedMotion: true,
     });
 
     lenisRef.current = lenis;
 
+    let cachedMaxScroll = 1;
+    let lastNativeY = -1;
+
+    const updateMaxScroll = () => {
+      cachedMaxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+    };
+
     const unsubscribe = lenis.on("scroll", (instance) => {
+      lastNativeY = instance.scroll;
       scrollY.set(instance.scroll);
       scrollProgress.set(instance.progress);
       rawVelocity.set(instance.velocity);
     });
 
-    // Ensure touch/mobile native momentum scroll (where Lenis syncTouch is off) still drives parallax smoothly
+    // Ensure touch/mobile native momentum scroll (where Lenis syncTouch is off) drives parallax without layout thrashing
     const syncNativeScroll = () => {
       if (lenis.isScrolling) return;
       const top = window.scrollY;
+      if (top === lastNativeY) return;
+      lastNativeY = top;
       scrollY.set(top);
-      const maxScroll = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-      scrollProgress.set(Math.min(1, Math.max(0, top / maxScroll)));
+      scrollProgress.set(Math.min(1, Math.max(0, top / cachedMaxScroll)));
     };
 
+    const handleResize = () => {
+      updateMaxScroll();
+      lastNativeY = -1;
+      syncNativeScroll();
+    };
+
+    updateMaxScroll();
     syncNativeScroll();
+
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(handleResize)
+        : null;
+    ro?.observe(document.body);
+
     window.addEventListener("scroll", syncNativeScroll, { passive: true });
-    window.addEventListener("resize", syncNativeScroll, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
 
     return () => {
+      ro?.disconnect();
       window.removeEventListener("scroll", syncNativeScroll);
-      window.removeEventListener("resize", syncNativeScroll);
+      window.removeEventListener("resize", handleResize);
       unsubscribe();
       lenis.destroy();
       lenisRef.current = null;
@@ -100,17 +135,11 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const scrollTo = useCallback((target: string | number | HTMLElement) => {
     const lenis = lenisRef.current;
     if (lenis) {
-      lenis.scrollTo(target, { duration: 1.05 });
+      lenis.scrollTo(target, { duration: 1.05, force: true });
       return;
     }
 
-    if (typeof target === "number") {
-      window.scrollTo({ top: target, behavior: "smooth" });
-    } else if (typeof target === "string") {
-      document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
-    } else {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
+    nativeScrollTo(target);
   }, []);
 
   const setScrollPaused = useCallback((nextPaused: boolean) => {

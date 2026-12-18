@@ -118,10 +118,12 @@ export function SpotlightCard({
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
+  const spotX = useSpring(mouseX, { stiffness: 320, damping: 32, mass: 0.35 });
+  const spotY = useSpring(mouseY, { stiffness: 320, damping: 32, mass: 0.35 });
   const pillX = useSpring(mouseX, { stiffness: 420, damping: 32, mass: 0.35 });
   const pillY = useSpring(mouseY, { stiffness: 420, damping: 32, mass: 0.35 });
 
-  const spotlightBg = useMotionTemplate`radial-gradient(420px circle at ${mouseX}px ${mouseY}px, rgba(16, 185, 129, 0.16), transparent 78%)`;
+  const spotlightBg = useMotionTemplate`radial-gradient(420px circle at ${spotX}px ${spotY}px, rgba(16, 185, 129, 0.16), transparent 78%)`;
 
   useEffect(() => {
     const el = cardRef.current;
@@ -181,7 +183,7 @@ export function SpotlightCard({
   return (
     <motion.div
       ref={cardRef}
-      initial={{ opacity: 0, y: 18, scale: 0.98 }}
+      initial={{ opacity: 0, y: 18, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: "some", margin: "0px 0px -40px 0px" }}
       exit={{ opacity: 0, scale: 0.97 }}
@@ -201,13 +203,21 @@ export function SpotlightCard({
     >
       {/* Floating Circular Notch Orb cradling in top-right cutout */}
       {notch && (
-        <div
+        <motion.div
           aria-hidden="true"
           style={{ right: 41, top: -21 }}
-          className="pointer-events-none absolute z-30 flex h-[38px] w-[38px] items-center justify-center rounded-full border border-emerald-500/40 bg-surface/95 text-accent shadow-[0_6px_18px_rgba(16,185,129,0.2)] transition-all duration-200 group-hover:scale-105 group-hover:border-emerald-400/80 group-hover:bg-emerald-500/15 group-hover:shadow-[0_0_22px_rgba(16,185,129,0.42)] dark:bg-[#0b1311]/95 dark:text-emerald-300"
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : hovered
+                ? { y: -3, scale: 1.08, rotate: 6 }
+                : { y: 0, scale: 1, rotate: 0 }
+          }
+          transition={{ type: "spring", stiffness: 380, damping: 24, mass: 0.5 }}
+          className="pointer-events-none absolute z-30 flex h-[38px] w-[38px] items-center justify-center rounded-full border border-emerald-500/40 bg-surface/95 text-accent shadow-[0_6px_18px_rgba(16,185,129,0.2)] transition-colors duration-200 group-hover:border-emerald-400/80 group-hover:bg-emerald-500/15 group-hover:shadow-[0_0_22px_rgba(16,185,129,0.42)] dark:bg-[#0b1311]/95 dark:text-emerald-300"
         >
           {orbIcon ?? <Sparkles className="h-4 w-4" />}
-        </div>
+        </motion.div>
       )}
 
       {/* Translucent Notched Card Body (GPU-fast, zero heavy backdrop-blur stacks) */}

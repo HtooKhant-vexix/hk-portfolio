@@ -44,11 +44,25 @@ export function ProjectDrawer({
       ? projects[(currentIndex + 1) % projects.length]
       : null;
 
+  const isOpen = Boolean(project);
+
   useEffect(() => {
-    if (!project) return;
+    if (!isOpen) return;
 
     const previouslyFocused =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus();
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
@@ -62,17 +76,9 @@ export function ProjectDrawer({
       }
     }
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
-    closeButtonRef.current?.focus();
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-      previouslyFocused?.focus();
-    };
-  }, [project, prevProject, nextProject]);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, prevProject, nextProject]);
 
   function switchProject(target: Project) {
     onSelectProject?.(target);

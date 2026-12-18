@@ -66,8 +66,8 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
     offset: ["start end", "end start"],
   });
 
-  const backPlateScrollY = useTransform(scrollYProgress, [0, 1], [16, -16]);
-  const cardY = useTransform(scrollYProgress, [0, 1], [12, -24]);
+  const backPlateScrollY = useTransform(scrollYProgress, [0, 1], [12, -12]);
+  const cardY = useTransform(scrollYProgress, [0, 1], [-8, 24]);
   const imageScrollY = useTransform(scrollYProgress, [0, 1], [-10, 14]);
   const imageScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.06]);
   const sparkleScrollY = useTransform(scrollYProgress, [0, 1], [14, -22]);
@@ -150,11 +150,12 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
   return (
     <motion.div
       ref={stageRef}
+      data-hero-reveal=""
       initial={false}
-      animate={ready ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 26, scale: 0.94 }}
+      animate={ready ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 24, scale: 0.94 }}
       transition={{
-        duration: prefersReducedMotion ? 0.01 : 0.62,
-        delay: ready && !prefersReducedMotion ? 0.12 : 0,
+        duration: prefersReducedMotion ? 0.01 : 0.64,
+        delay: ready && !prefersReducedMotion ? 0.14 : 0,
         ease: EDITORIAL_EASE,
       }}
       onPointerDown={handlePointerDown}
@@ -162,7 +163,7 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
       onPointerUp={handlePointerReset}
       onPointerCancel={handlePointerReset}
       onPointerLeave={handlePointerReset}
-      className="relative mx-auto w-full max-w-[290px] touch-pan-y py-2 will-change-transform sm:max-w-[310px] lg:max-w-[325px]"
+      className="relative mx-auto w-full max-w-[290px] touch-pan-y py-2 sm:max-w-[310px] lg:max-w-[325px]"
     >
       {/* Pre-softened ambient emerald glow under card (zero blur filter pass for smooth mobile FPS) */}
       <div
@@ -198,6 +199,7 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
           {/* Depth Layer 0 (behind card): offset emerald depth plate */}
           <motion.div
             aria-hidden="true"
+            data-hero-reveal=""
             initial={false}
             animate={ready ? { opacity: 1 } : { opacity: 0 }}
             transition={{
@@ -275,10 +277,9 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
           {/* Depth Layer 3: 4-point SVG sparkles */}
           <motion.div
             aria-hidden="true"
+            data-hero-reveal=""
             initial={false}
-            animate={
-              ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }
-            }
+            animate={ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }}
             transition={{
               duration: prefersReducedMotion ? 0.01 : 0.45,
               delay: ready && !prefersReducedMotion ? 0.3 : 0,
@@ -314,6 +315,7 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
 
           <motion.div
             aria-hidden="true"
+            data-hero-reveal=""
             initial={false}
             animate={ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }}
             transition={{
@@ -345,6 +347,7 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
 
           {/* Depth Layer 4: aligned horizontal glass nameplate + UX CTA */}
           <motion.div
+            data-hero-reveal=""
             initial={false}
             animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{
@@ -352,7 +355,7 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
               delay: ready && !prefersReducedMotion ? 0.26 : 0,
               ease: EDITORIAL_EASE,
             }}
-            className="absolute inset-x-3 bottom-3 z-30 will-change-transform"
+            className="absolute inset-x-3 bottom-3 z-30"
           >
             <motion.div
               style={{

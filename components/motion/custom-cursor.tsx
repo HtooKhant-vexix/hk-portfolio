@@ -92,7 +92,7 @@ export function CustomCursor() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[200] hidden motion-reduce:hidden md:block"
+      className="pointer-events-none fixed inset-0 z-[200] motion-reduce:hidden print:hidden"
     >
       {/* Smooth spring trailing halo ring */}
       <motion.div

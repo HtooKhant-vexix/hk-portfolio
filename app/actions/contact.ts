@@ -52,7 +52,7 @@ export async function sendContactMessage(
     };
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return {
       status: "error",
       message: "Please enter a valid email address.",
@@ -94,8 +94,11 @@ export async function sendContactMessage(
 
   try {
     const resend = new Resend(apiKey);
+    const formattedFrom = fromEmail.includes("<")
+      ? fromEmail
+      : `${PROFILE.name} (${siteHost}) <${fromEmail}>`;
     const { error } = await resend.emails.send({
-      from: `${PROFILE.name} (${siteHost}) <${fromEmail}>`,
+      from: formattedFrom,
       to: [toEmail],
       replyTo: email.replace(/[\r\n]+/g, ""),
       subject: `Message from ${subjectName} via ${siteHost}`,

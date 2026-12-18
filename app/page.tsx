@@ -78,6 +78,16 @@ function PortfolioContent() {
   const experienceRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    (window as Window & { __INTRO_HYDRATED__?: boolean }).__INTRO_HYDRATED__ = true;
+  }, []);
+
+  useEffect(() => {
+    if (!introActive) {
+      document.documentElement.classList.remove("intro-timeout");
+    }
+  }, [introActive]);
+
+  useEffect(() => {
     setScrollPaused(commandOpen || Boolean(drawerProject) || archiveOpen);
   }, [commandOpen, drawerProject, archiveOpen, setScrollPaused]);
 
@@ -122,6 +132,7 @@ function PortfolioContent() {
 
   // Lenis scroll-out parallax on Hero
   const heroParallaxY = useTransform(scrollY, [0, 480], [0, -48]);
+  const heroParallaxOpacity = useTransform(scrollY, [0, 520], [1, 0.28]);
   const heroScrollCueOpacity = useTransform(scrollY, [0, 140], [1, 0]);
 
   // Experience timeline vertical scroll rail
@@ -183,7 +194,11 @@ function PortfolioContent() {
         {/* Hero with multi-plane Lenis scroll parallax */}
         <section className="grid grid-cols-1 items-center gap-10 pt-2 lg:grid-cols-[1.15fr_0.85fr]">
           <motion.div
-            style={{ y: prefersReducedMotion ? 0 : heroParallaxY }}
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { y: heroParallaxY, opacity: heroParallaxOpacity }
+            }
             className="min-w-0 space-y-6 will-change-transform"
           >
             <FadeIn immediate ready={!introActive} delay={0.06} yOffset={16}>
@@ -239,7 +254,7 @@ function PortfolioContent() {
               </span>
             </FadeIn>
 
-            <FadeIn immediate ready={!introActive} delay={0.32} yOffset={12}>
+            <FadeIn immediate ready={!introActive} delay={0.28} yOffset={14}>
               <motion.div
                 style={{ opacity: prefersReducedMotion ? 1 : heroScrollCueOpacity }}
                 className="pt-2"
@@ -308,12 +323,16 @@ function PortfolioContent() {
                   className="relative"
                 >
                   {/* Timeline node */}
-                  <span
+                  <motion.span
                     aria-hidden="true"
+                    initial={prefersReducedMotion ? { scale: 1, opacity: 1 } : { scale: 0.55, opacity: 0.35 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true, amount: "some", margin: "0px 0px -60px 0px" }}
+                    transition={{ type: "spring", stiffness: 360, damping: 24, delay: idx * 0.04 }}
                     className="absolute -left-[22px] top-8 z-20 flex h-3 w-3 items-center justify-center rounded-full border border-emerald-500/50 bg-background sm:-left-[26px]"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  </span>
+                  </motion.span>
 
                   <SpotlightCard
                     orbIcon={<Briefcase className="h-4 w-4" />}

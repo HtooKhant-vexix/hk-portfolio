@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionValueEvent } from "motion/react";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { EDITORIAL_EASE } from "@/components/motion/fade-in";
 import { useLenisScroll } from "@/components/motion/smooth-scroll";
 
@@ -17,29 +17,68 @@ const RAIL_SECTIONS = [
 export function SectionRail() {
   const { scrollY, scrollTo } = useLenisScroll();
   const [activeId, setActiveId] = useState<string>("top");
+  const layoutRef = useRef<{
+    scrollHeight: number;
+    sections: Array<{ id: string; top: number }>;
+  }>({ scrollHeight: 0, sections: [] });
 
-  useMotionValueEvent(scrollY, "change", (y) => {
+  const syncActiveSection = useCallback((y: number) => {
     if (y < 180) {
-      if (activeId !== "top") setActiveId("top");
+      setActiveId((prev) => (prev !== "top" ? "top" : prev));
+      return;
+    }
+
+    const { scrollHeight, sections } = layoutRef.current;
+    if (scrollHeight > 0 && y + window.innerHeight >= scrollHeight - 40) {
+      const lastId = RAIL_SECTIONS[RAIL_SECTIONS.length - 1].id;
+      setActiveId((prev) => (prev !== lastId ? lastId : prev));
       return;
     }
 
     const probe = y + window.innerHeight * 0.4;
     let current = "top";
-    for (const section of RAIL_SECTIONS) {
-      if (section.id === "top") continue;
-      const el = document.getElementById(section.id);
-      if (el) {
-        const top = el.getBoundingClientRect().top + y;
-        if (top <= probe) {
-          current = section.id;
-        }
+    for (const section of sections) {
+      if (section.top <= probe) {
+        current = section.id;
       }
     }
-    if (current !== activeId) {
-      setActiveId(current);
-    }
-  });
+    setActiveId((prev) => (prev !== current ? current : prev));
+  }, []);
+
+  useEffect(() => {
+    const measureLayout = () => {
+      const y = window.scrollY;
+      layoutRef.current = {
+        scrollHeight: document.documentElement.scrollHeight,
+        sections: RAIL_SECTIONS.flatMap((section) => {
+          if (section.id === "top") return [];
+          const el = document.getElementById(section.id);
+          return el ? [{ id: section.id, top: el.getBoundingClientRect().top + y }] : [];
+        }),
+      };
+    };
+
+    const handleResize = () => {
+      measureLayout();
+      syncActiveSection(window.scrollY);
+    };
+
+    const raf = requestAnimationFrame(handleResize);
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(handleResize)
+        : null;
+    ro?.observe(document.body);
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro?.disconnect();
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [syncActiveSection]);
+
+  useMotionValueEvent(scrollY, "change", syncActiveSection);
 
   return (
     <aside

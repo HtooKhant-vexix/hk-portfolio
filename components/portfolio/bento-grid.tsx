@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, useTransform } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, useTransform } from "motion/react";
 import { ArrowUpRight, Code2, Command, MapPin } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -108,6 +108,7 @@ export function BentoGrid({ onOpenCommandMenu }: BentoGridProps) {
                       <button
                         key={tab}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => setSkillFilter(tab)}
                         className={`relative rounded-full px-2.5 py-1 font-mono text-[10px] transition-colors ${
                           active ? "text-ink" : "text-ink-muted hover:text-ink"
@@ -163,32 +164,42 @@ export function BentoGrid({ onOpenCommandMenu }: BentoGridProps) {
               </motion.div>
 
               {/* Categorized Stack Grid */}
-              <div
-                className={`grid gap-3 ${
-                  visibleSkillGroups.length === 1 ? "grid-cols-1" : "sm:grid-cols-3"
-                }`}
-              >
-                {visibleSkillGroups.map((group) => (
-                  <div
-                    key={group.category}
-                    className="rounded-xl border border-border bg-background/70 p-3.5"
-                  >
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
-                      {group.category}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={skillFilter}
+                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.22,
+                    ease: EDITORIAL_EASE,
+                  }}
+                  className={`grid gap-3 ${
+                    visibleSkillGroups.length === 1 ? "grid-cols-1" : "sm:grid-cols-3"
+                  }`}
+                >
+                  {visibleSkillGroups.map((group) => (
+                    <div
+                      key={group.category}
+                      className="rounded-xl border border-border bg-background/70 p-3.5"
+                    >
+                      <div className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
+                        {group.category}
+                      </div>
+                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        {group.items.map((skill) => (
+                          <span
+                            key={skill}
+                            className="rounded border border-border bg-surface px-2 py-0.5 font-mono text-[11px] text-ink transition-colors hover:border-emerald-500/40 hover:text-accent-fg"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {group.items.map((skill) => (
-                        <span
-                          key={skill}
-                          className="rounded border border-border bg-surface px-2 py-0.5 font-mono text-[11px] text-ink transition-colors hover:border-emerald-500/40 hover:text-accent-fg"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </motion.div>
+              </AnimatePresence>
             </div>
           </SpotlightCard>
         </FadeIn>

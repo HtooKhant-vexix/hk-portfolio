@@ -57,32 +57,65 @@ export function Navbar({ ready = true, onOpenCommandMenu }: NavbarProps) {
   }
 
   useEffect(() => {
+    let sectionOffsets: Array<{ id: string; top: number }> = [];
+    let scrollHeight = 0;
+
+    const measureLayout = () => {
+      const y = window.scrollY;
+      scrollHeight = document.documentElement.scrollHeight;
+      sectionOffsets = NAV_LINKS.flatMap((link) => {
+        const el = document.getElementById(link.id);
+        return el ? [{ id: link.id, top: el.getBoundingClientRect().top + y }] : [];
+      });
+    };
+
     function handleScroll() {
       const y = window.scrollY;
-      setScrolled(y > 24);
+      const nextScrolled = y > 24;
+      setScrolled((prev) => (prev !== nextScrolled ? nextScrolled : prev));
 
       if (y < 140) {
-        setActiveId(null);
+        setActiveId((prev) => (prev !== null ? null : prev));
+        return;
+      }
+
+      if (scrollHeight > 0 && y + window.innerHeight >= scrollHeight - 40) {
+        const lastId = NAV_LINKS[NAV_LINKS.length - 1].id;
+        setActiveId((prev) => (prev !== lastId ? lastId : prev));
         return;
       }
 
       const probe = y + window.innerHeight * 0.35;
       let current: string | null = null;
-      for (const link of NAV_LINKS) {
-        const el = document.getElementById(link.id);
-        if (el) {
-          const top = el.getBoundingClientRect().top + y;
-          if (top <= probe) {
-            current = link.id;
-          }
+      for (const section of sectionOffsets) {
+        if (section.top <= probe) {
+          current = section.id;
         }
       }
-      setActiveId(current);
+      setActiveId((prev) => (prev !== current ? current : prev));
     }
 
+    const handleResize = () => {
+      measureLayout();
+      handleScroll();
+    };
+
+    measureLayout();
     handleScroll();
+
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(handleResize)
+        : null;
+    ro?.observe(document.body);
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
   const activeLink = NAV_LINKS.find((link) => link.id === activeId);
@@ -105,20 +138,21 @@ export function Navbar({ ready = true, onOpenCommandMenu }: NavbarProps) {
       </AnimatePresence>
 
       <motion.header
+        data-hero-reveal=""
         initial={false}
-        animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
+        animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -16 }}
         transition={
           prefersReducedMotion
             ? { duration: 0.01 }
-            : { duration: 0.5, ease: EDITORIAL_EASE, delay: ready ? 0.08 : 0 }
+            : { duration: 0.5, ease: EDITORIAL_EASE, delay: ready ? 0.04 : 0 }
         }
-        className="sticky top-0 z-40 px-4 pt-3 sm:pt-4 will-change-transform"
+        className="sticky top-0 z-40 px-4 pt-3 sm:pt-4"
       >
         <div
-          className={`mx-auto flex h-13 max-w-5xl items-center justify-between gap-2 rounded-full border px-3.5 transition-all duration-300 sm:px-4 ${
+          className={`mx-auto flex h-13 max-w-5xl items-center justify-between gap-2 rounded-full border px-3.5 transition-[background-color,border-color,box-shadow] duration-300 sm:px-4 ${
             scrolled || mobileOpen
-              ? "border-border bg-surface/90 shadow-[0_14px_40px_-14px_rgba(0,0,0,0.18)] backdrop-blur-xl dark:border-zinc-800/90 dark:shadow-[0_14px_40px_-12px_rgba(0,0,0,0.75)]"
-              : "border-border/80 bg-surface/75 shadow-xs backdrop-blur-md dark:bg-background/75"
+              ? "border-border bg-surface/94 shadow-[0_14px_40px_-14px_rgba(0,0,0,0.18)] backdrop-blur-md dark:border-zinc-800/90 dark:shadow-[0_14px_40px_-12px_rgba(0,0,0,0.75)]"
+              : "border-border/80 bg-surface/80 shadow-xs backdrop-blur-sm dark:bg-background/80"
           }`}
         >
           <a
