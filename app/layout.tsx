@@ -1,4 +1,5 @@
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { CustomCursor } from "@/components/motion/custom-cursor";
@@ -89,6 +90,7 @@ export default function RootLayout({
         <CustomCursor />
         {children}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
