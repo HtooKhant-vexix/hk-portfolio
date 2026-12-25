@@ -100,8 +100,7 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
       handleScroll();
     };
 
-    measureLayout();
-    handleScroll();
+    const raf = requestAnimationFrame(handleResize);
 
     const ro =
       typeof ResizeObserver !== "undefined"
@@ -112,6 +111,7 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize, { passive: true });
     return () => {
+      cancelAnimationFrame(raf);
       ro?.disconnect();
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);

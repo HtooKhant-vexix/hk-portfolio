@@ -230,8 +230,7 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
                   src={heroPortrait}
                   alt="Htoo Aung Khant — Full-Stack Software Developer"
                   fill
-                  loading="eager"
-                  fetchPriority="high"
+                  preload
                   quality={85}
                   placeholder="blur"
                   sizes="(max-width: 640px) 300px, 340px"

@@ -70,8 +70,8 @@ function BangkokClock() {
   }, []);
 
   return (
-    <span className="font-mono text-xs text-ink-subtle">
-      Bangkok {time ? `${time} ICT` : "ICT"}
+    <span className="font-mono text-xs text-ink-subtle tabular-nums">
+      Bangkok {time ? `${time} ICT` : "--:-- ICT"}
     </span>
   );
 }
@@ -108,6 +108,26 @@ function PortfolioContent() {
     const guard = window.setTimeout(() => setIntroActive(false), 1800);
     return () => window.clearTimeout(guard);
   }, [introActive]);
+
+  // Idle-prefetch interactive modal/drawer chunks after load so first click has minimal INP
+  useEffect(() => {
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const prefetchModals = () => {
+      void import("@/components/portfolio/command-menu");
+      void import("@/components/portfolio/project-drawer");
+      void import("@/components/portfolio/archive-projects-drawer");
+    };
+
+    if (typeof win.requestIdleCallback === "function") {
+      const id = win.requestIdleCallback(prefetchModals, { timeout: 2000 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(prefetchModals, 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Global Cmd/Ctrl+K shortcut triggers lazy-loaded CommandMenu chunk on demand
   useEffect(() => {
@@ -196,7 +216,7 @@ function PortfolioContent() {
       {archiveMounted && (
         <ArchiveProjectsDrawer open={archiveOpen} onClose={handleCloseArchive} />
       )}
-      <BackToTop hidden={introActive || commandOpen || Boolean(drawerProject) || archiveOpen} />
+      <BackToTop hidden={commandOpen || Boolean(drawerProject) || archiveOpen} />
 
       <main
         id="main-content"
@@ -301,7 +321,7 @@ function PortfolioContent() {
         <ProjectsSection
           onSelectProject={handleSelectProject}
           onOpenArchive={handleOpenArchive}
-          hideFloatingPill={introActive || commandOpen || Boolean(drawerProject) || archiveOpen}
+          hideFloatingPill={commandOpen || Boolean(drawerProject) || archiveOpen}
         />
 
         {/* Work Experience with Scroll-Scrubbed Timeline Rail */}

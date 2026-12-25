@@ -1,26 +1,29 @@
 "use client";
 
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { useEffect, useRef, useState } from "react";
-import { EDITORIAL_EASE } from "@/components/motion/fade-in";
+import { useEffect, useRef } from "react";
 
 type CursorVariant = "default" | "interactive" | "card" | "text";
 
 export function CustomCursor() {
   const prefersReducedMotion = useReducedMotion();
-  const [visible, setVisible] = useState(false);
-  const [pressed, setPressed] = useState(false);
-  const [variant, setVariant] = useState<CursorVariant>("default");
   const visibleRef = useRef(false);
   const variantRef = useRef<CursorVariant>("default");
+  const lastTargetRef = useRef<EventTarget | null>(null);
 
-  // Raw coordinates for 0ms-lag pointer tip
+  // Raw coordinates for 0ms-lag pointer tip (zero React state updates for lowest INP)
   const rawX = useMotionValue(-100);
   const rawY = useMotionValue(-100);
 
-  // Smooth spring coordinates for the trailing ring
+  // Smooth spring coordinates for the trailing halo ring
   const ringX = useSpring(rawX, { stiffness: 360, damping: 28, mass: 0.4 });
   const ringY = useSpring(rawY, { stiffness: 360, damping: 28, mass: 0.4 });
+
+  // Compositor-only MotionValues driven directly without React re-renders on clicks/hovers
+  const pointerOpacity = useMotionValue(0);
+  const ringOpacity = useMotionValue(0);
+  const pointerScale = useSpring(1, { stiffness: 520, damping: 30, mass: 0.3 });
+  const ringScale = useSpring(1, { stiffness: 360, damping: 26, mass: 0.4 });
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -37,37 +40,61 @@ export function CustomCursor() {
       return "default";
     }
 
+    function applyVisuals(nextVariant: CursorVariant, isPressed: boolean, isVisible: boolean) {
+      const showPointer = isVisible && nextVariant !== "text";
+      const showRing = showPointer && nextVariant !== "card";
+
+      pointerOpacity.set(showPointer ? 1 : 0);
+      ringOpacity.set(showRing ? (nextVariant === "interactive" ? 0.9 : 0.45) : 0);
+      pointerScale.set(isPressed ? 0.86 : nextVariant === "interactive" ? 1.08 : 1);
+      ringScale.set(isPressed ? 0.78 : nextVariant === "interactive" ? 1.45 : 1);
+    }
+
+    let pressed = false;
+
     function handlePointerMove(e: PointerEvent) {
       if (e.pointerType !== "mouse") return;
       rawX.set(e.clientX);
       rawY.set(e.clientY);
 
+      let changed = false;
       if (!visibleRef.current) {
         visibleRef.current = true;
         root.classList.add("custom-cursor-active");
-        setVisible(true);
+        changed = true;
       }
 
-      const nextVariant = detectVariant(e.target);
-      if (nextVariant !== variantRef.current) {
-        variantRef.current = nextVariant;
-        setVariant(nextVariant);
+      if (e.target !== lastTargetRef.current) {
+        lastTargetRef.current = e.target;
+        const nextVariant = detectVariant(e.target);
+        if (nextVariant !== variantRef.current) {
+          variantRef.current = nextVariant;
+          changed = true;
+        }
+      }
+
+      if (changed) {
+        applyVisuals(variantRef.current, pressed, visibleRef.current);
       }
     }
 
     function handlePointerDown(e: PointerEvent) {
       if (e.pointerType !== "mouse") return;
-      setPressed(true);
+      pressed = true;
+      applyVisuals(variantRef.current, pressed, visibleRef.current);
     }
 
     function handlePointerUp() {
-      setPressed(false);
+      if (!pressed) return;
+      pressed = false;
+      applyVisuals(variantRef.current, pressed, visibleRef.current);
     }
 
     function handleMouseLeave() {
       if (visibleRef.current) {
         visibleRef.current = false;
-        setVisible(false);
+        lastTargetRef.current = null;
+        applyVisuals(variantRef.current, pressed, false);
       }
     }
 
@@ -78,16 +105,16 @@ export function CustomCursor() {
 
     return () => {
       visibleRef.current = false;
+      lastTargetRef.current = null;
       root.classList.remove("custom-cursor-active");
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("pointerup", handlePointerUp);
       document.documentElement.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, [prefersReducedMotion, rawX, rawY]);
+  }, [prefersReducedMotion, rawX, rawY, pointerOpacity, ringOpacity, pointerScale, ringScale]);
 
-  const showPointer = !prefersReducedMotion && visible && variant !== "text";
-  const showRing = showPointer && variant !== "card";
+  if (prefersReducedMotion) return null;
 
   return (
     <div
@@ -96,23 +123,13 @@ export function CustomCursor() {
     >
       {/* Smooth spring trailing halo ring */}
       <motion.div
-        style={{ x: ringX, y: ringY }}
-        animate={{
-          opacity: showRing ? (variant === "interactive" ? 0.9 : 0.45) : 0,
-          scale: pressed ? 0.78 : variant === "interactive" ? 1.45 : 1,
-        }}
-        transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+        style={{ x: ringX, y: ringY, opacity: ringOpacity, scale: ringScale }}
         className="absolute left-0 top-0 -ml-3.5 -mt-3.5 h-7 w-7 rounded-full border border-emerald-500/70 bg-emerald-500/10 will-change-transform"
       />
 
       {/* Crisp geometric pointer icon (0ms lag at pointer tip) */}
       <motion.div
-        style={{ x: rawX, y: rawY }}
-        animate={{
-          opacity: showPointer ? 1 : 0,
-          scale: pressed ? 0.86 : variant === "interactive" ? 1.08 : 1,
-        }}
-        transition={{ duration: 0.14, ease: EDITORIAL_EASE }}
+        style={{ x: rawX, y: rawY, opacity: pointerOpacity, scale: pointerScale }}
         className="absolute left-0 top-0 -ml-[2px] -mt-[2px] will-change-transform drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
       >
         <svg

@@ -182,27 +182,25 @@ export function ProjectsSection({
         </div>
       </FadeIn>
 
-      <div className="grid grid-cols-1 gap-x-4 gap-y-6 pt-3 sm:gap-y-7 sm:pt-4 md:grid-cols-2">
-        <AnimatePresence mode="popLayout" initial={false}>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={activeCategory}
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.18,
+            ease: EDITORIAL_EASE,
+          }}
+          className="grid grid-cols-1 gap-x-4 gap-y-6 pt-3 sm:gap-y-7 sm:pt-4 md:grid-cols-2"
+        >
           {filteredProjects.map((project, idx) => {
             const counter = `${String(idx + 1).padStart(2, "0")}/${String(
               filteredProjects.length
             ).padStart(2, "0")}`;
 
             return (
-              <motion.div
-                key={project.id}
-                layout="position"
-                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-                transition={{
-                  layout: { type: "spring", stiffness: 320, damping: 30 },
-                  duration: prefersReducedMotion ? 0 : 0.25,
-                  ease: EDITORIAL_EASE,
-                }}
-                className="h-full min-w-0"
-              >
+              <div key={project.id} className="h-full min-w-0">
                 <SpotlightCard
                   onClick={() => handleSelectProject(project)}
                   onHoverChange={(hovered) => setHoveredIndex(hovered ? idx : null)}
@@ -300,24 +298,12 @@ export function ProjectsSection({
                     </div>
                   </div>
                 </SpotlightCard>
-              </motion.div>
+              </div>
             );
           })}
         {/* Dedicated Explore Archive Drawer Card (balances 2x2 grid with matching 16:9 collage preview) */}
         {activeCategory === "All" && (
-          <motion.div
-            key="projects-archive-cta"
-            layout="position"
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-            transition={{
-              layout: { type: "spring", stiffness: 320, damping: 30 },
-              duration: prefersReducedMotion ? 0 : 0.25,
-              ease: EDITORIAL_EASE,
-            }}
-            className="h-full min-w-0"
-          >
+          <div key="projects-archive-cta" className="h-full min-w-0">
             <SpotlightCard
               orbIcon={<FolderGit2 className="h-4 w-4" />}
               className="flex flex-col !p-0"
@@ -424,10 +410,10 @@ export function ProjectsSection({
                 </div>
               </div>
             </SpotlightCard>
-          </motion.div>
+          </div>
         )}
-        </AnimatePresence>
-      </div>
+        </motion.div>
+      </AnimatePresence>
 
       {/* Floating Bottom Project Progress Pill */}
       <AnimatePresence>
