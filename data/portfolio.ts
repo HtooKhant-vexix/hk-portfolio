@@ -371,7 +371,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: "Systems, IoT & Cloud",
     items: [
-      "C (42 Norm)",
       "Python",
       "Linux (TCP/IP)",
       "MQTT & Modbus / Serial",

@@ -31,7 +31,6 @@ const MARQUEE_ROW_TWO = [
   "MongoDB",
   "Redis",
   "Prisma",
-  "C (42 Norm)",
   "AWS EC2",
   "MQTT & Modbus",
   "Docker",
