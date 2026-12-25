@@ -19,29 +19,14 @@ export function FadeIn({
   delay = 0,
   className,
   immediate = false,
-  ready = true,
-  yOffset = 22,
 }: FadeInProps) {
   const prefersReducedMotion = useReducedMotion();
 
-  const hiddenState = { opacity: 0, y: yOffset, scale: 0.98 };
-  const visibleState = { opacity: 1, y: 0, scale: 1 };
-
-  const transition = prefersReducedMotion
-    ? { duration: 0.01 }
-    : { duration: 0.58, ease: EDITORIAL_EASE, delay: ready ? delay : 0 };
-
   if (immediate) {
     return (
-      <motion.div
-        data-hero-reveal=""
-        initial={false}
-        animate={ready ? visibleState : hiddenState}
-        transition={transition}
-        className={className}
-      >
+      <div data-hero-reveal="" className={className}>
         {children}
-      </motion.div>
+      </div>
     );
   }
 

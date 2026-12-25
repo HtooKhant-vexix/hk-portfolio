@@ -143,7 +143,6 @@ export function SpotlightCard({
       rafId = requestAnimationFrame(measure);
     };
 
-    measure();
     const ro = new ResizeObserver(scheduleMeasure);
     ro.observe(el);
     return () => {

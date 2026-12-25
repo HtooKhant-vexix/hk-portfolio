@@ -152,7 +152,7 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
       ref={stageRef}
       data-hero-reveal=""
       initial={false}
-      animate={ready ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 24, scale: 0.94 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
       transition={{
         duration: prefersReducedMotion ? 0.01 : 0.64,
         delay: ready && !prefersReducedMotion ? 0.14 : 0,
@@ -201,7 +201,7 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
             aria-hidden="true"
             data-hero-reveal=""
             initial={false}
-            animate={ready ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{
               duration: prefersReducedMotion ? 0.01 : 0.5,
               delay: ready && !prefersReducedMotion ? 0.22 : 0,
@@ -231,7 +231,8 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
                   alt="Htoo Aung Khant — Full-Stack Software Developer"
                   fill
                   loading="eager"
-                  quality={95}
+                  fetchPriority="high"
+                  quality={85}
                   placeholder="blur"
                   sizes="(max-width: 640px) 300px, 340px"
                   className="object-cover object-center"
@@ -279,7 +280,7 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
             aria-hidden="true"
             data-hero-reveal=""
             initial={false}
-            animate={ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{
               duration: prefersReducedMotion ? 0.01 : 0.45,
               delay: ready && !prefersReducedMotion ? 0.3 : 0,
@@ -317,7 +318,7 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
             aria-hidden="true"
             data-hero-reveal=""
             initial={false}
-            animate={ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{
               duration: prefersReducedMotion ? 0.01 : 0.45,
               delay: ready && !prefersReducedMotion ? 0.34 : 0,
@@ -349,7 +350,7 @@ export function HeroParallax({ ready }: HeroParallaxProps) {
           <motion.div
             data-hero-reveal=""
             initial={false}
-            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: prefersReducedMotion ? 0.01 : 0.5,
               delay: ready && !prefersReducedMotion ? 0.26 : 0,

@@ -10,7 +10,7 @@ interface IntroOverlayProps {
   onFinish: () => void;
 }
 
-const INTRO_DURATION_MS = 820;
+const INTRO_DURATION_MS = 220;
 
 export function IntroOverlay({ active, onFinish }: IntroOverlayProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -52,8 +52,8 @@ export function IntroOverlay({ active, onFinish }: IntroOverlayProps) {
       const nextProgress = elapsed >= INTRO_DURATION_MS - 110 ? 100 : Math.round(eased * 100);
       setProgress(nextProgress);
 
-      // Overlap landing reveal by ~110ms so Navbar + Hero rise underneath as the curtain lifts
-      if (!handoffTriggered && elapsed >= INTRO_DURATION_MS - 110) {
+      // Overlap landing reveal so Hero + Navbar are already ready as the curtain lifts
+      if (!handoffTriggered && elapsed >= INTRO_DURATION_MS - 60) {
         handoffTriggered = true;
         onFinishRef.current();
         return;
@@ -89,14 +89,14 @@ export function IntroOverlay({ active, onFinish }: IntroOverlayProps) {
           onClick={() => onFinishRef.current()}
           onTouchEnd={() => onFinishRef.current()}
           onWheel={() => onFinishRef.current()}
-          initial={{ y: 0, opacity: 1 }}
+          initial={{ y: 0, opacity: 0.94 }}
           exit={
             prefersReducedMotion
-              ? { opacity: 0, transition: { duration: 0.15 } }
+              ? { opacity: 0, transition: { duration: 0.12 } }
               : {
                   y: "-100%",
-                  opacity: 0.96,
-                  transition: { duration: 0.56, ease: EDITORIAL_EASE },
+                  opacity: 0.9,
+                  transition: { duration: 0.38, ease: EDITORIAL_EASE },
                 }
           }
           className="intro-failsafe fixed inset-0 z-[100] flex h-dvh w-screen cursor-pointer flex-col items-center justify-center overflow-hidden bg-background px-6 select-none will-change-transform"
