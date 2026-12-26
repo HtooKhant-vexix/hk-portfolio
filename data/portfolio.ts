@@ -307,7 +307,6 @@ export const EDUCATION: EducationItem[] = [
     location: "Bangkok, Thailand",
     period: "Jul 2026 — Present",
     highlights: [
-      "Advancing through Milestone 2 (push_swap) after completing libft, ft_printf, get_next_line, and Born2beRoot.",
       "Peer-evaluated C and Unix systems engineering focused on memory safety, algorithmic complexity, and shell administration.",
     ],
   },
