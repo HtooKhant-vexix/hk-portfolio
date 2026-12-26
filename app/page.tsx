@@ -14,26 +14,15 @@ import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { ScrollQuote } from "@/components/motion/scroll-quote";
 import { SmoothScrollProvider, useLenisScroll } from "@/components/motion/smooth-scroll";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
+import { BentoGrid } from "@/components/portfolio/bento-grid";
+import { ContactSection } from "@/components/portfolio/contact-section";
 import { HeroParallax } from "@/components/portfolio/hero-parallax";
 import { Navbar } from "@/components/portfolio/navbar";
+import { ProjectsSection } from "@/components/portfolio/projects-section";
 import { SectionRail } from "@/components/portfolio/section-rail";
 import { GitHubIcon, LinkedInIcon } from "@/components/portfolio/social-icons";
 import { CERTIFICATIONS, EDUCATION, EXPERIENCE, PROFILE, PROJECTS } from "@/data/portfolio";
 import type { Project } from "@/types/portfolio";
-
-// Code-split below-the-fold sections while preserving full SSR HTML (zero CLS, faster Hero hydration)
-const BentoGrid = dynamic(
-  () => import("@/components/portfolio/bento-grid").then((m) => m.BentoGrid),
-  { ssr: true }
-);
-const ProjectsSection = dynamic(
-  () => import("@/components/portfolio/projects-section").then((m) => m.ProjectsSection),
-  { ssr: true }
-);
-const ContactSection = dynamic(
-  () => import("@/components/portfolio/contact-section").then((m) => m.ContactSection),
-  { ssr: true }
-);
 
 // Lazy-load heavy overlay modals & cmdk dependency on demand
 const CommandMenu = dynamic(
@@ -70,8 +59,8 @@ function BangkokClock() {
   }, []);
 
   return (
-    <span className="font-mono text-xs text-ink-subtle tabular-nums">
-      Bangkok {time ? `${time} ICT` : "--:-- ICT"}
+    <span className="font-mono text-xs text-ink-subtle">
+      Bangkok {time ? `${time} ICT` : "ICT"}
     </span>
   );
 }
@@ -108,26 +97,6 @@ function PortfolioContent() {
     const guard = window.setTimeout(() => setIntroActive(false), 1800);
     return () => window.clearTimeout(guard);
   }, [introActive]);
-
-  // Idle-prefetch interactive modal/drawer chunks after load so first click has minimal INP
-  useEffect(() => {
-    const win = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    const prefetchModals = () => {
-      void import("@/components/portfolio/command-menu");
-      void import("@/components/portfolio/project-drawer");
-      void import("@/components/portfolio/archive-projects-drawer");
-    };
-
-    if (typeof win.requestIdleCallback === "function") {
-      const id = win.requestIdleCallback(prefetchModals, { timeout: 2000 });
-      return () => win.cancelIdleCallback?.(id);
-    }
-    const timer = window.setTimeout(prefetchModals, 1200);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   // Global Cmd/Ctrl+K shortcut triggers lazy-loaded CommandMenu chunk on demand
   useEffect(() => {
@@ -216,7 +185,7 @@ function PortfolioContent() {
       {archiveMounted && (
         <ArchiveProjectsDrawer open={archiveOpen} onClose={handleCloseArchive} />
       )}
-      <BackToTop hidden={commandOpen || Boolean(drawerProject) || archiveOpen} />
+      <BackToTop hidden={introActive || commandOpen || Boolean(drawerProject) || archiveOpen} />
 
       <main
         id="main-content"
@@ -321,7 +290,7 @@ function PortfolioContent() {
         <ProjectsSection
           onSelectProject={handleSelectProject}
           onOpenArchive={handleOpenArchive}
-          hideFloatingPill={commandOpen || Boolean(drawerProject) || archiveOpen}
+          hideFloatingPill={introActive || commandOpen || Boolean(drawerProject) || archiveOpen}
         />
 
         {/* Work Experience with Scroll-Scrubbed Timeline Rail */}

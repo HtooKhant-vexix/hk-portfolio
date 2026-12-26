@@ -34,7 +34,7 @@ const NAV_LINKS = [
   { href: "#contact", id: "contact", label: "Contact", icon: Mail },
 ] as const;
 
-export function Navbar({ onOpenCommandMenu }: NavbarProps) {
+export function Navbar({ ready = true, onOpenCommandMenu }: NavbarProps) {
   const prefersReducedMotion = useReducedMotion();
   const { scrollTo } = useLenisScroll();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -100,7 +100,8 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
       handleScroll();
     };
 
-    const raf = requestAnimationFrame(handleResize);
+    measureLayout();
+    handleScroll();
 
     const ro =
       typeof ResizeObserver !== "undefined"
@@ -111,7 +112,6 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize, { passive: true });
     return () => {
-      cancelAnimationFrame(raf);
       ro?.disconnect();
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
@@ -137,8 +137,15 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
         )}
       </AnimatePresence>
 
-      <header
+      <motion.header
         data-hero-reveal=""
+        initial={false}
+        animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -16 }}
+        transition={
+          prefersReducedMotion
+            ? { duration: 0.01 }
+            : { duration: 0.5, ease: EDITORIAL_EASE, delay: ready ? 0.04 : 0 }
+        }
         className="sticky top-0 z-40 px-4 pt-3 sm:pt-4"
       >
         <div
@@ -191,17 +198,12 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
           </nav>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {/* Compact mobile active-section hint pill when scrolled (fixed width prevents CLS) */}
-            <span
-              aria-hidden={!activeLink || mobileOpen}
-              className={`hidden w-[78px] justify-center truncate rounded-full border px-2 py-1 font-mono text-[10px] transition-opacity duration-200 min-[390px]:inline-flex md:hidden ${
-                activeLink && !mobileOpen
-                  ? "border-emerald-500/25 bg-emerald-500/10 text-accent-fg opacity-100"
-                  : "pointer-events-none border-transparent bg-transparent text-transparent opacity-0"
-              }`}
-            >
-              {activeLink?.label ?? "Intro"}
-            </span>
+            {/* Compact mobile active-section hint pill when scrolled */}
+            {activeLink && !mobileOpen && (
+              <span className="hidden rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] text-accent-fg min-[370px]:inline-flex md:hidden">
+                {activeLink.label}
+              </span>
+            )}
 
             <Link
               href="/resume"
@@ -368,7 +370,7 @@ export function Navbar({ onOpenCommandMenu }: NavbarProps) {
             </motion.nav>
           )}
         </AnimatePresence>
-      </header>
+      </motion.header>
     </>
   );
 }

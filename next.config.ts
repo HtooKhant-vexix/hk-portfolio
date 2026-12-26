@@ -5,10 +5,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "*.local"],
   images: {
-    qualities: [75, 85, 90, 95],
-  },
-  experimental: {
-    optimizePackageImports: ["motion", "lucide-react"],
+    qualities: [75, 90, 95],
   },
   turbopack: {
     root: path.resolve(__dirname),

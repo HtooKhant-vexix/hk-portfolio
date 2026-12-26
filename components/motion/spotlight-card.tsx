@@ -112,7 +112,6 @@ export function SpotlightCard({
   const gradId = `notch-stroke-${rawId}`;
 
   const cardRef = useRef<HTMLDivElement>(null);
-  const rectRef = useRef<{ left: number; top: number } | null>(null);
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
   const [hovered, setHovered] = useState(false);
 
@@ -144,6 +143,7 @@ export function SpotlightCard({
       rafId = requestAnimationFrame(measure);
     };
 
+    measure();
     const ro = new ResizeObserver(scheduleMeasure);
     ro.observe(el);
     return () => {
@@ -152,24 +152,19 @@ export function SpotlightCard({
     };
   }, []);
 
-  function handleMouseMove({ clientX, clientY }: MouseEvent<HTMLDivElement>) {
-    const rect = rectRef.current;
-    if (!rect) return;
-    mouseX.set(clientX - rect.left);
-    mouseY.set(clientY - rect.top);
+  function handleMouseMove({ currentTarget, clientX, clientY }: MouseEvent<HTMLDivElement>) {
+    const { left, top } = currentTarget.getBoundingClientRect();
+    mouseX.set(clientX - left);
+    mouseY.set(clientY - top);
   }
 
   function handleMouseEnter(e: MouseEvent<HTMLDivElement>) {
-    const { left, top } = e.currentTarget.getBoundingClientRect();
-    rectRef.current = { left, top };
-    mouseX.set(e.clientX - left);
-    mouseY.set(e.clientY - top);
+    handleMouseMove(e);
     setHovered(true);
     onHoverChange?.(true);
   }
 
   function handleMouseLeave() {
-    rectRef.current = null;
     setHovered(false);
     onHoverChange?.(false);
   }
@@ -228,8 +223,8 @@ export function SpotlightCard({
       {/* Translucent Notched Card Body (GPU-fast, zero heavy backdrop-blur stacks) */}
       <div
         style={notchedPath ? { clipPath: `url(#${clipId})` } : undefined}
-        className={`relative h-full w-full overflow-hidden border bg-surface/92 p-6 shadow-[0_14px_38px_-14px_rgba(6,44,34,0.12)] transition-shadow duration-200 group-hover:shadow-[0_20px_48px_-14px_rgba(6,78,59,0.2)] dark:bg-[#0a100e]/90 dark:shadow-[0_22px_52px_-16px_rgba(0,0,0,0.75)] ${
-          notchedPath ? "border-transparent" : "rounded-[22px] border-border/80"
+        className={`relative h-full w-full overflow-hidden bg-surface/92 p-6 shadow-[0_14px_38px_-14px_rgba(6,44,34,0.12)] transition-shadow duration-200 group-hover:shadow-[0_20px_48px_-14px_rgba(6,78,59,0.2)] dark:bg-[#0a100e]/90 dark:shadow-[0_22px_52px_-16px_rgba(0,0,0,0.75)] ${
+          notchedPath ? "" : "rounded-[22px] border border-border/80"
         } ${className}`}
       >
         {/* Bottom volumetric emerald aurora bloom (matches reference card glow) */}
